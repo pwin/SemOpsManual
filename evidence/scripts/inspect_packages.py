@@ -1,4 +1,4 @@
-"""Chapter 7: what the four PyPI packages actually install, and what the suite's
+"""Chapter 7: what the five PyPI packages actually install, and what the suite's
 check registry holds.
 
     python scripts/inspect_packages.py
@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-for pkg in ("ontology-quality-suite", "shacl", "tarka-rdf", "holosdb"):
+for pkg in ("ontology-quality-suite", "semops-system", "shacl", "tarka-rdf", "holosdb"):
     d = metadata.distribution(pkg)
     commands = [ep.name for ep in d.entry_points if ep.group == "console_scripts"]
     reqs = [r for r in (d.requires or []) if "extra ==" not in r]

@@ -29,7 +29,7 @@ needing something you do not have says so and skips rather than raising.
 
 Notebook 2 needs the `shacl` **command** on `PATH`, which `pip install shacl`
 does not provide: download it from the engine's
-[releases](https://github.com/pwin/SHACL_Engine/releases). Use **0.3.0 or later**,
+[releases](https://github.com/pwin/SemopsSystem/releases) (SemOps System's). Use **0.3.0 or later**,
 since that is the release from which a Warning breaks conformance, as the
 notebook's last section shows. It uses the CLI for most of its work because the
 CLI shows the exit code, which is what a CI job branches on; its later sections

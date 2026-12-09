@@ -34,13 +34,15 @@ npm ci
 
 What gets installed, and from where:
 
-- **PyPI:** `ontology-quality-suite` 0.28.0, `shacl` 0.3.9, `holosdb` 0.27.0,
-  `tarka-rdf` 0.3.1, and `pyoxigraph` 0.5.13 (a second SPARQL engine, used only as
+- **PyPI:** `ontology-quality-suite` 0.32.0, `semops-system` 0.34.1, `shacl`
+  0.34.1, `holosdb` 0.34.1, `tarka-rdf` 0.34.1, and `pyoxigraph` 0.5.13 (a second SPARQL engine, used only as
   a witness in one claim). `requirements.txt` is the authority, and this list
   follows it.
 - **GitHub releases:** the `shacl`, `tarka`, `holos` and `holos-server` commands,
-  verified against each release's `SHA256SUMS`, unpacked under `bin/`.
-- **npm:** `ontology-suite` (the DSL), `shacl-wasm-node`, `holos-wasm-node`,
+  from SemOps System's v0.34.1 release, verified against its `SHA256SUMS`,
+  unpacked under `bin/`.
+- **npm:** `ontology-suite` (the DSL), `semops-wasm-node`, `shacl-wasm-node`,
+  `holos-wasm-node`,
   TypeScript and `tsx`, under `node_modules/`.
 
 Nothing is installed outside this folder. `.venv/`, `bin/`, `node_modules/` and

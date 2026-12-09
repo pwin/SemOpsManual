@@ -267,7 +267,7 @@ query-rewriting design leaks do not leak:
 | The same, with `Principal(..., clearance=3)` | All three graphs |
 | The salary query with `.fail_closed()` on the policy | A `HolosError` saying *access denied by policy*, instead of a silent filter |
 
-All verified at 0.27.0. HOLOS measures the cost at 8 ns per quad, about 1% of
+All verified at 0.34.1. HOLOS measures the cost at 8 ns per quad, about 1% of
 decoding the quad. The `holos query` command from the release takes the same
 policy as flags (`--deny-predicate … --except-role hr`, `--label-graph`,
 `--fail-closed`) and gives the same answers.
@@ -295,11 +295,12 @@ Three reasons this matters for SemOps, rather than only for security:
 `holosdb` also validates: `Store.validate("shapes.ttl")` returns a dictionary such
 as `{'conforms': False, 'violations': 1, 'engine': 'adapted', 'results': [...]}`,
 and from 0.23.0 `results` holds each result, with its focus node, path, value,
-severity, constraint component, shape and message. Its `native`
-engine refuses a shapes graph that uses anything beyond SHACL Core (`sh:sparql`,
-for instance) with a `HolosError` naming the construct, rather than dropping the
-constraint and answering *conforms*. That refusal is the right one
-([Chapter 11](11-rules-and-inference.md)).
+severity, constraint component, shape and message. Up to 0.27.0 its
+`native` engine refused a shapes graph that used anything beyond SHACL Core
+(`sh:sparql`, for instance) with a `HolosError` naming the construct, rather
+than dropping the constraint and answering *conforms*. That refusal was the
+right one ([Chapter 11](11-rules-and-inference.md)). From 0.31.0 HOLOS validates
+with the one SHACL engine, and `native` validates those shapes instead.
 
 Two things to know before you validate a store you care about. **Up to 0.21.0,
 validation wrote the shapes into the store** and left them there, in a named
@@ -441,7 +442,8 @@ The SemOps material's microservices guidance is the reference here, and its core
 architectural point is sound: for low-latency semantic APIs, embed the engine
 **in** the service rather than putting a service in front of a remote store. That
 point has gained a candidate from inside the toolchain. `holosdb` (Python) and
-`holos-wasm` / `holos-wasm-node` (JavaScript) are exactly such embeddable engines,
+`holos-wasm` / `holos-wasm-node` (JavaScript), or `semops-wasm`, which adds the
+SHACL engine and the quality checks, are exactly such embeddable engines,
 and they carry the access policy of §13.2 with them, so a service built on one
 answers each caller with what that caller may see.
 
@@ -456,8 +458,8 @@ answers each caller with what that caller may see.
 
 <a id="ev-c13-14"></a>*Evidence:* [C13.14 — HOLOS: embeddable, RDF 1.2, GeoSPARQL](../../EVIDENCE.md#c13-14) (reproduced: PASS)
 
-HOLOS appears in the editor too: the VS Code extension's checks run on
-`holos-wasm-node` ([Chapter 7](07-the-toolchain.md)). That is not a coincidence so
+HOLOS appears in the editor too: the VS Code extension's checks run on it,
+inside `semops-wasm-node` ([Chapter 7](07-the-toolchain.md)). That is not a coincidence so
 much as a signal: the same embeddable engine can serve the desk and the service.
 
 <a id="ev-c13-15"></a>*Evidence:* [C13.15 — The editor's checks run on holos-wasm-node](../../EVIDENCE.md#c13-15) (cited)

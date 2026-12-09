@@ -98,7 +98,9 @@ as a qualified cardinality written so that OWL 2 reads it as unqualified.
 `VOC-001` below is a fourth of a different kind, and a correction I owe from
 an earlier edition, where I said it had moved into the shared registry "so CI
 runs it too". It is in the registry; the CLI still cannot produce it. Only the
-extension implements it, along with `REA-005` and `REA-006`.
+extension implements it. `REA-005` and `REA-006` were the extension's alone too,
+until the suite's 0.32.0 took them from HOLOS's OWL 2 RL closure, as the
+extension does.
 [Chapter 7](07-the-toolchain.md) §7.1 has the distinction between a check being
 *declared* and being *runnable*, which is the one to hold on to when reading
 `registry.json`.
@@ -234,8 +236,8 @@ needs one, and notice the moment a casual edit pushes you out of it.
 
 *Visualize Subject Graph* renders a subject's neighbourhood as SVG through
 Graphviz compiled to WASM. Its most instructive toggle is **Show inferred
-(reasoner closure)**, which runs the EYE reasoner over the neighbourhood and
-overlays the derived triples as dashed edges beside the asserted graph's solid
+(reasoner closure)**, which computes HOLOS's OWL 2 RL closure over the
+neighbourhood (the EYE reasoner did, up to 0.18.2) and overlays the derived triples as dashed edges beside the asserted graph's solid
 ones.
 
 For anyone learning what an ontology actually *does*, this is the single most
@@ -306,7 +308,7 @@ defobjectproperty('worksIn', { domain: Employee, range: Department });
 defdatatypeproperty('hasEmployeeId', { domain: Employee, range: datatype('xsd:string') });
 ```
 
-Verified against the published 0.17.3 package. The interesting part is what
+Verified against the published 0.19.1 package. The interesting part is what
 catches which mistake.
 
 **The type checker catches a mistake of kind.** My first draft wrote

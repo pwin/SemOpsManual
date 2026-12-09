@@ -36,11 +36,11 @@ CLAIMS = [
           (F, "> **Versions this edition was measured against.**"), "run",
           scripts=["scripts/versions.py"],
           steps=[Step("python scripts/versions.py")],
-          check=has(0, "PyPI ontology-quality-suite  0.28.0", "PyPI shacl                   0.3.9",
-                    "PyPI holosdb                 0.27.0", "PyPI tarka-rdf               0.3.1",
-                    "release shacl                shacl 0.3.9", "release tarka                tarka 0.3.1",
-                    "release holos                holos 0.27.0", "npm ontology-suite           0.17.3",
-                    "npm shacl-wasm-node          0.3.9", "npm holos-wasm-node          0.27.0"),
+          check=has(0, "PyPI ontology-quality-suite  0.32.0", "PyPI shacl                   0.34.1",
+                    "PyPI holosdb                 0.34.1", "PyPI tarka-rdf               0.34.1",
+                    "release shacl                shacl 0.34.1", "release tarka                tarka 0.34.1",
+                    "release holos                holos 0.34.1", "npm ontology-suite           0.19.1",
+                    "npm shacl-wasm-node          0.34.1", "npm holos-wasm-node          0.34.1"),
           checks="the installed packages, release binaries and npm packages are the versions in the table",
           needs=["node"],
           notes="The testing repository was used at "
@@ -63,62 +63,70 @@ CLAIMS = [
 
     Claim("C07.04", "The editor runs the same engines at the same versions", "07",
           (F, "the 44 portable checks run on **holosdb** in Python and on"), "source",
-          sources=[src("extension package.json (0.18.0)", file("webapp", "package.json", "500-509"),
-                       '"holos-wasm-node": "^0.26.4",'),
-                   src("extension package-lock.json (0.18.0): the holos-wasm-node it bundles",
-                       file("webapp", "package-lock.json"), '"node_modules/holos-wasm-node"'),
-                   src("suite uv.lock on main from 9182f9e: the holosdb it locks",
-                       file("suite", "uv.lock", "167-168", ref="9182f9e6f4411c72624d9e1a9e61f13e41d2fdb9"),
-                       'version = "0.26.4"'),
+          sources=[src("extension package.json (0.19.1)", file("webapp", "package.json", "506"),
+                       '"semops-wasm-node": "^0.34.1"'),
+                   src("extension package-lock.json (0.19.1): the semops-wasm-node it bundles",
+                       file("webapp", "package-lock.json", "6823-6824"), '"version": "0.34.1",'),
+                   src("suite uv.lock (0.32.0): the semops-system it locks",
+                       file("suite", "uv.lock", "861-862"), 'version = "0.34.1"'),
                    src("HOLOS commit 8b2a949: every query entry point through one pipeline",
                        commit("holos", "8b2a9495af52ff56a7ebedd49e9dbd0f1ead93ce"),
                        "Send every query entry point through one pipeline")],
-          notes="Below 1.0 a caret admits patch releases only, so `^0.26.4` means 0.26.x. The 0.18.0 release's "
-                "lock file resolves it to 0.26.4, and the suite's 0.28.0 release locks the same 0.26.4, so the two "
-                "locks agree exactly. A fresh install of the suite resolves holosdb 0.27.0 (its floor is `>=0.24`; "
-                "C07.01), whose changes from 0.26.4 are `sh:datatype` checking in its validators and Rust "
-                "re-exports, neither on the query path the 44 checks take ("
-                f"[CHANGELOG]({file('holos', 'CHANGELOG.md', '6-51')})). The extension reaches HOLOS through `queryRdf`, the suite "
-                "through `Store.query`; from HOLOS 0.24.0 both run the same pipeline. HOLOS's own SHACL validator "
-                "is a part the extension does not call: it validates with shacl-wasm-node."),
+          notes="Both sides now take the engines from one SemOps System build: the extension's 0.19.1 bundles "
+                "semops-wasm-node 0.34.1, which holds HOLOS and the SHACL engine in one WebAssembly module, and "
+                "the suite's 0.32.0 locks semops-system 0.34.1, the same commit's Python build. The suite's floor "
+                "is `semops-system>=0.34.1,<0.35` (C07.05), so a fresh install resolves the same release. The "
+                "extension reaches HOLOS through `queryRdf`, the suite through `Store.query`; from HOLOS 0.24.0 "
+                "both run the same pipeline."),
 
-    Claim("C07.33", "sh:datatype xsd:gYear: accepted by the editor's 0.3.8, refused by 0.3.9", "07",
-          (F, '"Near enough" has a price, and the SHACL side shows it.'), "run",
+    Claim("C07.33", "sh:datatype xsd:gYear: the editor and CI give one answer since extension 0.18.1", "07",
+          (F, "Until the end of November the versions were only near enough, and the SHACL side"), "run",
           scripts=["scripts/datatype_gap.mjs"],
           data=["data/datatypes/shapes.ttl", "data/datatypes/data.ttl"],
           steps=[Step("node scripts/datatype_gap.mjs data/datatypes"),
                  Step("shacl -d data/datatypes/data.ttl -s data/datatypes/shapes.ttl")],
-          check=checks(has(0, "shacl-wasm-node 0.3.8  conforms=true  results=0",
-                           "shacl-wasm-node 0.3.9  conforms=false  results=1  focus=ex:globex"),
+          check=checks(has(0, "semops-wasm-node 0.34.1  conforms=false  results=1  focus=ex:globex",
+                           "shacl-wasm-node 0.34.1  conforms=false  results=1  focus=ex:globex"),
                        has(1, "conforms: false", "focus <https://example.org/globex>"),
                        lacks(1, "focus <https://example.org/acme>"), exit_code(1, 1)),
-          checks="shacl-wasm-node 0.3.8, the build the 0.18.0 extension bundles, accepts "
-                 "\"not-a-year\"^^xsd:gYear; 0.3.9 and the shacl 0.3.9 command refuse it, exit 1, and accept "
-                 "\"1972\"",
+          checks="semops-wasm-node 0.34.1, the build the 0.19.1 extension bundles, refuses "
+                 "\"not-a-year\"^^xsd:gYear and accepts \"1972\"; shacl-wasm-node 0.34.1 and the shacl 0.34.1 "
+                 "command give the same answer, exit 1",
           needs=["node", "shacl-cli"],
           sources=[src("engine commit 75cdb43 (0.3.9)", commit("shacl", "75cdb434220305a19ba922776768de04fb8ed13d"),
                        "Check the seven datatypes sh:datatype was letting through"),
-                   src("extension package-lock.json (0.18.0): the shacl-wasm-node it bundles",
-                       file("webapp", "package-lock.json"), '"node_modules/shacl-wasm-node"')],
-          notes="0.3.8 is installed beside 0.3.9 under an npm alias, `shacl-wasm-node-0.3.8`, so both builds run "
-                "in one process. The suite's own shapes use none of the seven datatypes (gYear, gYearMonth, "
-                "gMonth, gDay, gMonthDay, dayTimeDuration, yearMonthDuration)."),
+                   src("extension package-lock.json (0.19.1): the semops-wasm-node it bundles",
+                       file("webapp", "package-lock.json", "6823-6824"), '"version": "0.34.1",')],
+          notes="Up to extension 0.18.0 the editor bundled shacl-wasm-node 0.3.8, which let the seven datatypes "
+                "through by name, while CI resolved shacl 0.3.9, which checks them: \"not-a-year\"^^xsd:gYear "
+                "conformed in the editor and failed in CI. Extension 0.18.1 (26 November 2026) bundles "
+                "semops-wasm-node 0.31.0, and suite 0.29.0, the same day, locks semops-system 0.31.0: one "
+                "SemOps System release on both sides. Run against semops-wasm-node 0.31.0 this script gives "
+                "conforms=false, results=1, as 0.34.1 does. So the gap is closed, and this claim shows the "
+                "closing rather than the gap. The suite's own shapes use "
+                "none of the seven datatypes (gYear, gYearMonth, gMonth, gDay, gMonthDay, dayTimeDuration, "
+                "yearMonthDuration)."),
 
-    Claim("C07.05", "Both engines are runtime dependencies; owlready2 too; the wheels are libraries", "07",
-          (F, "That one line now brings both engines: `holosdb` and `shacl` are runtime"), "run",
+    Claim("C07.05", "Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries", "07",
+          (F, "That one line now brings both engines, in one package: `semops-system`, which"), "run",
           scripts=["scripts/inspect_packages.py"],
           steps=[Step("python scripts/inspect_packages.py")],
           check=checks(has(0, "commands installed: ontology-quality-suite", "owlready2>=0.51",
-                           "shacl 0.3.9\n    commands installed: none (library only)",
-                           "tarka-rdf 0.3.1\n    commands installed: none (library only)",
-                           "holosdb 0.27.0\n    commands installed: none (library only)"),
-                       by_version((0, 23, 0), has(0, "shacl<0.4,>=0.3.3"), has(0, "shacl<0.4,>=0.3.0")),
-                       by_version((0, 24, 3), has(0, "holosdb>=0.24"),
-                                  by_version((0, 24, 2), has(0, "holosdb>=0.23"), has(0, "holosdb>=0.15")))),
-          checks="ontology-quality-suite declares holosdb (from 0.24 since suite 0.24.3, 0.23 at 0.24.2, 0.15 "
-                 "before), shacl (below 0.4; from 0.3.3 since suite 0.23.0, which "
-                 "needs shacl.rdfs_closure) and owlready2 as runtime dependencies and installs the only command; "
-                 "shacl, tarka-rdf and holosdb install none"),
+                           "semops-system 0.34.1\n    commands installed: semops",
+                           "shacl 0.34.1\n    commands installed: none (library only)",
+                           "tarka-rdf 0.34.1\n    commands installed: none (library only)",
+                           "holosdb 0.34.1\n    commands installed: none (library only)"),
+                       by_version((0, 29, 0), has(0, "semops-system<0.35,>=0.34.1"),
+                                  checks(by_version((0, 23, 0), has(0, "shacl<0.4,>=0.3.3"), has(0, "shacl<0.4,>=0.3.0")),
+                                         by_version((0, 24, 3), has(0, "holosdb>=0.24"),
+                                                    by_version((0, 24, 2), has(0, "holosdb>=0.23"),
+                                                               has(0, "holosdb>=0.15")))))),
+          checks="ontology-quality-suite declares the engines and owlready2 as runtime dependencies and installs "
+                 "the only command. Since suite 0.29.0 the engines come as one requirement, semops-system (below "
+                 "0.35, from 0.34.1 at suite 0.32.0); before that it declared holosdb (from 0.24 since suite "
+                 "0.24.3, 0.23 at 0.24.2, 0.15 before) and shacl (below 0.4; from 0.3.3 since suite 0.23.0, which "
+                 "needs shacl.rdfs_closure). semops-system installs the semops command; shacl, tarka-rdf and holosdb "
+                 "install none"),
 
     Claim("C07.06", "STY-003's message vanished on 60 of 65 findings", "07",
           (F, "On the suite's stress fixture, 60 of 65 findings had no message at"), "source",
@@ -183,8 +191,8 @@ CLAIMS = [
 
     Claim("C07.16", "--extra native-shacl parses but installs nothing", "07",
           (F, "(`uv sync --extra native-shacl` still parses but"), "source",
-          sources=[src("suite pyproject.toml (0.22.0)", file("suite", "pyproject.toml", "81-86"),
-                       "It installs nothing: `shacl` is a runtime dependency now, not an opt-in.")]),
+          sources=[src("suite pyproject.toml (0.32.0)", file("suite", "pyproject.toml", "88-89"),
+                       "It installs nothing: the SHACL engine is a runtime dependency now (in `semops-system`), not an opt-in.")]),
 
     Claim("C07.17", "A locked dependency does not move with pip --upgrade", "07",
           (F, "> **Upgrading a checkout.**"), "source",
@@ -205,14 +213,13 @@ CLAIMS = [
           sources=[src("extension commit ec96b93", commit("webapp", "ec96b93b163f8c11b85cf90ecc5c9151f927c0b6"),
                        "contains none of the engines")]),
 
-    Claim("C07.20", "Only ontology-quality-suite installs a command", "07",
-          (F, "**The wheels are libraries only.**"), "run", same_as="C07.05"),
+    Claim("C07.20", "Two packages install a command: the suite and semops-system", "07",
+          (F, "**The engine wheels are libraries only.**"), "run", same_as="C07.05"),
 
     Claim("C07.21", "Each release carries SHA256SUMS", "07",
           (F, "Windows, each release with a `SHA256SUMS` file. Check it."), "source",
-          sources=[src("SHACL Engine v0.3.9 release", "https://github.com/pwin/SHACL_Engine/releases/tag/v0.3.9"),
-                   src("HOLOS v0.27.0 release", "https://github.com/pwin/triplestore/releases/tag/v0.27.0"),
-                   src("tarka v0.3.1 release", "https://github.com/pwin/tarka/releases/tag/v0.3.1")],
+          sources=[src("SemOps System v0.34.1 release: shacl, holos and tarka, with SHA256SUMS",
+                       "https://github.com/pwin/SemopsSystem/releases/tag/v0.34.1")],
           scripts=["tools/fetch_binaries.py"],
           notes="`tools/fetch_binaries.py` downloads each archive and refuses one whose SHA-256 does not match "
                 "the release's SHA256SUMS; the binaries used throughout this evidence came through it."),

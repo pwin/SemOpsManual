@@ -27,7 +27,7 @@ const SKIP_DIAGRAMS = args.includes('--skip-diagrams');
 
 const SITE_HOME = '/';
 const GITHUB = 'https://github.com/pwin/SemOpsManual';
-const PDF = `${GITHUB}/releases/latest`;
+const DOWNLOADS = `${GITHUB}/releases/latest`;  // the PDF and the EPUB
 
 /** Reading order, grouped by part. `page` is the output filename. */
 const PARTS = [
@@ -172,7 +172,7 @@ function page(ch, i, body) {
 <header class="topbar">
   <a class="home" href="${SITE_HOME}">&larr; Semantechs home</a>
   <a class="title" href="index.html"><img src="semantechs-logo-320.png" alt="" width="28" height="28">The SemOps Manual</a>
-  <span class="links"><a href="${PDF}">A4 PDF</a><a href="${GITHUB}">GitHub</a></span>
+  <span class="links"><a href="${DOWNLOADS}">PDF · EPUB</a><a href="${GITHUB}">GitHub</a></span>
 </header>
 <div class="shell">
   <details class="rail" open>

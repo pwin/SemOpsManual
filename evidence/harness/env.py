@@ -109,7 +109,7 @@ def versions() -> Dict[str, str]:
         "python": platform.python_version(),
         "platform": f"{platform.system()} {platform.release()} ({platform.machine()})",
     }
-    for pkg in ("ontology-quality-suite", "shacl", "holosdb", "tarka-rdf", "rdflib", "pyoxigraph", "polars"):
+    for pkg in ("ontology-quality-suite", "semops-system", "shacl", "holosdb", "tarka-rdf", "rdflib", "pyoxigraph", "polars"):
         try:
             out[f"PyPI {pkg}"] = metadata.version(pkg)
         except metadata.PackageNotFoundError:
@@ -125,7 +125,7 @@ def versions() -> Dict[str, str]:
     n = node()
     if n:
         out["node"] = subprocess.run([n, "--version"], capture_output=True, text=True).stdout.strip()
-        for pkg in ("ontology-suite", "shacl-wasm-node", "holos-wasm-node", "typescript"):
+        for pkg in ("ontology-suite", "semops-wasm-node", "shacl-wasm-node", "holos-wasm-node", "typescript"):
             pj = NODE_MODULES / pkg / "package.json"
             if pj.is_file():
                 out[f"npm {pkg}"] = json.loads(pj.read_text(encoding="utf-8"))["version"]

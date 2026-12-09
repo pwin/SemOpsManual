@@ -777,7 +777,8 @@ severity misplacement in [Chapter 7](07-the-toolchain.md) §7.4, the unreachable
 landing in the project's own namespace, an ontology's default namespace reported
 as undeclared, `--sparql` silently replacing the built-in tree, and the
 `EFF-001` message. All are fixed. Taken with its competency board it now pins 58
-of the registry's 61 checks; the other three are the extension's alone.
+of the registry's 61 checks. The other three were then the extension's alone;
+two of them, `REA-005` and `REA-006`, run in the suite too from its 0.32.0.
 
 Its [`COMMANDS.md`](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/main/COMMANDS.md)
 gives every fixture as both a harness invocation and the equivalent bare CLI

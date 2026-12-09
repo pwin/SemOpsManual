@@ -69,8 +69,8 @@ CLAIMS = [
           (F, "**The surfaces disagreed for two releases.**"), "run",
           scripts=["scripts/wasm_conforms.mjs"],
           steps=[Step(f"node scripts/wasm_conforms.mjs {S}")],
-          check=has(0, "shacl-wasm-node 0.3.9  shapes-warning.ttl     conforms=false"),
-          checks="shacl-wasm-node 0.3.9 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)",
+          check=has(0, "shacl-wasm-node 0.34.1  shapes-warning.ttl     conforms=false"),
+          checks="shacl-wasm-node 0.34.1 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)",
           needs=["node"],
           sources=[src("engine commit 2eea15d", commit("shacl", "2eea15d58b6a9bf277c13a9dfbef93d47f1d5aa3"))]),
 
@@ -317,15 +317,24 @@ CLAIMS = [
                  Step("holos --version")],
           check=checks(
               has(0, "conforms          false"), has(1, "conforms          false"),
-              has(4, "'conforms': False", "HolosError: unsupported: sh:sparql is not implemented"),
-              by_tool(7, "holos", (0, 22, 0),
-                      checks(exit_code(0, 1), exit_code(1, 1), exit_code(2, 1), has(2, "conforms          false"),
-                             exit_code(3, 1), exit_code(5, 2), has(5, "sh:sparql"), exit_code(6, 0)),
-                      checks(exit_code(0, 0), exit_code(1, 0), nonzero(2), has(2, "sh:sparql"), exit_code(3, 0)))),
+              by_tool(7, "holos", (0, 31, 0),
+                      checks(has(4, "'conforms': False", "native, sh:sparql shapes: {'conforms': False",
+                                 "SPARQLConstraintComponent"),
+                             exit_code(0, 1), exit_code(1, 1), exit_code(2, 1), has(2, "conforms          false"),
+                             exit_code(3, 1), exit_code(5, 1), has(5, "conforms          false"), exit_code(6, 0)),
+                      by_tool(7, "holos", (0, 22, 0),
+                              checks(has(4, "'conforms': False", "HolosError: unsupported: sh:sparql is not implemented"),
+                                     exit_code(0, 1), exit_code(1, 1), exit_code(2, 1), has(2, "conforms          false"),
+                                     exit_code(3, 1), exit_code(5, 2), has(5, "sh:sparql"), exit_code(6, 0)),
+                              checks(has(4, "'conforms': False", "HolosError: unsupported: sh:sparql is not implemented"),
+                                     exit_code(0, 0), exit_code(1, 0), nonzero(2), has(2, "sh:sparql"),
+                                     exit_code(3, 0))))),
           checks="both engines print conforms false. Up to 0.21.1 they exit 0 doing so, and the default (native) "
-                 "engine refuses sh:sparql. From 0.22.0 a non-conforming graph exits 1 and a conforming one 0, the "
-                 "default is adapted, which validates sh:sparql, and only --engine native refuses it, with exit 2. "
-                 "holosdb's Store.validate() returns a dictionary with conforms False either way",
+                 "engine refuses sh:sparql. From 0.22.0 a non-conforming graph exits 1 and a conforming one 0, and "
+                 "the default is adapted, which validates sh:sparql; up to 0.27.0 --engine native refuses it, exit "
+                 "2. From 0.31.0, built in SemOps System, HOLOS validates with the one SHACL engine, so native "
+                 "validates sh:sparql too: the SPARQL constraint's result, exit 1. holosdb's Store.validate() "
+                 "returns a dictionary with conforms False either way",
           needs=["holos-cli"],
           sources=[src("HOLOS commit 462bb56 (0.22.0)", commit("holos", "462bb56e66db312f7b49c29d6af2ef91c905c61c"),
                        "Make holos validate a gate: exit 1 on violations, and default to adapted")]),

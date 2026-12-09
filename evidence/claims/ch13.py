@@ -174,7 +174,7 @@ CLAIMS = [
           checks="the same five answers as the Python API", needs=["holos-cli"]),
 
     Claim("C13.09", "8 ns per quad, by HOLOS's own measurement", "13",
-          (F, "All verified at 0.27.0. HOLOS measures the cost at 8 ns per quad, about 1% of"), "source",
+          (F, "All verified at 0.34.1. HOLOS measures the cost at 8 ns per quad, about 1% of"), "source",
           sources=[src("HOLOS ACCESS-CONTROL.md", file("holos", "ACCESS-CONTROL.md", "44"),
                        "It costs **8 ns per quad** — measured, and about 1% of what decoding the quad costs.")]),
 
@@ -197,7 +197,7 @@ CLAIMS = [
                  Step("holos validate --store {work}/cli-store --shapes data/shacl/shapes-violation.ttl"),
                  Step("holos --help")],
           check=lambda r: _validation_and_the_store(r),
-          checks="on a fresh store both engines report the 2 true violations, and native refuses sh:sparql; the CLI's "
+          checks="on a fresh store both engines report the 2 true violations; native refuses sh:sparql up to 0.27.0 and validates it from 0.31.0. The CLI's "
                  "default engine is native. Then, by version. At 0.21.0: three calls on one store report 2, 4 and 6; "
                  "one validate() leaves a 5-quad shapes graph, which survives reopening a persistent store; the CLI "
                  "with --store does the same. From 0.21.1: 2, 2 and 2; no graph left, on disk or in memory; a "
@@ -207,7 +207,7 @@ CLAIMS = [
                        "Engine::with_transient_graph loads input inside a commit scope that is always rolled back"),
                    src("HOLOS commit 82e4d66, 'Cut 0.21.1'", commit("holos", "82e4d6686b3563db502ea68098a6f3fc9ce75d6b"),
                        "validation leaves nothing in the store it validates")],
-          notes="The recorded run uses 0.27.0, so it shows the fix made in 0.21.1, and the results "
+          notes="The recorded run uses 0.34.1, so it shows the fix made in 0.21.1, and the results "
                 "the dictionary carries from 0.23.0. The same steps against the published 0.21.0 "
                 "gave: `violations [2, 4, 6]` for both engines; a 5-quad `urn:holos:python:shapes` graph after one "
                 "call, still there after reopening a persistent store; no warning for a planted leftover; and from "
@@ -246,8 +246,10 @@ CLAIMS = [
           (F, "| Python · JS | HOLOS (`holosdb`, `holos-wasm`) | Policy at the scan, RDF 1.2, GeoSPARQL; early |"), "run",
           scripts=["scripts/holos_facts.py"],
           steps=[Step("python scripts/holos_facts.py")],
-          check=has(0, "GeoSPARQL functions registered: 49", "includes geof:buffer and geof:boundary: True / True"),
-          checks="the holosdb wheel registers 49 GeoSPARQL functions"),
+          check=has(0, "GeoSPARQL functions registered: 77", "includes geof:buffer and geof:boundary: True / True"),
+          checks="the holosdb wheel registers 77 GeoSPARQL functions",
+          notes="49 at HOLOS 0.27.0. SemOps System 0.34.0 added the 18 GeoSPARQL 1.1 functions spargeo lacks, "
+                "taking HOLOS from 45 of the specification's 74 geof: functions to 63, plus spatial aggregates."),
 
     Claim("C13.15", "The editor's checks run on holos-wasm-node", "13",
           (F, "HOLOS appears in the editor too: the VS Code extension's checks run on"), "source", same_as="C07.04"),
@@ -269,8 +271,14 @@ def _validation_and_the_store(r):
     py, cli = _version(r[1].stdout, "holosdb"), _version(r[2].out, "holos")
     if py is None or cli is None:
         return False, "could not read the holosdb or holos version"
-    # From 0.23.0 the dictionary also carries the results, one entry per result.
-    if py >= (0, 23, 0):
+    # From 0.23.0 the dictionary also carries the results, one entry per result. From
+    # 0.31.0 HOLOS validates with the one SHACL engine, so native runs sh:sparql as well.
+    if py >= (0, 31, 0):
+        summary = has(0, "adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [",
+                      "native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [",
+                      "'focus': 'http://example.org/a'", "'focus': 'http://example.org/b'",
+                      "native, sh:sparql shapes: {'conforms': False")
+    elif py >= (0, 23, 0):
         summary = has(0, "adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [",
                       "native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [",
                       "'focus': 'http://example.org/a'", "'focus': 'http://example.org/b'",

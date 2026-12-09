@@ -29,11 +29,11 @@ runnable today**:
 
 | Tool | What it is | Get it |
 |---|---|---|
-| **Ontology Development Suite** | The desk: a VS Code extension with live diagnostics, outline, graph view, query workbench, and a TypeScript DSL for writing ontologies as code | [`.vsix` from the v0.18.0 release](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/releases/tag/v0.18.0) · npm [`ontology-suite`](https://www.npmjs.com/package/ontology-suite) |
+| **Ontology Development Suite** | The desk: a VS Code extension with live diagnostics, outline, graph view, query workbench, and a TypeScript DSL for writing ontologies as code | [`.vsix` from the v0.19.1 release](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/releases/tag/v0.19.1) · npm [`ontology-suite`](https://www.npmjs.com/package/ontology-suite) |
 | **Ontology Quality Suite** | The gate: a Python CLI and library with the 61-check registry, OWL2 reasoning, version diffing, change impact and repair, live-store checks | PyPI [`ontology-quality-suite`](https://pypi.org/project/ontology-quality-suite/) |
-| **SHACL Engine** | The validator underneath both: SHACL and SHACL-AF rules in Rust | PyPI [`shacl`](https://pypi.org/project/shacl/) · npm [`shacl-wasm`](https://www.npmjs.com/package/shacl-wasm), [`shacl-wasm-node`](https://www.npmjs.com/package/shacl-wasm-node) · CLI from the [releases](https://github.com/pwin/SHACL_Engine/releases) |
-| **HOLOS** | The store: RDF 1.2 and SPARQL 1.2, with access policy enforced at the index scan; the SPARQL engine underneath both suites | PyPI [`holosdb`](https://pypi.org/project/holosdb/) · npm [`holos-wasm`](https://www.npmjs.com/package/holos-wasm), [`holos-wasm-node`](https://www.npmjs.com/package/holos-wasm-node) · CLI from the [releases](https://github.com/pwin/triplestore/releases) |
-| **tarka** | The triplifier: CSV, Parquet and Polars data frames to RDF, through TARQL queries or OTTR templates | PyPI [`tarka-rdf`](https://pypi.org/project/tarka-rdf/) · CLI from the [releases](https://github.com/pwin/tarka/releases) |
+| **SHACL Engine** | The validator underneath both: SHACL and SHACL-AF rules in Rust | PyPI [`shacl`](https://pypi.org/project/shacl/) · npm [`shacl-wasm`](https://www.npmjs.com/package/shacl-wasm), [`shacl-wasm-node`](https://www.npmjs.com/package/shacl-wasm-node) · CLI from the [releases](https://github.com/pwin/SemopsSystem/releases) |
+| **HOLOS** | The store: RDF 1.2 and SPARQL 1.2, with access policy enforced at the index scan; the SPARQL engine underneath both suites | PyPI [`holosdb`](https://pypi.org/project/holosdb/) · npm [`holos-wasm`](https://www.npmjs.com/package/holos-wasm), [`holos-wasm-node`](https://www.npmjs.com/package/holos-wasm-node) · CLI from the [releases](https://github.com/pwin/SemopsSystem/releases) |
+| **tarka** | The triplifier: CSV, Parquet and Polars data frames to RDF, through TARQL queries or OTTR templates | PyPI [`tarka-rdf`](https://pypi.org/project/tarka-rdf/) · CLI from the [releases](https://github.com/pwin/SemopsSystem/releases) |
 
 [Chapter 7](docs/07-the-toolchain.md) introduces them, says which versions this
 edition was measured against, and explains the one idea that matters more than
@@ -90,18 +90,19 @@ correct that nobody adopts.
 
 ---
 
-## Read it on paper
+## Read it on paper, or on an e-reader
 
-**[Download the A4 PDF](https://github.com/pwin/SemOpsManual/releases/latest)**:
-the whole manual as a single A4 document, with a title page, contents with page
-numbers, all twenty diagrams rendered, and an index of commands, flags and check
-identifiers.
+**[Download the A4 PDF or the EPUB](https://github.com/pwin/SemOpsManual/releases/latest)**.
+The PDF is the whole manual as a single A4 document, with a title page, contents
+with page numbers, all twenty diagrams rendered, and an index of commands, flags
+and check identifiers. The EPUB is the same book for an e-reader: the text
+reflows, the diagrams fit the screen, and each chapter is its own file.
 
-The PDF is published as a release asset rather than committed, so the repository
-does not carry a fresh multi-megabyte binary for every revision. Build it yourself
-with `cd tools && npm install && node build-pdf.mjs`; see [tools/](tools/). The
-same build also produces the
-[web edition](https://www.semantechs.co.uk/SemOps_Manual/).
+Both are published as release assets rather than committed, so the repository
+does not carry fresh multi-megabyte binaries for every revision. Build them
+yourself with `cd tools && npm install && node build-pdf.mjs && node
+build-epub.mjs --skip-render`; see [tools/](tools/). The same sources also
+produce the [web edition](https://www.semantechs.co.uk/SemOps_Manual/).
 
 ---
 
@@ -122,7 +123,7 @@ pip install ontology-quality-suite shacl jupyterlab && jupyter lab
 ```
 
 Notebook 2 also wants the `shacl` command on your `PATH`, from the engine's
-[releases](https://github.com/pwin/SHACL_Engine/releases); `pip install shacl`
+[releases](https://github.com/pwin/SemopsSystem/releases) (SemOps System's); `pip install shacl`
 gives you the Python library only. See [notebooks/](notebooks/) for the details
 and how they are generated.
 

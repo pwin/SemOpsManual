@@ -314,15 +314,22 @@ toc-depth: 2
 
 // ---------------------------------------------------------------- main
 
-for (const [what, p] of [['pandoc', PANDOC], ['typst', TYPST]]) {
-  if (!fs.existsSync(p)) {
-    console.error(`missing ${what}: ${p}\nSet the ${what.toUpperCase()} environment variable to override.`);
-    process.exit(1);
-  }
-}
+// build-epub.mjs assembles the same book, so these are shared rather than copied.
+export { BUILD, REPO, assemble, buildIndex, renderDiagrams };
 
-fs.mkdirSync(BUILD, { recursive: true });
-if (!process.argv.includes('--skip-render')) renderDiagrams();
-const chapters = assemble();
-const indexMd = buildIndex(chapters);
-writeAndRender(chapters, indexMd);
+// Run the PDF build only when this file is the program, not when it is imported.
+const invoked = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(REPO, 'tools', 'build-pdf.mjs');
+if (invoked) {
+  for (const [what, p] of [['pandoc', PANDOC], ['typst', TYPST]]) {
+    if (!fs.existsSync(p)) {
+      console.error(`missing ${what}: ${p}\nSet the ${what.toUpperCase()} environment variable to override.`);
+      process.exit(1);
+    }
+  }
+
+  fs.mkdirSync(BUILD, { recursive: true });
+  if (!process.argv.includes('--skip-render')) renderDiagrams();
+  const chapters = assemble();
+  const indexMd = buildIndex(chapters);
+  writeAndRender(chapters, indexMd);
+}

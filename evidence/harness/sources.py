@@ -26,6 +26,7 @@ LOCAL = {
     "SHACL_Engine": ("New_SHACL_Engine", "EVIDENCE_SHACL_REPO"),
     "triplestore": ("new_triplestore_sparql_engine", "EVIDENCE_HOLOS_REPO"),
     "tarka": ("tarka", "EVIDENCE_TARKA_REPO"),
+    "SemopsSystem": ("SemopsSystem", "EVIDENCE_SEMOPS_REPO"),
     "SemOpsManual": ("SemOps_Manual", "EVIDENCE_MANUAL_REPO"),
     # Not EVIDENCE_TESTING_REPO: that names a clone for running the tests in, which
     # those tests write into; the citations want the repository's history.

@@ -261,12 +261,15 @@ CLAIMS = [
           sources=[src("tarka commit 26f256a", commit("tarka", "26f256a28f10d299a4cf1c5dd49ba52cd37122a7")),
                    src("tarka README", file("tarka", "README.md", "48"), "tarka works with RDF 1.1 and SPARQL 1.1.")]),
 
-    Claim("C10.17", "The suite's triplify still needs oxi-gen, and says so", "10",
-          (F, "If you have no `oxi-gen` build, `triplify` says so in a warning and"), "run",
+    Claim("C10.17", "The suite's triplify runs tarka, with nothing else to install", "10",
+          (F, "`triplify` runs tarka, which comes with the suite"), "run",
           steps=[Step(f"{SUITE} triplify --csv-dir {ACME} --queries {ACME} --out-dir {{work}}/out",
                       env={"ONTOLOGY_SUITE_OXI_GEN_BIN": ""}, note="with no oxi-gen configured")],
-          check=checks(has(0, "WARNING: oxi-gen binary not found", "Triplified 0 file(s)")),
-          checks="a warning that oxi-gen was not found, and nothing triplified"),
+          check=checks(has(0, "Triplified 1 file(s)", "employees.ttl"), lacks(0, "oxi-gen")),
+          checks="the Acme CSV is triplified with no oxi-gen build configured, and nothing mentions oxi-gen",
+          notes="Up to suite 0.28.0 `triplify` shelled out to an oxi-gen build and, without one, warned and "
+                "triplified nothing. From 0.29.0 it runs tarka from semops-system, which the suite already "
+                "installs, as `python -m semops_system map run`."),
 
     Claim("C10.18", "data: 548 unscoped (549 at 0.23.0, 550 at 0.22.0), 54 scoped, with HermiT running", "10",
           (F, "Findings: 548 total (66 Violation, 363 Warning, 119 Info)"), "run",

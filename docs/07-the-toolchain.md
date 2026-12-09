@@ -19,12 +19,19 @@ specification says, and that someone in the room can fix.
 
 | | Role | What it is | Where |
 |---|---|---|---|
-| **Ontology Development Suite** | The desk | VS Code extension: live diagnostics, outline, graph view, query workbench, and a TypeScript DSL for writing ontologies as code | [`.vsix` from the release](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/releases/tag/v0.18.0) · DSL on npm as [`ontology-suite`](https://www.npmjs.com/package/ontology-suite) · [GitHub](https://github.com/pwin/consolidated-ontology-quality-suite-webapp) |
+| **Ontology Development Suite** | The desk | VS Code extension: live diagnostics, outline, graph view, query workbench, and a TypeScript DSL for writing ontologies as code | [`.vsix` from the release](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/releases/tag/v0.19.1) · DSL on npm as [`ontology-suite`](https://www.npmjs.com/package/ontology-suite) · [GitHub](https://github.com/pwin/consolidated-ontology-quality-suite-webapp) |
 | **Ontology Quality Suite** | The gate | Python CLI and library: the 61-check registry, OWL2 reasoning, version diffing, change impact and repair, live-store checks, reference docs | PyPI [`ontology-quality-suite`](https://pypi.org/project/ontology-quality-suite/) · [GitHub](https://github.com/pwin/consolidated-ontology-quality-suite-python) |
-| **SHACL Engine** | The validator | SHACL in Rust: Python bindings, WebAssembly and a CLI; SHACL-AF rules; 425 of the 426 W3C tests, the exception named | PyPI [`shacl`](https://pypi.org/project/shacl/) · npm [`shacl-wasm`](https://www.npmjs.com/package/shacl-wasm), [`shacl-wasm-node`](https://www.npmjs.com/package/shacl-wasm-node) · CLI from the [releases](https://github.com/pwin/SHACL_Engine/releases) |
-| **HOLOS** | The store | An RDF 1.2 store with SPARQL 1.2 and access policy enforced at the index scan | PyPI [`holosdb`](https://pypi.org/project/holosdb/) · npm [`holos-wasm`](https://www.npmjs.com/package/holos-wasm), [`holos-wasm-node`](https://www.npmjs.com/package/holos-wasm-node) · CLI from the [releases](https://github.com/pwin/triplestore/releases) |
-| **tarka** | The triplifier | CSV, Parquet and Polars data frames to RDF, through TARQL queries or OTTR templates | PyPI [`tarka-rdf`](https://pypi.org/project/tarka-rdf/) · CLI from the [releases](https://github.com/pwin/tarka/releases) |
+| **SHACL Engine** | The validator | SHACL in Rust: Python bindings, WebAssembly and a CLI; SHACL-AF rules; 425 of the 426 W3C tests, the exception named | PyPI [`shacl`](https://pypi.org/project/shacl/) · npm [`shacl-wasm`](https://www.npmjs.com/package/shacl-wasm), [`shacl-wasm-node`](https://www.npmjs.com/package/shacl-wasm-node) · CLI from the [releases](https://github.com/pwin/SemopsSystem/releases) |
+| **HOLOS** | The store | An RDF 1.2 store with SPARQL 1.2 and access policy enforced at the index scan | PyPI [`holosdb`](https://pypi.org/project/holosdb/) · npm [`holos-wasm`](https://www.npmjs.com/package/holos-wasm), [`holos-wasm-node`](https://www.npmjs.com/package/holos-wasm-node) · CLI from the [releases](https://github.com/pwin/SemopsSystem/releases) |
+| **tarka** | The triplifier | CSV, Parquet and Polars data frames to RDF, through TARQL queries or OTTR templates | PyPI [`tarka-rdf`](https://pypi.org/project/tarka-rdf/) · CLI from the [releases](https://github.com/pwin/SemopsSystem/releases) |
 | **The testing repository** | The evidence | Deliberately broken ontologies, and a 38-question competency board, asserting what the suite must and must not report | [GitHub](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing) |
+
+The engine, the store and the triplifier are built and released together, as
+[SemOps System](https://github.com/pwin/SemopsSystem): one repository, one
+version and one CI for all three. Each is still published on its own, under
+the names in the table, and `semops-system` on PyPI and `semops-wasm` on npm
+carry them in one package, which is how the suite and the extension now take
+them. The engines' old repositories no longer release.
 
 Two of these you install on every machine (the extension and the suite). Two
 you mostly meet *inside* the others, because the suite and the extension
@@ -33,18 +40,18 @@ have (tarka, for triplification). And one you never install at all, but should
 read, because it is how the rest are kept honest.
 
 > **Versions this edition was measured against.** Every number in Part III
-> comes from running these, between 13 October and 20 November 2026:
+> comes from running these, between 13 October and 9 December 2026:
 >
 > | | Version | From |
 > |---|---|---|
-> | Ontology Quality Suite | **0.28.0** | PyPI `ontology-quality-suite`. Three releases were cut while this edition was being checked, for ten defects the checking found: 0.23.0 for three (§7.4, and [Chapter 14](14-coverage-and-gaps.md) §14.4), 0.24.0 for six more, every one of them a case where a run looked cleaner than it was ([Chapter 14](14-coverage-and-gaps.md) §14.6), and 0.24.1 for one that 0.24.0 itself introduced ([Chapter 13](13-operate-and-consume.md) §13.1). 0.24.2 and 0.24.3 change no code: they publish the suite's floor on holosdb, `>=0.24` from 0.24.3. 0.25.0 adds `--severity-policy` and `--stringency`, how strict each check is at each stage of a project, applied to finished findings; it moves no figure here. 0.26.0 says when `--shapes` has replaced the suite's shapes; 0.27.0 takes the shapes off pyshacl and refuses a shapes directory the engine will not compile; 0.28.0 stops reporting a domain or range declared as an `owl:unionOf` as a violation on every use, and has `LOG-002` compare values rather than lexical forms. None of the three moves a figure here either. Where a fix changed a figure, the manual gives both |
-> | Ontology Development Suite | **0.18.0** | `ontology-dev-suite-0.18.0.vsix` from the v0.18.0 release; DSL as npm `ontology-suite` 0.17.3, the last release that changed it. 0.16.1 fixes two DSL defects this edition found ([Chapter 8](08-model-and-validate.md) §8.2); 0.17.0 reads the same severity policies as the suite; 0.17.3 says when `checksRegistryPath` replaces the bundled checks; 0.18.0 has the same two fixes as suite 0.28.0. The releases between move the engines it bundles, to holos-wasm-node 0.26.4 and shacl-wasm-node 0.3.8 at 0.18.0, one release behind the engines below (§7.1) |
-> | SHACL Engine | **0.3.9** | PyPI `shacl`; npm `shacl-wasm`, `shacl-wasm-node`; the `shacl` command from the v0.3.9 release. 0.3.3 handed the RDFS closure out, which the suite needed for a fix (§7.4); 0.3.4 makes the command line refuse to validate against no shapes ([Chapter 11](11-rules-and-inference.md) §11.1); 0.3.5 puts the severity and every `sh:message` in the readable report; 0.3.6 to 0.3.8 round decimal arithmetic rather than leaving it unbound, and compare and add dates, times and durations by value; 0.3.9 checks the lexical form of seven datatypes `sh:datatype` had let through, `xsd:gYear` among them (§7.1) |
-> | HOLOS | **0.27.0** | PyPI `holosdb`; npm `holos-wasm`, `holos-wasm-node`; the `holos` command from the v0.27.0 release. Two releases were cut while this edition was being checked, for defects the checking found: 0.21.1 stopped validation writing into the store ([Chapter 13](13-operate-and-consume.md) §13.2), and 0.22.0 made `holos validate` a gate ([Chapter 11](11-rules-and-inference.md) §11.8). Three followed: 0.23.0 and 0.24.0 send every way of asking a query, from Python, the command line, the server and the browser, through one query pipeline, and 0.24.0 fixes a wrong answer it gave for a zero-length path; 0.25.0 brings five SHACL-SPARQL fixes into its validator; 0.26.0 lets an in-memory store back up to a file, and needs Python 3.11 or later; 0.26.1 to 0.26.4 fix arithmetic and comparison on decimals, dates, times and durations, and let a `COUNT` over one triple pattern stream again; and 0.27.0 has both its validators check the lexical forms `sh:datatype` had let through, so a graph that validated before can fail now |
-> | tarka | **0.3.1** | PyPI `tarka-rdf`; the `tarka` command from the v0.3.1 release. 0.2.0 stopped `run` dropping instances it could not build without saying so ([Chapter 10](10-ingest-and-transform.md) §10.3); 0.3.0 runs TARQL queries that use Jena's property functions, such as `apf:strSplit`, which matched nothing before, and is built on HOLOS's engine; 0.3.1 stops a run whose mandatory OTTR parameter has no column ([Chapter 14](14-coverage-and-gaps.md) §14.4), and adds `--lang` for language-tagged parameters |
-> | Testing repository | `05ec27d` | `main`, 18 November 2026 |
+> | Ontology Quality Suite | **0.32.0** | PyPI `ontology-quality-suite`. Three releases were cut while this edition was being checked, for ten defects the checking found: 0.23.0 for three (§7.4, and [Chapter 14](14-coverage-and-gaps.md) §14.4), 0.24.0 for six more, every one of them a case where a run looked cleaner than it was ([Chapter 14](14-coverage-and-gaps.md) §14.6), and 0.24.1 for one that 0.24.0 itself introduced ([Chapter 13](13-operate-and-consume.md) §13.1). 0.24.2 and 0.24.3 change no code: they publish the suite's floor on holosdb, `>=0.24` from 0.24.3. 0.25.0 adds `--severity-policy` and `--stringency`, how strict each check is at each stage of a project, applied to finished findings; it moves no figure here. 0.26.0 says when `--shapes` has replaced the suite's shapes; 0.27.0 takes the shapes off pyshacl and refuses a shapes directory the engine will not compile; 0.28.0 stops reporting a domain or range declared as an `owl:unionOf` as a violation on every use, and has `LOG-002` compare values rather than lexical forms. None of the three moves a figure here either. 0.29.0 takes both engines from one package, `semops-system`, and has `triplify` run tarka where it used to need an `oxi-gen` build ([Chapter 10](10-ingest-and-transform.md) §10.3); 0.30.0 computes the OWL 2 RL closure on HOLOS rather than with `owlrl`; 0.31.0 takes SemOps System 0.34.1; and 0.32.0 reports `REA-005` and `REA-006` from the contradictions that closure finds and no query sees (§7.1). Where a fix changed a figure, the manual gives both |
+> | Ontology Development Suite | **0.19.1** | `ontology-dev-suite-0.19.1.vsix` from the v0.19.1 release; DSL as npm `ontology-suite` 0.19.1, published with it, whose only change since 0.17.3 is a type declaration. 0.16.1 fixes two DSL defects this edition found ([Chapter 8](08-model-and-validate.md) §8.2); 0.17.0 reads the same severity policies as the suite; 0.17.3 says when `checksRegistryPath` replaces the bundled checks; 0.18.0 has the same two fixes as suite 0.28.0. 0.18.1 takes HOLOS and the SHACL engine from one module, `semops-wasm-node`, the WebAssembly build of SemOps System; 0.19.0 runs the reasoning checks and the graph view's inferred overlay on HOLOS's OWL 2 RL closure in place of the EYE reasoner, which had returned no findings at all for an ontology that gave a range to a property used with a literal; and 0.19.1 reads RDF/XML with the engine too. It bundles semops-wasm-node 0.34.1, the same release as the engines below (§7.1) |
+> | SHACL Engine | **0.34.1** | PyPI `shacl`; npm `shacl-wasm`, `shacl-wasm-node`; the `shacl` command from the SemOps System v0.34.1 release. 0.3.3 handed the RDFS closure out, which the suite needed for a fix (§7.4); 0.3.4 makes the command line refuse to validate against no shapes ([Chapter 11](11-rules-and-inference.md) §11.1); 0.3.5 puts the severity and every `sh:message` in the readable report; 0.3.6 to 0.3.8 round decimal arithmetic rather than leaving it unbound, and compare and add dates, times and durations by value; 0.3.9 checks the lexical form of seven datatypes `sh:datatype` had let through, `xsd:gYear` among them (§7.1). From 0.31.0 it is released from SemOps System, at that project's version, so the number goes from 0.3.9 to 0.31.0 with nothing between. 0.31.0 also makes it the only SHACL engine HOLOS has; 0.31.1 treats a `$this` inside an RDF 1.2 triple term as the focus node, where it had matched other nodes' statements; and 0.34.0 can validate against the OWL 2 RL closure, `inference="owl-rl"`, which the suite does not use (§7.4) |
+> | HOLOS | **0.34.1** | PyPI `holosdb`; npm `holos-wasm`, `holos-wasm-node`; the `holos` command from the SemOps System v0.34.1 release. Two releases were cut while this edition was being checked, for defects the checking found: 0.21.1 stopped validation writing into the store ([Chapter 13](13-operate-and-consume.md) §13.2), and 0.22.0 made `holos validate` a gate ([Chapter 11](11-rules-and-inference.md) §11.8). Three followed: 0.23.0 and 0.24.0 send every way of asking a query, from Python, the command line, the server and the browser, through one query pipeline, and 0.24.0 fixes a wrong answer it gave for a zero-length path; 0.25.0 brings five SHACL-SPARQL fixes into its validator; 0.26.0 lets an in-memory store back up to a file, and needs Python 3.11 or later; 0.26.1 to 0.26.4 fix arithmetic and comparison on decimals, dates, times and durations, and let a `COUNT` over one triple pattern stream again; and 0.27.0 has both its validators check the lexical forms `sh:datatype` had let through, so a graph that validated before can fail now. It is released from SemOps System from 0.31.0, as the engine is. 0.31.0 validates with that one SHACL engine, so its `native` validator runs the `sh:sparql` shapes it used to refuse ([Chapter 13](13-operate-and-consume.md) §13.2); 0.32.0 adds OWL 2 RL entailment, `Store.entail(profile="owl-rl")`, which also reports every rule that concludes `false`; 0.34.0 adds 18 GeoSPARQL functions; and 0.34.1 stops reading RDF/XML at its first mistake, where it used to read on and misplace what followed |
+> | tarka | **0.34.1** | PyPI `tarka-rdf`; the `tarka` command from the SemOps System v0.34.1 release. 0.2.0 stopped `run` dropping instances it could not build without saying so ([Chapter 10](10-ingest-and-transform.md) §10.3); 0.3.0 runs TARQL queries that use Jena's property functions, such as `apf:strSplit`, which matched nothing before, and is built on HOLOS's engine; 0.3.1 stops a run whose mandatory OTTR parameter has no column ([Chapter 14](14-coverage-and-gaps.md) §14.4), and adds `--lang` for language-tagged parameters. From 0.31.0 it too is released from SemOps System, and from the suite's 0.29.0 the suite's `triplify` runs it ([Chapter 10](10-ingest-and-transform.md) §10.3) |
+> | Testing repository | `05ec27d` | `main`, 18 November 2026. Its own runs in [Chapter 9](09-continuous-integration.md) §9.8 were not repeated for this revision, so they are the November figures |
 >
-> These move quickly. The suite went from 0.14.2 to 0.28.0 between this
+> These move quickly. The suite went from 0.14.2 to 0.32.0 between this
 > edition and the last, and the engine underneath every check changed. Yet
 > every figure in [Chapter 9](09-continuous-integration.md) came out the
 > same, with one exception, and it is the useful kind: 0.24.0 stopped
@@ -60,8 +67,9 @@ read, because it is how the rest are kept honest.
 The suite's quality rules are not code. They are **data**: a `registry.json`
 plus a directory of SPARQL `.rq` files and SHACL `.ttl` shape files. The Python
 CLI reads that data. The VS Code extension reads *the same data*, copied into
-its own `resources/checks-registry/`. And since the end of September both of
-them evaluate it on the same two engines.
+its own `resources/checks-registry/`. Since the end of September both of them
+have evaluated it on the same two engines, and since the end of November on one
+build of them.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{
@@ -71,8 +79,8 @@ them evaluate it on the same two engines.
 flowchart TD
     REG[("<b>Check registry</b><br/>registry.json<br/>sparql/*.rq · shapes/*.ttl<br/><i>engine-agnostic data</i>")]
 
-    REG --> EXT["<b>VS Code extension</b><br/>holos-wasm-node · shacl-wasm<br/>EYE reasoner"]
-    REG --> CLI["<b>Python CLI</b><br/>holosdb · shacl (native)<br/>owlrl · HermiT"]
+    REG --> EXT["<b>VS Code extension</b><br/>semops-wasm-node<br/>HOLOS · SHACL · OWL 2 RL"]
+    REG --> CLI["<b>Python CLI</b><br/>semops-system<br/>HOLOS · SHACL · OWL 2 RL<br/>HermiT (OWL 2 DL)"]
 
     EXT --> DESK["The desk<br/><i>live diagnostics</i>"]
     CLI --> GATE["The gate<br/><i>exit code</i>"]
@@ -92,22 +100,27 @@ In the first edition, that sentence meant "the same *data*". By the last
 edition the SHACL half also ran on one engine, the Rust validator, compiled
 natively for the CLI and to WebAssembly for the editor. Now the SPARQL half
 does too: the 44 portable checks run on **holosdb** in Python and on
-**holos-wasm-node** in the editor. The rule and the engine are the same on both
-sides, and so, near enough, is the version: the 0.18.0 extension bundles
-holos-wasm-node 0.26.4 and the suite's 0.28.0 release locks holosdb 0.26.4,
-while a fresh install resolves 0.27.0, which changes nothing on the query path.
+**semops-wasm-node** in the editor, and so does the OWL 2 RL closure the
+reasoning checks read. The rule and the engine are the same on both sides, and
+now so is the version: the 0.19.1 extension bundles semops-wasm-node 0.34.1,
+and the suite's 0.32.0 release locks semops-system 0.34.1, the WebAssembly and
+the native build of one SemOps System release.
 Since HOLOS 0.24.0 every way into it, Python's and the editor's included, runs one
 query pipeline, so a check is planned the same way on both sides as well as
 written the same way.
 
-"Near enough" has a price, and the SHACL side shows it. The extension bundles
-shacl-wasm-node 0.3.8; a fresh install of the suite resolves `shacl` 0.3.9, which
-checks the lexical form of seven datatypes that 0.3.8 accepted whatever they
-held. So `"not-a-year"^^xsd:gYear` satisfies `sh:datatype xsd:gYear` in the
-editor and fails it in CI. The suite's own shapes use none of the seven, so only
-your own shapes can meet the difference, and it lasts until the extension takes
-up 0.3.9. When the editor and CI disagree, compare the engine versions on each
-side before you go looking for a bug.
+Until the end of November the versions were only near enough, and the SHACL side
+showed what that costs. The 0.18.0 extension bundled shacl-wasm-node 0.3.8, while
+a fresh install of the suite resolved `shacl` 0.3.9, which checks the lexical
+form of seven datatypes that 0.3.8 accepted whatever they held. So
+`"not-a-year"^^xsd:gYear` satisfied `sh:datatype xsd:gYear` in the editor and
+failed it in CI. The suite's own shapes use none of the seven, so only your own
+shapes could meet the difference. It closed when the extension's 0.18.1 and the
+suite's 0.29.0 both took the engines from one SemOps System release, and the
+value now fails on both sides. The habit outlives the gap. Whenever one side is
+upgraded before the other the versions drift apart again, so when the editor
+and CI disagree, compare the engine versions on each side before you go looking
+for a bug.
 
 Why does that matter so much? Because a team whose local linting disagrees with
 its CI learns to distrust both. Green locally, red in CI, and the gate becomes
@@ -149,6 +162,7 @@ development group, as dissenting witnesses:
 |---|---|---|
 | holosdb (SPARQL) | rdflib, pyoxigraph | pyoxigraph is what the extension used to ship, so it speaks for those users |
 | `shacl` (SHACL) | pyshacl | pyshacl caught a real regression in the native engine, `isIRI($this)` on blank nodes, in 0.1.5 |
+| HOLOS (OWL 2 RL closure) | owlrl | owlrl computed the suite's closure until 0.30.0, and giving the same findings as it is what allowed the switch |
 
 > **A dependency's leniency is a defect waiting for a stricter reader.** If
 > your checks will ever run somewhere else (a partner's validator, a browser, a
@@ -191,8 +205,9 @@ suite's own docs now put it in five words: **the registry declares; the
 directories decide.** A query with no registry entry still runs and reports as
 `UNMAPPED`. An entry with no file never fires.
 
-Neither side runs all sixty-one. Three are the extension's alone (`VOC-001`,
-`REA-005`, `REA-006`), on top of the six `MDL` and `MAL` checks outside the registry.
+Neither side runs all sixty-one. One is the extension's alone, `VOC-001`, on top
+of the six `MDL` and `MAL` checks outside the registry. `REA-005` and `REA-006`
+were too, until the suite's 0.32.0 took them from the same OWL 2 RL closure.
 Eleven are the CLI's alone: `REA-020`/`021`/`022` need a full DL reasoner;
 `REA-010`/`011`/`012` are OWL2 profile membership, which the extension computes
 but does not report as findings; `CNF-001`/`002`/`005` need a two-graph split
@@ -268,19 +283,20 @@ or, working from a checkout:
 uv sync
 ```
 
-That one line now brings both engines: `holosdb` and `shacl` are runtime
-dependencies, not options. (`uv sync --extra native-shacl` still parses but
-installs nothing; plain `uv sync` used to *uninstall* the native engine and
-quietly move the default back to pyshacl, which is why it was promoted.) It
-also brings `owlready2`, the bridge to HermiT. What is genuinely optional is a
-**Java runtime** for HermiT to run in. Without one you still get the always-on
-`owlrl` closure and pattern checks, which catch the fixture's deliberate
+That one line now brings both engines, in one package: `semops-system`, which
+holds HOLOS and the SHACL engine, is a runtime dependency, not an option.
+(`uv sync --extra native-shacl` still parses but installs nothing; plain
+`uv sync` used to *uninstall* the native engine and quietly move the default
+back to pyshacl, which is why it was promoted.) It also brings `owlready2`, the
+bridge to HermiT. What is genuinely optional is a **Java runtime** for HermiT to
+run in. Without one you still get the always-on OWL 2 RL closure, computed on
+HOLOS, and the pattern checks, which catch the fixture's deliberate
 contradiction on their own, and an explicit `REA-022` finding telling you the
 DL reasoner did not run ([Chapter 4](04-from-research-to-industry.md)).
 
 > **Upgrading a checkout.** `uv pip install --upgrade` does not move a locked
 > dependency, because `uv run` re-syncs from `uv.lock`. `uv lock
-> --upgrade-package holosdb` is the step. The suite learned this the hard way.
+> --upgrade-package semops-system` is the step. The suite learned this the hard way.
 > Its own lock went stale at 0.14.3 for a while without anyone noticing, and
 > the 0.22.0 release locked holosdb at 0.15.0 while a fresh install resolved
 > 0.16.0, so its tests ran against a version no new user would get.
@@ -307,9 +323,11 @@ install it with *Extensions: Install from VSIX…*, or:
 code --install-extension ontology-dev-suite-<version>.vsix
 ```
 
-Core functionality has **no external runtime dependency at all**:
-`holos-wasm-node`, `shacl-wasm-node` and `eyereasoner` are WebAssembly. Oxigraph
-went in 0.13.11, and the `.vsix` dropped from 20.2 MB to 17.5 MB with it.
+Core functionality has **no external runtime dependency at all**: HOLOS, the
+SHACL engine and the OWL 2 RL closure are one WebAssembly module,
+`semops-wasm-node`. Oxigraph went in 0.13.11, and the `.vsix` dropped from
+20.2 MB to 17.5 MB with it. The EYE reasoner went in 0.19.0, and the `.vsix`
+went from 17.1 MB to 11.3 MB.
 
 > One small packaging lesson rode along. `vsce package --no-dependencies`
 > produces an archive that packages and installs without error and **contains
@@ -320,8 +338,9 @@ went in 0.13.11, and the `.vsix` dropped from 20.2 MB to 17.5 MB with it.
 
 The Python CLI is detected via `ontologySuite.pythonCliPath` or on `PATH`, and
 is used only for the commands that genuinely need it: *Run Deep Validation*
-(full OWL2 DL reasoning), *Run Full Triplify* (the `oxi-gen` binary) and
-*Generate Documentation*. All three degrade gracefully when it is absent.
+(full OWL2 DL reasoning), *Run Full Triplify* (the suite's `triplify`, which
+runs tarka from the suite's 0.29.0, though the command's title still names
+`oxi-gen`) and *Generate Documentation*. All three degrade gracefully when it is absent.
 
 ### The DSL, outside the editor
 
@@ -336,25 +355,27 @@ Keep it at the same version as the extension. [Chapter 8](08-model-and-validate.
 
 ### The engine, the store and the triplifier
 
-Each comes two ways: as a library from PyPI (and, for two of them, npm), and as
-a command from its GitHub release.
+All three come from SemOps System, and each comes two ways: as a library from
+PyPI (and, for two of them, npm), and as a command from the GitHub release.
 
 ```bash
-pip install shacl          # the SHACL engine, as a Python library
+pip install semops-system  # all three in one wheel, and the `semops` command
+
+pip install shacl          # or one at a time: the SHACL engine, as a Python library
 pip install holosdb        # HOLOS, as a Python library
 pip install tarka-rdf      # tarka, as a Python library (imported as tarka_rdf)
 
+npm install semops-wasm    # HOLOS and the SHACL engine in one module; semops-wasm-node for require()
 npm install shacl-wasm     # or shacl-wasm-node, for require()
 npm install holos-wasm     # or holos-wasm-node, for require()
 ```
 
-**The wheels are libraries only.** Of the four PyPI packages in this manual,
-only `ontology-quality-suite` installs a command. The `shacl`, `holos` and
-`tarka` commands used in Part III come from the release archives on GitHub
-([SHACL Engine](https://github.com/pwin/SHACL_Engine/releases),
-[HOLOS](https://github.com/pwin/triplestore/releases),
-[tarka](https://github.com/pwin/tarka/releases)), built for Linux, macOS and
-Windows, each release with a `SHA256SUMS` file. Check it. An earlier edition
+**The engine wheels are libraries only.** Of the five PyPI packages in this
+manual, two install a command: `ontology-quality-suite`, and `semops-system`,
+which installs `semops` with every subcommand. `shacl`, `holosdb` and
+`tarka-rdf` install none. The `shacl`, `holos` and `tarka` commands used in
+Part III come from the [SemOps System releases](https://github.com/pwin/SemopsSystem/releases) on GitHub, built
+for Linux, macOS and Windows, each release with a `SHA256SUMS` file. Check it. An earlier edition
 said `pip install shacl` brought the command line too; it does not.
 
 Watch the names. `shacl` on crates.io is a different project, and so is `tarka`
@@ -379,7 +400,7 @@ triplifier: a partner can run them without procuring anything.
 | Write only the two reports a person and a script read | `--reports minimal` | [9](09-continuous-integration.md) |
 | Run your house rules *alongside* the built-in ones | `--sparql my-checks/ --sparql @builtin` | [8](08-model-and-validate.md) |
 | Check CSV→RDF queries against the ontology, no CSV needed | `sketch` | [10](10-ingest-and-transform.md) |
-| Actually produce RDF from CSV or Parquet | `tarka run` (or `triplify`, which drives oxi-gen) | [10](10-ingest-and-transform.md) |
+| Actually produce RDF from CSV or Parquet | `tarka run` (or `triplify`, which runs tarka for you) | [10](10-ingest-and-transform.md) |
 | Load the output straight into a store | `tarka run … --post <GSP endpoint>` | [10](10-ingest-and-transform.md) |
 | Assess real triplified data | `data` | [10](10-ingest-and-transform.md) |
 | Derive triples with SHACL-AF rules | `shacl … --advanced` | [11](11-rules-and-inference.md) |
@@ -451,12 +472,15 @@ gate is failing on something you declared `Warning`, look at where the
 declaration sits before you blame the engine.
 
 > **`--inference owlrl` and `both` are gone from the checks path.** pyshacl
-> served them, and the native engine has no OWL2-RL reasoner. Downgrading
-> silently to RDFS would have dropped findings that depend on OWL2-RL rules, so
-> the suite refuses and points you at the reasoning stage, which still builds
-> an `owlrl` closure. At 0.22.0 the refusal came as a Python traceback while
-> `--help` still offered both choices. From 0.23.0 they are not offered, and
-> asking for one is a one-line usage error.
+> served them, and the native engine then had no OWL 2 RL reasoner. Downgrading
+> silently to RDFS would have dropped findings that depend on OWL 2 RL rules, so
+> the suite refuses and points you at the reasoning stage, which builds the
+> OWL 2 RL closure, on HOLOS since 0.30.0. At 0.22.0 the refusal came as a
+> Python traceback while `--help` still offered both choices. From 0.23.0 they
+> are not offered, and asking for one is a one-line usage error. The engine has
+> been able to validate against an OWL 2 RL closure since its 0.34.0, but the
+> suite does not offer that here either: from 0.31.0 its runners refuse the
+> mode, so nothing can reach it by accident.
 >
 > **And `--inference rdfs` reached only half the suite until 0.23.0.** It was a
 > parameter of the SHACL arm alone. Under `--engine sparql` the flag was
@@ -553,9 +577,10 @@ This manual is the SemOps layer. For tool-level depth:
 | Suite [`FUSEKI.md`](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/main/docs/FUSEKI.md) | Live-store manifest spec and Python API (any SPARQL endpoint) |
 | Suite [`VERSIONING.md`](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/main/docs/VERSIONING.md) · [`UPDATING.md`](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/main/docs/UPDATING.md) | Semver for ontologies; sequencing and rollback |
 | Extension [`README.md`](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/main/README.md) · [`TUTORIAL.md`](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/main/TUTORIAL.md) | The extension; Part 11 is the DSL |
-| HOLOS [`ACCESS-CONTROL.md`](https://github.com/pwin/triplestore/blob/develop/ACCESS-CONTROL.md) · [`holosdb` README](https://github.com/pwin/triplestore/blob/HEAD/crates/holos-python/README.md) | Policy at the scan: the guarantee, and the Python API |
-| tarka [`README.md`](https://github.com/pwin/tarka/blob/main/README.md) | TARQL, OTTR, data frames, shapes from mappings |
-| SHACL Engine [`README.md`](https://github.com/pwin/SHACL_Engine) | Conformance, the `sh:conforms` default, rules, performance |
+| HOLOS [`ACCESS-CONTROL.md`](https://github.com/pwin/SemopsSystem/blob/main/holos/ACCESS-CONTROL.md) · [`holosdb` README](https://github.com/pwin/SemopsSystem/blob/main/holos/crates/holos-python/README.md) | Policy at the scan: the guarantee, and the Python API |
+| tarka [`README.md`](https://github.com/pwin/SemopsSystem/blob/main/tarka/README.md) | TARQL, OTTR, data frames, shapes from mappings |
+| SHACL Engine [`README.md`](https://github.com/pwin/SemopsSystem/blob/main/shacl/README.md) | Conformance, the `sh:conforms` default, rules, performance |
+| SemOps System [`README.md`](https://github.com/pwin/SemopsSystem/blob/main/README.md) · [`versions.toml`](https://github.com/pwin/SemopsSystem/blob/main/versions.toml) | The three engines as one release, and the version every consumer pins |
 
 The testing repository deserves a sentence of its own, because you never install
 it and it is the most useful of the lot to *read*.

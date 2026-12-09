@@ -4,13 +4,13 @@
   "description": "Node packages the SemOps Manual's evidence runs: the DSL, the WebAssembly engines, and TypeScript to check and run DSL scripts",
   "license": "MIT",
   "dependencies": {
-    "ontology-suite": "0.17.3",
-    "shacl-wasm-node": "0.3.9",
-    "holos-wasm-node": "0.27.0",
-    "n3": "2.13.12",
     "@types/n3": "1.26.6",
-    "typescript": "7.0.2",
+    "holos-wasm-node": "0.34.1",
+    "n3": "2.13.12",
+    "ontology-suite": "0.19.1",
+    "semops-wasm-node": "0.34.1",
+    "shacl-wasm-node": "0.34.1",
     "tsx": "4.23.15",
-    "shacl-wasm-node-0.3.8": "npm:shacl-wasm-node@0.3.8"
+    "typescript": "7.0.2"
   }
 }

@@ -2,8 +2,8 @@
 
     python tools/fetch_binaries.py
 
-For this machine's platform, fetches `shacl` (SHACL Engine 0.3.9), `tarka`
-(0.3.1) and `holos` + `holos-server` (HOLOS 0.27.0) from their GitHub releases,
+For this machine's platform, fetches `shacl`, `tarka` and `holos` + `holos-server`
+from the SemOps System 0.34.1 release, which builds all three from one commit,
 verifies each archive against the release's SHA256SUMS, and unpacks it under
 evidence/bin/. Nothing is installed anywhere else. If a binary is already
 there, it is left alone; a superseded version of it is removed.
@@ -21,9 +21,9 @@ from pathlib import Path
 
 BIN = Path(__file__).resolve().parent.parent / "bin"
 RELEASES = {
-    "shacl": ("pwin/SHACL_Engine", "v0.3.9", "shacl-0.3.9-{target}"),
-    "tarka": ("pwin/tarka", "v0.3.1", "tarka-0.3.1-{target}"),
-    "holos": ("pwin/triplestore", "v0.27.0", "holos-0.27.0-{target}"),
+    "shacl": ("pwin/SemopsSystem", "v0.34.1", "shacl-0.34.1-{target}"),
+    "tarka": ("pwin/SemopsSystem", "v0.34.1", "tarka-0.34.1-{target}"),
+    "holos": ("pwin/SemopsSystem", "v0.34.1", "holos-0.34.1-{target}"),
 }
 
 

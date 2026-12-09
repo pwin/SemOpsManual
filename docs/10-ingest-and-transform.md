@@ -173,7 +173,7 @@ and needs no production data in CI.
 ## 10.3 Stage 2: produce real RDF with `tarka`
 
 The previous editions used `oxi-gen`, Semantic Arts' TARQL engine, which the
-suite's `triplify` command drives. That still works. But the toolchain now has a
+suite's `triplify` command drove until its 0.29.0. The toolchain now has a
 triplifier of its own, **tarka**, and it is the one I would reach for first.
 
 ```bash
@@ -328,14 +328,20 @@ protocol reaches every store alike. tarka works in RDF 1.1 and SPARQL 1.1, and
 builds the SHACL engine without its RDF 1.2 feature so that nothing in its build
 starts parsing RDF 1.2 by accident.
 
-### The suite's `triplify`, for now
+### The suite's `triplify`
 
-`python -m ontology_suite triplify` still shells out to the `oxi-gen` binary
-(`--oxi-gen-bin`, or `ONTOLOGY_SUITE_OXI_GEN_BIN`), as does the extension's *Run
-Full Triplify*. Neither knows about tarka yet. Point `data` at tarka's output,
-as the rest of this chapter does, and nothing downstream notices the
-difference. If you have no `oxi-gen` build, `triplify` says so in a warning and
-produces nothing ([Chapter 14](14-coverage-and-gaps.md) §14.7).
+Up to 0.28.0, `python -m ontology_suite triplify` shelled out to an `oxi-gen`
+binary (`--oxi-gen-bin`, or `ONTOLOGY_SUITE_OXI_GEN_BIN`), and without one it
+said so in a warning and produced nothing. From 0.29.0 `triplify` runs tarka,
+which comes with the suite: it is in `semops-system`, which the suite installs
+anyway, so there is nothing more to build or point at. The suite compared the
+two before switching, on 25 real CSV and TARQL pairs and every option it
+passes, and got the same graph from both, except on two inputs that made
+`oxi-gen` panic and that tarka handled. `--oxi-gen-bin` is still accepted, and
+warns that it is ignored. The extension's *Run Full Triplify* calls the suite's
+`triplify`, so it runs tarka too, whatever its title says. Call `tarka run`
+yourself, as the rest of this chapter does, when you want its own options;
+either way, nothing downstream notices the difference.
 
 ---
 

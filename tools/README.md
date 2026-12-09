@@ -1,27 +1,34 @@
 # Build tools
 
-Produces the A4 print edition from the Markdown chapters.
+Produces the A4 print edition and the EPUB edition from the Markdown chapters.
 
 ```bash
 cd tools
 npm install
 npx puppeteer browsers install chrome-headless-shell   # once
-node build-pdf.mjs
+node build-pdf.mjs                 # renders the diagrams, writes the PDF
+node build-epub.mjs --skip-render  # the same book for e-readers, reusing those diagrams
 ```
 
-Output lands in `build/SemOps-Manual-A4.pdf`, which is git-ignored — the PDF is
-**published as a release asset, not committed**, so the repository does not gain
-a ~3 MB binary on every revision.
+Output lands in `build/SemOps-Manual-A4.pdf` and `build/SemOps-Manual.epub`, which
+are git-ignored — both are **published as release assets, not committed**, so the
+repository does not gain a few MB of binary on every revision.
+
+The EPUB is the book the PDF prints: `build-epub.mjs` imports `build-pdf.mjs`'s
+assembly and index rather than repeating them. What differs is what an e-reader
+needs: diagrams reflow with the text instead of being sized in millimetres, there
+are no typst page breaks, and each chapter is its own file. Styling is `epub.css`.
 
 To publish a new edition:
 
 ```bash
 cp build/SemOps-Manual-A4.pdf build/SemOps-Manual-vX.Y.Z-A4.pdf
-gh release create vX.Y.Z build/SemOps-Manual-vX.Y.Z-A4.pdf \
+cp build/SemOps-Manual.epub   build/SemOps-Manual-vX.Y.Z.epub
+gh release create vX.Y.Z build/SemOps-Manual-vX.Y.Z-A4.pdf build/SemOps-Manual-vX.Y.Z.epub \
   --title "vX.Y.Z — The SemOps Manual" --notes-file NOTES.md --latest
 ```
 
-Version the asset filename. A downloaded `SemOps-Manual-A4.pdf` is ambiguous
+Version the asset filenames. A downloaded `SemOps-Manual-A4.pdf` is ambiguous
 once a reader has two of them.
 
 ## Web edition

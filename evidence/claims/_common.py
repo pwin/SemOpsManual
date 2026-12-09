@@ -19,12 +19,16 @@ HOLOS_URL = f"http://127.0.0.1:{HOLOS_PORT}"
 
 _GH = "https://github.com/pwin"
 REPOS = {
-    "suite": (f"{_GH}/consolidated-ontology-quality-suite-python", "d9300e62b8c142367ad14f52d3d2fd7ff6d6021b"),   # v0.28.0
-    "webapp": (f"{_GH}/consolidated-ontology-quality-suite-webapp", "0c1be110af1175ddc98a354c2010814d39b57902"),   # v0.18.0
+    "suite": (f"{_GH}/consolidated-ontology-quality-suite-python", "85799176a68994cf15bdd26cd5aab64dcd68da26"),   # v0.32.0
+    "webapp": (f"{_GH}/consolidated-ontology-quality-suite-webapp", "a870414cd1ee004dac9e04ac18164fee6680aea4"),   # v0.19.1
     "shacl": (f"{_GH}/SHACL_Engine", "75cdb434220305a19ba922776768de04fb8ed13d"),   # v0.3.9
     "holos": (f"{_GH}/triplestore", "1034260144088cac1b96678f37679a44b1f50f9d"),   # v0.27.0
     "tarka": (f"{_GH}/tarka", "0cecf53b06d2c95a840b8aa6f4087f44e81a06da"),   # v0.3.1
     "testing": (f"{_GH}/consolidated-ontology-quality-suite-python-testing", "05ec27d13c2018c8427eb8cfe5a98474ee522789"),
+    # The engines' code now lives in one workspace, each under its own folder. Their old
+    # repositories are archived, so commit() links into them still resolve, but a file
+    # quoted as the engine's current documentation is quoted from here.
+    "semops": (f"{_GH}/SemopsSystem", "9dbdc4f2223512c57d093033ccbf729349dcd24e"),   # v0.34.1
     "manual": (f"{_GH}/SemOpsManual", ""),
 }
 
@@ -33,7 +37,13 @@ def commit(repo: str, sha: str) -> str:
     return f"{REPOS[repo][0]}/commit/{sha}"
 
 
+# A file of an engine is read from its folder in SemOps System at the pinned release.
+_IN_SEMOPS = {"shacl": "shacl/", "holos": "holos/", "tarka": "tarka/"}
+
+
 def file(repo: str, path: str, lines: str = "", ref: str = "") -> str:
+    if repo in _IN_SEMOPS and not ref:
+        repo, path = "semops", _IN_SEMOPS[repo] + path
     base, pinned = REPOS[repo]
     anchor = ""
     if lines:

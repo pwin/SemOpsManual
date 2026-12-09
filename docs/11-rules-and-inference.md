@@ -46,7 +46,7 @@ npm install shacl-wasm   # ESM build for bundlers; shacl-wasm-node for require()
 ```
 
 The `shacl` command used in the rest of this chapter comes from the engine's
-[GitHub releases](https://github.com/pwin/SHACL_Engine/releases), not from PyPI.
+[GitHub releases](https://github.com/pwin/SemopsSystem/releases), SemOps System's, not from PyPI.
 
 From Python, rules are reached through the `inference` argument rather than a
 separate flag:
@@ -576,8 +576,9 @@ them alike will eventually go green on a rule set that never ran.
 > `conforms false` and exited 0, with either of its validators, so a CI step built
 > on it passed on the violations it was there to stop. From 0.22.0 it exits as
 > the `shacl` CLI does: 0 conforms, 1 does not, 2 could not validate (a missing
-> file, an unknown `--engine`, or a shapes graph the chosen engine refuses, such as
-> `sh:sparql` under `--engine native`). It also defaults to the `adapted`
+> file, an unknown `--engine`, or, up to HOLOS 0.27.0, a shapes graph the chosen
+> engine refused, such as `sh:sparql` under `--engine native`, which both engines
+> validate from 0.31.0). It also defaults to the `adapted`
 > validator now, as `holosdb`'s `Store.validate()` always has, so the same shapes
 > no longer pass in one place and are refused in the other. On 0.21.x, gate with
 > the `shacl` CLI, or from Python, where `Store.validate()` returns a dictionary
