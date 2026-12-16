@@ -227,17 +227,18 @@ CLAIMS = [
           checks="26 total (2 V, 22 W, 2 I), exit 1, LOG-001 once and REA-021 once"),
 
     Claim("C09.15", "The testing repository: 166 passed, 10 skipped", "09",
-          (F, "**166 passed, 10 skipped**. The engine move changed none of it; the one test more"), "run",
+          (F, "**166 passed, 10 skipped**. The engine moves changed none of it; the one test more"), "run",
           steps=[Step("uv run pytest -q", cwd="$EVIDENCE_TESTING_REPO", timeout=900)],
           check=has(0, "166 passed, 10 skipped"), checks="pytest reports 166 passed, 10 skipped",
-          needs=["testing-repo", "oxi-gen"],
+          needs=["testing-repo"],
           notes="Set EVIDENCE_TESTING_REPO to a clone of the testing repository at "
-                f"[05ec27d]({commit('testing', '05ec27d13c2018c8427eb8cfe5a98474ee522789')}). It installs the suite "
-                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.28.0 here), and its competency "
-                "tests triplify with oxi-gen, found through ONTOLOGY_SUITE_OXI_GEN_BIN (0.5.1 here). The run resolved "
-                "holosdb 0.26.4 and shacl 0.3.8 from the testing repository's own lock. At 6cdfb14, with suite "
-                "0.23.0, holosdb 0.21.0 and shacl 0.3.3, it was 165 passed, 10 skipped. Without oxi-gen 40 of those "
-                "tests error at setup, saying so."),
+                f"[2733ea9]({commit('testing', '2733ea99e9ea8ef2b1e7b4f3981c65d988299693')}). It installs the suite "
+                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.32.2 here), and the run "
+                "resolved semops-system 0.35.0 from the testing repository's own lock. The competency tests no "
+                "longer need oxi-gen: the suite's `triplify` has run tarka since 0.29.0, and this run had no oxi-gen "
+                "installed. On 18 November, at 05ec27d with suite 0.28.0, holosdb 0.26.4 and shacl 0.3.8, it was "
+                "166 passed, 10 skipped as well; at 6cdfb14, with suite 0.23.0, holosdb 0.21.0 and shacl 0.3.3, "
+                "165 passed, 10 skipped."),
 
     Claim("C09.16", "The competency board: 27 green, 0 red", "09",
           (F, "Re-run for this edition: **27 green, 0 red**, in two minutes."), "run",

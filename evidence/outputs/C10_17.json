@@ -2,12 +2,12 @@
  "id": "C10.17",
  "status": "PASS",
  "detail": "step 1 output contains 'Triplified 1 file(s)', 'employees.ttl'; step 1 output has none of 'oxi-gen'",
- "ran": "2026-12-09",
+ "ran": "2026-12-16",
  "steps": [
   {
    "cmd": "ontology-quality-suite triplify --csv-dir fixtures/acme_robotics --queries fixtures/acme_robotics --out-dir work/C10_17/out",
    "rc": 0,
-   "seconds": 1.6,
+   "seconds": 2.0,
    "stdout": "Triplified 1 file(s) into ./work/C10_17/out\n  - work/C10_17/out/employees.ttl\n",
    "stderr": ""
   }

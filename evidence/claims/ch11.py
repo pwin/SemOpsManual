@@ -69,8 +69,8 @@ CLAIMS = [
           (F, "**The surfaces disagreed for two releases.**"), "run",
           scripts=["scripts/wasm_conforms.mjs"],
           steps=[Step(f"node scripts/wasm_conforms.mjs {S}")],
-          check=has(0, "shacl-wasm-node 0.34.1  shapes-warning.ttl     conforms=false"),
-          checks="shacl-wasm-node 0.34.1 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)",
+          check=has(0, "shacl-wasm-node 0.35.0  shapes-warning.ttl     conforms=false"),
+          checks="shacl-wasm-node 0.35.0 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)",
           needs=["node"],
           sources=[src("engine commit 2eea15d", commit("shacl", "2eea15d58b6a9bf277c13a9dfbef93d47f1d5aa3"))]),
 
@@ -287,7 +287,7 @@ CLAIMS = [
 
     Claim("C11.26", "The editor asks for inference 'none', deliberately", "11",
           (F, "`shacl-wasm-node` 0.3.2, so the capability is present, but its runner still asks"), "source",
-          sources=[src("extension src/checks/shaclRunner.ts", file("webapp", "src/checks/shaclRunner.ts", "25-31"),
+          sources=[src("extension src/checks/shaclRunner.ts", file("webapp", "src/checks/shaclRunner.ts", "28-34"),
                        "so this deliberately stays at `\"none\"`")]),
 
     Claim("C11.27", "Named graphs are flattened", "11",

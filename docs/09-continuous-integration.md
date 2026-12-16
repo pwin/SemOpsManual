@@ -625,13 +625,13 @@ Seventeen fixtures, of which a sample:
 | `09-profile-violations` | `unionOf`, `complementOf`, `minCardinality 4` | `REA-010`, `REA-011`, `REA-012` |
 | `14-blank-node-focus` | untagged labels on anonymous restrictions and an `owl:Axiom` | `STY-003`, with a message |
 
-Re-run for this edition against suite 0.28.0, holosdb 0.26.4 and `shacl` 0.3.8:
-**166 passed, 10 skipped**. The engine move changed none of it; the one test more
+Re-run for this edition against suite 0.32.2 and SemOps System 0.35.0:
+**166 passed, 10 skipped**. The engine moves changed none of it; the one test more
 than the 165 first recorded is one the repository has gained since. No fixture or
 expectation needed touching, and that is the point of what follows. (To run it
-yourself you need the suite checked out beside it, which is what it tests, and
-`oxi-gen` for the competency tests. Without `oxi-gen` forty of them stop at setup
-and say why.)
+yourself you need the suite checked out beside it, which is what it tests. The
+competency tests needed an `oxi-gen` build as well until the suite's 0.29.0, whose
+`triplify` runs tarka.)
 
 **Assert check identifiers, not counts.** This is the whole trick. A regression
 then shows up as *"`LOG-004` no longer fires"*, a named and actionable failure,
