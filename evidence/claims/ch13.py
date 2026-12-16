@@ -174,7 +174,7 @@ CLAIMS = [
           checks="the same five answers as the Python API", needs=["holos-cli"]),
 
     Claim("C13.09", "8 ns per quad, by HOLOS's own measurement", "13",
-          (F, "All verified at 0.34.1. HOLOS measures the cost at 8 ns per quad, about 1% of"), "source",
+          (F, "All verified at 0.35.0. HOLOS measures the cost at 8 ns per quad, about 1% of"), "source",
           sources=[src("HOLOS ACCESS-CONTROL.md", file("holos", "ACCESS-CONTROL.md", "44"),
                        "It costs **8 ns per quad** — measured, and about 1% of what decoding the quad costs.")]),
 
@@ -207,7 +207,7 @@ CLAIMS = [
                        "Engine::with_transient_graph loads input inside a commit scope that is always rolled back"),
                    src("HOLOS commit 82e4d66, 'Cut 0.21.1'", commit("holos", "82e4d6686b3563db502ea68098a6f3fc9ce75d6b"),
                        "validation leaves nothing in the store it validates")],
-          notes="The recorded run uses 0.34.1, so it shows the fix made in 0.21.1, and the results "
+          notes="The recorded run uses 0.35.0, so it shows the fix made in 0.21.1, and the results "
                 "the dictionary carries from 0.23.0. The same steps against the published 0.21.0 "
                 "gave: `violations [2, 4, 6]` for both engines; a 5-quad `urn:holos:python:shapes` graph after one "
                 "call, still there after reopening a persistent store; no warning for a planted leftover; and from "
@@ -246,10 +246,12 @@ CLAIMS = [
           (F, "| Python · JS | HOLOS (`holosdb`, `holos-wasm`) | Policy at the scan, RDF 1.2, GeoSPARQL; early |"), "run",
           scripts=["scripts/holos_facts.py"],
           steps=[Step("python scripts/holos_facts.py")],
-          check=has(0, "GeoSPARQL functions registered: 77", "includes geof:buffer and geof:boundary: True / True"),
-          checks="the holosdb wheel registers 77 GeoSPARQL functions",
-          notes="49 at HOLOS 0.27.0. SemOps System 0.34.0 added the 18 GeoSPARQL 1.1 functions spargeo lacks, "
-                "taking HOLOS from 45 of the specification's 74 geof: functions to 63, plus spatial aggregates."),
+          check=has(0, "GeoSPARQL functions registered: 78", "includes geof:buffer and geof:boundary: True / True"),
+          checks="the holosdb wheel registers 78 GeoSPARQL functions",
+          notes="49 at HOLOS 0.27.0, and 77 at SemOps System 0.34.1. SemOps System 0.34.0 added the 18 GeoSPARQL "
+                "1.1 functions spargeo lacks, taking HOLOS from 45 of the specification's 74 geof: functions to 63, "
+                "plus spatial aggregates. At 0.35.0 all 74 are registered, geof:asDGGS the last, beside four "
+                "transform functions: Jena's three and HOLOS's own."),
 
     Claim("C13.15", "The editor's checks run on holos-wasm-node", "13",
           (F, "HOLOS appears in the editor too: the VS Code extension's checks run on"), "source", same_as="C07.04"),

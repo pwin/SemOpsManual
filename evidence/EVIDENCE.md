@@ -54,8 +54,8 @@ are recorded but never asserted.
 
 **Which versions.** The packages are installed as a reader would install them,
 from PyPI and npm, not from any repository's lock file. Here that comes to the
-same thing: semops-system resolves to 0.34.1, which the suite's own 0.32.0
-release locks and whose WebAssembly build the 0.19.1 extension bundles (C07.04,
+same thing: semops-system resolves to 0.35.0, which the suite's own 0.32.2
+release locks and whose WebAssembly build the 0.19.2 extension bundles (C07.04,
 C07.33).
 The lock held holosdb 0.15.0 at 0.22.0 (C07.17), which is why it is not what this
 reads. Where a release changed what a claim should see, the claim checks the
@@ -84,12 +84,12 @@ free on 127.0.0.1, where the live-store claims start `holos-server`.
   seed 5, which ran in every recorded attempt.
 - `EVIDENCE_TESTING_REPO`, set to a checkout of the
   [testing repository](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing)
-  at `31bda0d`, lets C09.15 and C09.16 run its test suite and competency board.
+  at `2733ea9`, lets C09.15 and C09.16 run its test suite and competency board.
   Use a clone you do not mind it writing into: both rewrite generated files. That
   repository installs the suite from a sibling checkout,
-  `../consolidated_ontology_suite_python` (at `v0.25.0` for the recorded run), and
-  its competency tests triplify with oxi-gen, which the suite finds through
-  `ONTOLOGY_SUITE_OXI_GEN_BIN`. If the clone lives in a temporary folder, make it
+  `../consolidated_ontology_suite_python` (at `v0.32.2` for the recorded run). Its
+  competency tests used to triplify with oxi-gen; since the suite's 0.29.0
+  `triplify` runs tarka, and they need nothing more. If the clone lives in a temporary folder, make it
   with `git clone --no-local`: a local clone hardlinks the object files, which
   keep their old dates, and a temp-folder cleaner will take them.
 - `EVIDENCE_REPOS`, the folder holding local clones of the six repositories
@@ -136,22 +136,22 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 |---|---|
 | python | 3.12.13 |
 | platform | Windows 11 (AMD64) |
-| PyPI ontology-quality-suite | 0.32.0 |
-| PyPI semops-system | 0.34.1 |
-| PyPI shacl | 0.34.1 |
-| PyPI holosdb | 0.34.1 |
-| PyPI tarka-rdf | 0.34.1 |
+| PyPI ontology-quality-suite | 0.32.2 |
+| PyPI semops-system | 0.35.0 |
+| PyPI shacl | 0.35.0 |
+| PyPI holosdb | 0.35.0 |
+| PyPI tarka-rdf | 0.35.0 |
 | PyPI rdflib | 7.6.0 |
 | PyPI pyoxigraph | 0.5.13 |
 | PyPI polars | 2.2.0 |
-| release shacl | shacl 0.34.1 |
-| release tarka | tarka 0.34.1 |
-| release holos | holos 0.34.1 (9dbdc4f) |
+| release shacl | shacl 0.35.0 |
+| release tarka | tarka 0.35.0 |
+| release holos | holos 0.35.0 (9e5d90a) |
 | node | v22.21.1 |
 | npm ontology-suite | 0.19.1 |
-| npm semops-wasm-node | 0.34.1 |
-| npm shacl-wasm-node | 0.34.1 |
-| npm holos-wasm-node | 0.34.1 |
+| npm semops-wasm-node | 0.35.0 |
+| npm shacl-wasm-node | 0.35.0 |
+| npm holos-wasm-node | 0.35.0 |
 | npm typescript | 7.0.2 |
 | java (for HermiT) | openjdk version "25.0.3" 2026-04-21 LTS |
 | oxi-gen (testing repo only) | oxi_gen 0.5.1 |
@@ -164,18 +164,18 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C00.01 — A 61-check registry](#c00-01) | Reproduced here | PASS (2026-12-09) |
+| [C00.01 — A 61-check registry](#c00-01) | Reproduced here | PASS (2026-12-16) |
 | [C00.02 — Every Part III command was executed, and re-run for this edition](#c00-02) | Argument | Argument |
-| [C00.03 — Twenty diagrams](#c00-03) | Reproduced here | PASS (2026-12-09) |
-| [C00.04 — pip install shacl gives the library only](#c00-04) | Reproduced here | PASS (2026-12-09) |
-| [C00.05 — 54 or 55, and REA-021 or REA-022](#c00-05) | Reproduced here | PASS (2026-12-09) |
-| [C00.06 — Everything else is exactly reproducible](#c00-06) | Reproduced here | PASS (2026-12-09) |
+| [C00.03 — Twenty diagrams](#c00-03) | Reproduced here | PASS (2026-12-16) |
+| [C00.04 — pip install shacl gives the library only](#c00-04) | Reproduced here | PASS (2026-12-16) |
+| [C00.05 — 54 or 55, and REA-021 or REA-022](#c00-05) | Reproduced here | PASS (2026-12-16) |
+| [C00.06 — Everything else is exactly reproducible](#c00-06) | Reproduced here | PASS (2026-12-16) |
 
 ### 1. The business case
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C01.01 — Ten systems, forty-five pairings; twenty, a hundred and ninety](#c01-01) | Reproduced here | PASS (2026-12-09) |
+| [C01.01 — Ten systems, forty-five pairings; twenty, a hundred and ninety](#c01-01) | Reproduced here | PASS (2026-12-16) |
 | [C01.02 — An ontology decays without deliberate maintenance](#c01-02) | Argument | Argument |
 
 ### 2. People and cognition
@@ -184,27 +184,27 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 |---|---|---|
 | [C02.01 — Building the vocabulary exposes fracture lines](#c02-01) | Argument | Argument |
 | [C02.02 — Organisations move from labels to verbs](#c02-02) | Argument | Argument |
-| [C02.03 — gist 14.1.0: 42 of 66 object properties constrain neither; gist 13: 40 of 63](#c02-03) | Reproduced here | PASS (2026-12-09) |
-| [C02.04 — 479 findings, 23 once scoped](#c02-04) | Reproduced here | PASS (2026-12-09) |
+| [C02.03 — gist 14.1.0: 42 of 66 object properties constrain neither; gist 13: 40 of 63](#c02-03) | Reproduced here | PASS (2026-12-16) |
+| [C02.04 — 479 findings, 23 once scoped](#c02-04) | Reproduced here | PASS (2026-12-16) |
 
 ### 3. Across the boundary: peers and supply chains
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C03.01 — foaf:name has domain owl:Thing, and the suite has been taught it](#c03-01) | Reproduced here | PASS (2026-12-09) |
-| [C03.02 — version-diff says MAJOR, with the machine-readable diff](#c03-02) | Reproduced here | PASS (2026-12-09) |
-| [C03.03 — The tombstone is read in both directions](#c03-03) | Reproduced here | PASS (2026-12-09) |
-| [C03.04 — Policy at the scan for a consortium](#c03-04) | Reproduced here | PASS (2026-12-09) |
-| [C03.05 — A registry is a distributable artefact](#c03-05) | Reproduced here | PASS (2026-12-09) |
-| [C03.06 — Speak the protocol, not the product](#c03-06) | Reproduced here | PASS (2026-12-09) |
+| [C03.01 — foaf:name has domain owl:Thing, and the suite has been taught it](#c03-01) | Reproduced here | PASS (2026-12-16) |
+| [C03.02 — version-diff says MAJOR, with the machine-readable diff](#c03-02) | Reproduced here | PASS (2026-12-16) |
+| [C03.03 — The tombstone is read in both directions](#c03-03) | Reproduced here | PASS (2026-12-16) |
+| [C03.04 — Policy at the scan for a consortium](#c03-04) | Reproduced here | PASS (2026-12-16) |
+| [C03.05 — A registry is a distributable artefact](#c03-05) | Reproduced here | PASS (2026-12-16) |
+| [C03.06 — Speak the protocol, not the product](#c03-06) | Reproduced here | PASS (2026-12-16) |
 
 ### 4. From research to industry
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C04.01 — REA-022 carries owlready2's internal error](#c04-01) | Reproduced here | PASS (2026-12-09) |
-| [C04.02 — The failure is in owlready2's loader, not HermiT](#c04-02) | Reproduced here | PASS (2026-12-09) |
-| [C04.03 — Without Java, the operating system's message; LOG-001 regardless](#c04-03) | Reproduced here | PASS (2026-12-09) |
+| [C04.01 — REA-022 carries owlready2's internal error](#c04-01) | Reproduced here | PASS (2026-12-16) |
+| [C04.02 — The failure is in owlready2's loader, not HermiT](#c04-02) | Reproduced here | PASS (2026-12-16) |
+| [C04.03 — Without Java, the operating system's message; LOG-001 regardless](#c04-03) | Reproduced here | PASS (2026-12-16) |
 | [C04.04 — A perfect SHACL score broke production; 0.3.1 took 425](#c04-04) | Cited from upstream | Cited from upstream |
 | [C04.05 — HOLOS reports correctness and coverage: 511 of 511, 82%](#c04-05) | Cited from upstream | Cited from upstream |
 | [C04.06 — A research artefact's implicit expiry date](#c04-06) | Argument | Argument |
@@ -215,8 +215,8 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 |---|---|---|
 | [C05.01 — Grounding in graphs improves step-wise reasoning and recall](#c05-01) | Argument | Argument |
 | [C05.02 — findings.txt is addressed to a person or an agent](#c05-02) | Cited from upstream | Cited from upstream |
-| [C05.03 — Tombstones at 100% apply; guesses at 57% do not](#c05-03) | Reproduced here | PASS (2026-12-09) |
-| [C05.04 — An agent as a principal with roles](#c05-04) | Reproduced here | PASS (2026-12-09) |
+| [C05.03 — Tombstones at 100% apply; guesses at 57% do not](#c05-03) | Reproduced here | PASS (2026-12-16) |
+| [C05.04 — An agent as a principal with roles](#c05-04) | Reproduced here | PASS (2026-12-16) |
 
 ### 6. Stages and stories
 
@@ -228,19 +228,19 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C07.01 — The versions every Part III number was measured against](#c07-01) | Reproduced here | PASS (2026-12-09) |
+| [C07.01 — The versions every Part III number was measured against](#c07-01) | Reproduced here | PASS (2026-12-16) |
 | [C07.02 — The engine changed and Chapter 9's figures did not](#c07-02) | Cited from upstream | Cited from upstream |
-| [C07.03 — One registry: 61 checks in ten categories, 44 SPARQL files and 6 shape files](#c07-03) | Reproduced here | PASS (2026-12-09) |
+| [C07.03 — One registry: 61 checks in ten categories, 44 SPARQL files and 6 shape files](#c07-03) | Reproduced here | PASS (2026-12-16) |
 | [C07.04 — The editor runs the same engines at the same versions](#c07-04) | Cited from upstream | Cited from upstream |
-| [C07.33 — sh:datatype xsd:gYear: the editor and CI give one answer since extension 0.18.1](#c07-33) | Reproduced here | PASS (2026-12-09) |
-| [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05) | Reproduced here | PASS (2026-12-09) |
+| [C07.33 — sh:datatype xsd:gYear: the editor and CI give one answer since extension 0.18.1](#c07-33) | Reproduced here | PASS (2026-12-16) |
+| [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05) | Reproduced here | PASS (2026-12-16) |
 | [C07.06 — STY-003's message vanished on 60 of 65 findings](#c07-06) | Cited from upstream | Cited from upstream |
-| [C07.07 — STR() of a blank node: lenient, conformant, and the guard](#c07-07) | Reproduced here | PASS (2026-12-09) |
+| [C07.07 — STR() of a blank node: lenient, conformant, and the guard](#c07-07) | Reproduced here | PASS (2026-12-16) |
 | [C07.08 — pyshacl stays as a witness because it caught a real regression](#c07-08) | Cited from upstream | Cited from upstream |
 | [C07.09 — Positional dedup, '[a blank node]' in both repositories, owlrl leaves the checks path](#c07-09) | Cited from upstream | Cited from upstream |
 | [C07.10 — The extension adds six checks of its own: three MDL, three MAL](#c07-10) | Cited from upstream | Cited from upstream |
 | [C07.11 — VOC-001 is declared, not runnable, by the CLI](#c07-11) | Cited from upstream | Cited from upstream |
-| [C07.12 — Severity belongs to the shape that produces the result](#c07-12) | Reproduced here | PASS (2026-12-09) |
+| [C07.12 — Severity belongs to the shape that produces the result](#c07-12) | Reproduced here | PASS (2026-12-16) |
 | [C07.13 — The registry declares; the directories decide](#c07-13) | Cited from upstream | Cited from upstream |
 | [C07.14 — Eleven CLI-only checks, three extension-only](#c07-14) | Cited from upstream | Cited from upstream |
 | [C07.15 — A sixteen-case comment fixture both repositories carry](#c07-15) | Cited from upstream | Cited from upstream |
@@ -248,79 +248,79 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 | [C07.17 — A locked dependency does not move with pip --upgrade](#c07-17) | Cited from upstream | Cited from upstream |
 | [C07.18 — Oxigraph went in 0.13.11; the .vsix shrank from 20.2 to 17.5 MB](#c07-18) | Cited from upstream | Cited from upstream |
 | [C07.19 — vsce --no-dependencies packages an extension with no engines](#c07-19) | Cited from upstream | Cited from upstream |
-| [C07.20 — Two packages install a command: the suite and semops-system](#c07-20) | Reproduced here | PASS (2026-12-09) |
+| [C07.20 — Two packages install a command: the suite and semops-system](#c07-20) | Reproduced here | PASS (2026-12-16) |
 | [C07.21 — Each release carries SHA256SUMS](#c07-21) | Cited from upstream | Cited from upstream |
-| [C07.22 — --engine: native misses QUA-004; sparql and both give 23](#c07-22) | Reproduced here | PASS (2026-12-09) |
-| [C07.23 — The engine choice is not about speed at this size](#c07-23) | Reproduced here | PASS (2026-12-09) |
+| [C07.22 — --engine: native misses QUA-004; sparql and both give 23](#c07-22) | Reproduced here | PASS (2026-12-16) |
+| [C07.23 — The engine choice is not about speed at this size](#c07-23) | Reproduced here | PASS (2026-12-16) |
 | [C07.24 — Until 0.6.0 the shapes put sh:severity in the wrong place](#c07-24) | Cited from upstream | Cited from upstream |
-| [C07.25 — My own node-shape severity mistake](#c07-25) | Reproduced here | PASS (2026-12-09) |
-| [C07.26 — --inference owlrl is refused: a traceback at 0.22.0, a usage error from 0.23.0](#c07-26) | Reproduced here | PASS (2026-12-09) |
-| [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27) | Reproduced here | PASS (2026-12-09) |
-| [C07.28 — --verbose shows what each input resolved to](#c07-28) | Reproduced here | PASS (2026-12-09) |
-| [C07.29 — Each deliberate flaw produces exactly one finding](#c07-29) | Reproduced here | PASS (2026-12-09) |
-| [C07.30 — v2 renames Engineer, with a migration annotation, and adds a class and a property](#c07-30) | Reproduced here | PASS (2026-12-09) |
+| [C07.25 — My own node-shape severity mistake](#c07-25) | Reproduced here | PASS (2026-12-16) |
+| [C07.26 — --inference owlrl is refused: a traceback at 0.22.0, a usage error from 0.23.0](#c07-26) | Reproduced here | PASS (2026-12-16) |
+| [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27) | Reproduced here | PASS (2026-12-16) |
+| [C07.28 — --verbose shows what each input resolved to](#c07-28) | Reproduced here | PASS (2026-12-16) |
+| [C07.29 — Each deliberate flaw produces exactly one finding](#c07-29) | Reproduced here | PASS (2026-12-16) |
+| [C07.30 — v2 renames Engineer, with a migration annotation, and adds a class and a property](#c07-30) | Reproduced here | PASS (2026-12-16) |
 | [C07.31 — The testing repository: seventeen fixtures, a 38-question board](#c07-31) | Cited from upstream | Cited from upstream |
-| [C07.32 — A lenient engine let a check pass in tests and fail in the field](#c07-32) | Reproduced here | PASS (2026-12-09) |
+| [C07.32 — A lenient engine let a check pass in tests and fail in the field](#c07-32) | Reproduced here | PASS (2026-12-16) |
 
 ### 8. Model and validate
 
 | Claim | Kind | Result |
 |---|---|---|
 | [C08.01 — Outline prompts resolve restriction names since 0.14.0](#c08-01) | Cited from upstream | Cited from upstream |
-| [C08.02 — Run Local Checks reads 44 SPARQL and 6 SHACL files from the 61-check registry](#c08-02) | Reproduced here | PASS (2026-12-09) |
+| [C08.02 — Run Local Checks reads 44 SPARQL and 6 SHACL files from the 61-check registry](#c08-02) | Reproduced here | PASS (2026-12-16) |
 | [C08.03 — Six checks only the editor has: three MDL, and since 0.16.0 three MAL](#c08-03) | Cited from upstream | Cited from upstream |
 | [C08.04 — VOC-001 is declared in the registry but only the extension runs it](#c08-04) | Cited from upstream | Cited from upstream |
 | [C08.05 — Eleven checks the editor cannot produce, two held back explicitly](#c08-05) | Cited from upstream | Cited from upstream |
-| [C08.06 — The CLI catches the typo as STR-001, not VOC-001](#c08-06) | Reproduced here | PASS (2026-12-09) |
+| [C08.06 — The CLI catches the typo as STR-001, not VOC-001](#c08-06) | Reproduced here | PASS (2026-12-16) |
 | [C08.07 — Sixteen checks offer a Quick Fix](#c08-07) | Cited from upstream | Cited from upstream |
 | [C08.08 — Blank nodes cross the repair boundary as skolem IRIs](#c08-08) | Cited from upstream | Cited from upstream |
 | [C08.09 — A literal's base direction survives a repair since 0.13.12](#c08-09) | Cited from upstream | Cited from upstream |
 | [C08.10 — Refactoring masks comments since 0.13.5](#c08-10) | Cited from upstream | Cited from upstream |
 | [C08.11 — The unresolved-import warning names where it looked](#c08-11) | Cited from upstream | Cited from upstream |
-| [C08.12 — The DSL script type-checks and builds against the npm package](#c08-12) | Reproduced here | PASS (2026-12-09) |
-| [C08.13 — tsc refuses a bare string as a datatype range (TS2322)](#c08-13) | Reproduced here | PASS (2026-12-09) |
-| [C08.14 — The gate catches the contradiction in the script's output](#c08-14) | Reproduced here | PASS (2026-12-09) |
-| [C08.15 — Unchecked code: an internal TypeError up to 0.16.0, an error naming the mistake from 0.16.1](#c08-15) | Reproduced here | PASS (2026-12-09) |
-| [C08.16 — build().quads and n3's Writer: TS2345 up to 0.16.0, no cast needed from 0.16.1](#c08-16) | Reproduced here | PASS (2026-12-09) |
-| [C08.17 — ontology reports 2 findings, and findings.txt quotes the line](#c08-17) | Reproduced here | PASS (2026-12-09) |
-| [C08.18 — LOG-001's message is a model of what a message should be](#c08-18) | Reproduced here | PASS (2026-12-09) |
-| [C08.19 — With HermiT running: REA-021, and up to 0.22.0 a false REA-020](#c08-19) | Reproduced here | PASS (2026-12-09) |
-| [C08.20 — --profile is off by default and repeatable](#c08-20) | Reproduced here | PASS (2026-12-09) |
-| [C08.21 — checks reports 479 findings against the fixture](#c08-21) | Reproduced here | PASS (2026-12-09) |
-| [C08.22 — A project tree alone now warns that 42 built-in checks did not run](#c08-22) | Reproduced here | PASS (2026-12-09) |
+| [C08.12 — The DSL script type-checks and builds against the npm package](#c08-12) | Reproduced here | PASS (2026-12-16) |
+| [C08.13 — tsc refuses a bare string as a datatype range (TS2322)](#c08-13) | Reproduced here | PASS (2026-12-16) |
+| [C08.14 — The gate catches the contradiction in the script's output](#c08-14) | Reproduced here | PASS (2026-12-16) |
+| [C08.15 — Unchecked code: an internal TypeError up to 0.16.0, an error naming the mistake from 0.16.1](#c08-15) | Reproduced here | PASS (2026-12-16) |
+| [C08.16 — build().quads and n3's Writer: TS2345 up to 0.16.0, no cast needed from 0.16.1](#c08-16) | Reproduced here | PASS (2026-12-16) |
+| [C08.17 — ontology reports 2 findings, and findings.txt quotes the line](#c08-17) | Reproduced here | PASS (2026-12-16) |
+| [C08.18 — LOG-001's message is a model of what a message should be](#c08-18) | Reproduced here | PASS (2026-12-16) |
+| [C08.19 — With HermiT running: REA-021, and up to 0.22.0 a false REA-020](#c08-19) | Reproduced here | PASS (2026-12-16) |
+| [C08.20 — --profile is off by default and repeatable](#c08-20) | Reproduced here | PASS (2026-12-16) |
+| [C08.21 — checks reports 479 findings against the fixture](#c08-21) | Reproduced here | PASS (2026-12-16) |
+| [C08.22 — A project tree alone now warns that 42 built-in checks did not run](#c08-22) | Reproduced here | PASS (2026-12-16) |
 | [C08.23 — Until 0.18.0 that run was silent; the testing repo's gate was in that state](#c08-23) | Cited from upstream | Cited from upstream |
-| [C08.24 — With @builtin and a one-entry registry, every built-in finding is UNMAPPED](#c08-24) | Reproduced here | PASS (2026-12-09) |
-| [C08.25 — A merged registry names every finding, and ACM-001 fires on its fault only](#c08-25) | Reproduced here | PASS (2026-12-09) |
-| [C08.26 — The warning named the site path @builtin was made to avoid, until 0.24.0](#c08-26) | Reproduced here | PASS (2026-12-09) |
+| [C08.24 — With @builtin and a one-entry registry, every built-in finding is UNMAPPED](#c08-24) | Reproduced here | PASS (2026-12-16) |
+| [C08.25 — A merged registry names every finding, and ACM-001 fires on its fault only](#c08-25) | Reproduced here | PASS (2026-12-16) |
+| [C08.26 — The warning named the site path @builtin was made to avoid, until 0.24.0](#c08-26) | Reproduced here | PASS (2026-12-16) |
 | [C08.27 — Checks are discovered by walking the directory](#c08-27) | Cited from upstream | Cited from upstream |
-| [C08.28 — Every full run writes cucumber.json](#c08-28) | Reproduced here | PASS (2026-12-09) |
-| [C08.29 — Guard a label with isBlank; COALESCE is the weaker fix](#c08-29) | Reproduced here | PASS (2026-12-09) |
+| [C08.28 — Every full run writes cucumber.json](#c08-28) | Reproduced here | PASS (2026-12-16) |
+| [C08.29 — Guard a label with isBlank; COALESCE is the weaker fix](#c08-29) | Reproduced here | PASS (2026-12-16) |
 | [C08.30 — CT-39 asserts that a finding names something findable](#c08-30) | Cited from upstream | Cited from upstream |
-| [C08.31 — sh:severity on a node shape does not reach its property shapes](#c08-31) | Reproduced here | PASS (2026-12-09) |
+| [C08.31 — sh:severity on a node shape does not reach its property shapes](#c08-31) | Reproduced here | PASS (2026-12-16) |
 | [C08.32 — Four checks shipped that matched nothing](#c08-32) | Cited from upstream | Cited from upstream |
-| [C08.34 — inverse(p): the inline inverse, new in the DSL at 0.16.0](#c08-34) | Reproduced here | PASS (2026-12-09) |
+| [C08.34 — inverse(p): the inline inverse, new in the DSL at 0.16.0](#c08-34) | Reproduced here | PASS (2026-12-16) |
 | [C08.33 — How the editor behaviour was established](#c08-33) | Argument | Argument |
 
 ### 9. Continuous integration
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C09.01 — --fail-on Violation exits non-zero on the fixture](#c09-01) | Reproduced here | PASS (2026-12-09) |
-| [C09.02 — The unscoped run reports 479 findings, every time](#c09-02) | Reproduced here | PASS (2026-12-09) |
-| [C09.03 — --exclude-imports gives 27 findings, four of them false](#c09-03) | Reproduced here | PASS (2026-12-09) |
-| [C09.04 — --own-namespace gives 23 findings, all Acme's](#c09-04) | Reproduced here | PASS (2026-12-09) |
-| [C09.05 — The three runs compared: 479, 27, 23](#c09-05) | Reproduced here | PASS (2026-12-09) |
-| [C09.06 — --themes groups findings under questions in your words](#c09-06) | Reproduced here | PASS (2026-12-09) |
-| [C09.07 — A near-miss namespace warns, on stderr, and offers only real namespaces](#c09-07) | Reproduced here | PASS (2026-12-09) |
+| [C09.01 — --fail-on Violation exits non-zero on the fixture](#c09-01) | Reproduced here | PASS (2026-12-16) |
+| [C09.02 — The unscoped run reports 479 findings, every time](#c09-02) | Reproduced here | PASS (2026-12-16) |
+| [C09.03 — --exclude-imports gives 27 findings, four of them false](#c09-03) | Reproduced here | PASS (2026-12-16) |
+| [C09.04 — --own-namespace gives 23 findings, all Acme's](#c09-04) | Reproduced here | PASS (2026-12-16) |
+| [C09.05 — The three runs compared: 479, 27, 23](#c09-05) | Reproduced here | PASS (2026-12-16) |
+| [C09.06 — --themes groups findings under questions in your words](#c09-06) | Reproduced here | PASS (2026-12-16) |
+| [C09.07 — A near-miss namespace warns, on stderr, and offers only real namespaces](#c09-07) | Reproduced here | PASS (2026-12-16) |
 | [C09.08 — The warning fires only when there were findings to lose](#c09-08) | Cited from upstream | Cited from upstream |
-| [C09.09 — A scoped run keeps the 'reasoner did not run' finding, from 0.24.0](#c09-09) | Reproduced here | PASS (2026-12-09) |
-| [C09.10 — Which reports a run writes, and --reports minimal](#c09-10) | Reproduced here | PASS (2026-12-09) |
+| [C09.09 — A scoped run keeps the 'reasoner did not run' finding, from 0.24.0](#c09-09) | Reproduced here | PASS (2026-12-16) |
+| [C09.10 — Which reports a run writes, and --reports minimal](#c09-10) | Reproduced here | PASS (2026-12-16) |
 | [C09.11 — The report set changed in 0.17.0, though REPORTS.md says 0.15.0](#c09-11) | Cited from upstream | Cited from upstream |
-| [C09.12 — The suite pins shacl below 0.4](#c09-12) | Reproduced here | PASS (2026-12-09) |
-| [C09.13 — --reports minimal writes two files](#c09-13) | Reproduced here | PASS (2026-12-09) |
-| [C09.14 — run reports 26 findings, one contradiction once, from 0.24.0](#c09-14) | Reproduced here | PASS (2026-12-09) |
-| [C09.15 — The testing repository: 166 passed, 10 skipped](#c09-15) | Reproduced here | PASS (2026-11-20) |
-| [C09.16 — The competency board: 27 green, 0 red](#c09-16) | Reproduced here | PASS (2026-11-20) |
+| [C09.12 — The suite pins shacl below 0.4](#c09-12) | Reproduced here | PASS (2026-12-16) |
+| [C09.13 — --reports minimal writes two files](#c09-13) | Reproduced here | PASS (2026-12-16) |
+| [C09.14 — run reports 26 findings, one contradiction once, from 0.24.0](#c09-14) | Reproduced here | PASS (2026-12-16) |
+| [C09.15 — The testing repository: 166 passed, 10 skipped](#c09-15) | Reproduced here | PASS (2026-12-16) |
+| [C09.16 — The competency board: 27 green, 0 red](#c09-16) | Reproduced here | PASS (2026-12-16) |
 | [C09.17 — Fourteen of 38 questions need no data](#c09-17) | Cited from upstream | Cited from upstream |
 | [C09.18 — A clean minimal ontology is not writable](#c09-18) | Cited from upstream | Cited from upstream |
 | [C09.19 — Seventeen fixtures; 58 of 61 checks pinned](#c09-19) | Cited from upstream | Cited from upstream |
@@ -332,90 +332,90 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C10.01 — sketch: 38 Infos, 8 triples and 7 entities from one query file](#c10-01) | Reproduced here | PASS (2026-12-09) |
-| [C10.02 — The 38 Infos, and what TQL-003 says](#c10-02) | Reproduced here | PASS (2026-12-09) |
-| [C10.03 — --queries, --query-pattern (alias --file-pattern), four extensions](#c10-03) | Reproduced here | PASS (2026-12-09) |
-| [C10.04 — TQL-004, with its position as fields](#c10-04) | Reproduced here | PASS (2026-12-09) |
-| [C10.05 — A CONCAT-built IRI: dropped as a subject, a literal as an object](#c10-05) | Reproduced here | PASS (2026-12-09) |
-| [C10.06 — sketch writes bind-facts.ttl and bind-review.txt](#c10-06) | Reproduced here | PASS (2026-12-09) |
-| [C10.07 — tarka's output for E004 is the block quoted in earlier editions](#c10-07) | Reproduced here | PASS (2026-12-09) |
-| [C10.08 — tarka takes oxi-gen's options; --test N reads N rows](#c10-08) | Reproduced here | PASS (2026-12-09) |
+| [C10.01 — sketch: 38 Infos, 8 triples and 7 entities from one query file](#c10-01) | Reproduced here | PASS (2026-12-16) |
+| [C10.02 — The 38 Infos, and what TQL-003 says](#c10-02) | Reproduced here | PASS (2026-12-16) |
+| [C10.03 — --queries, --query-pattern (alias --file-pattern), four extensions](#c10-03) | Reproduced here | PASS (2026-12-16) |
+| [C10.04 — TQL-004, with its position as fields](#c10-04) | Reproduced here | PASS (2026-12-16) |
+| [C10.05 — A CONCAT-built IRI: dropped as a subject, a literal as an object](#c10-05) | Reproduced here | PASS (2026-12-16) |
+| [C10.06 — sketch writes bind-facts.ttl and bind-review.txt](#c10-06) | Reproduced here | PASS (2026-12-16) |
+| [C10.07 — tarka's output for E004 is the block quoted in earlier editions](#c10-07) | Reproduced here | PASS (2026-12-16) |
+| [C10.08 — tarka takes oxi-gen's options; --test N reads N rows](#c10-08) | Reproduced here | PASS (2026-12-16) |
 | [C10.09 — 1.7× and 2.6× faster than oxi-gen, by tarka's own measurement](#c10-09) | Cited from upstream | Cited from upstream |
-| [C10.10 — The OTTR template lints clean and gives the same 40 triples](#c10-10) | Reproduced here | PASS (2026-12-09) |
-| [C10.11 — Without a mailto: prefix, run -l dropped every row, silently, up to 0.1.1](#c10-11) | Reproduced here | PASS (2026-12-09) |
-| [C10.12 — Parquet input, data frames, and typed literals from typed columns](#c10-12) | Reproduced here | PASS (2026-12-09) |
-| [C10.13 — Shapes from the mapping, and --validate conforms](#c10-13) | Reproduced here | PASS (2026-12-09) |
-| [C10.14 — Generated shapes accept the dangling departments](#c10-14) | Reproduced here | PASS (2026-12-09) |
-| [C10.15 — --post streams into holos-server: the graph arrives whole](#c10-15) | Reproduced here | PASS (2026-12-09) |
+| [C10.10 — The OTTR template lints clean and gives the same 40 triples](#c10-10) | Reproduced here | PASS (2026-12-16) |
+| [C10.11 — Without a mailto: prefix, run -l dropped every row, silently, up to 0.1.1](#c10-11) | Reproduced here | PASS (2026-12-16) |
+| [C10.12 — Parquet input, data frames, and typed literals from typed columns](#c10-12) | Reproduced here | PASS (2026-12-16) |
+| [C10.13 — Shapes from the mapping, and --validate conforms](#c10-13) | Reproduced here | PASS (2026-12-16) |
+| [C10.14 — Generated shapes accept the dangling departments](#c10-14) | Reproduced here | PASS (2026-12-16) |
+| [C10.15 — --post streams into holos-server: the graph arrives whole](#c10-15) | Reproduced here | PASS (2026-12-16) |
 | [C10.16 — tarka speaks the protocol, in RDF 1.1, with the engine built without RDF 1.2](#c10-16) | Cited from upstream | Cited from upstream |
-| [C10.17 — The suite's triplify runs tarka, with nothing else to install](#c10-17) | Reproduced here | PASS (2026-12-09) |
-| [C10.18 — data: 548 unscoped (549 at 0.23.0, 550 at 0.22.0), 54 scoped, with HermiT running](#c10-18) | Reproduced here | PASS (2026-12-09) |
-| [C10.19 — 54 when HermiT does not run, and from 0.24.0 the scoped report says so](#c10-19) | Reproduced here | PASS (2026-12-09) |
-| [C10.20 — Real defects: every worksIn target is untyped and dangling](#c10-20) | Reproduced here | PASS (2026-12-09) |
-| [C10.21 — Half the defects are mailboxes](#c10-21) | Reproduced here | PASS (2026-12-09) |
-| [C10.22 — CNF-005: Contractor never populated](#c10-22) | Reproduced here | PASS (2026-12-09) |
-| [C10.23 — REA-021 confirms LOG-001 by a different route](#c10-23) | Reproduced here | PASS (2026-12-09) |
+| [C10.17 — The suite's triplify runs tarka, with nothing else to install](#c10-17) | Reproduced here | PASS (2026-12-16) |
+| [C10.18 — data: 548 unscoped (549 at 0.23.0, 550 at 0.22.0), 54 scoped, with HermiT running](#c10-18) | Reproduced here | PASS (2026-12-16) |
+| [C10.19 — 54 when HermiT does not run, and from 0.24.0 the scoped report says so](#c10-19) | Reproduced here | PASS (2026-12-16) |
+| [C10.20 — Real defects: every worksIn target is untyped and dangling](#c10-20) | Reproduced here | PASS (2026-12-16) |
+| [C10.21 — Half the defects are mailboxes](#c10-21) | Reproduced here | PASS (2026-12-16) |
+| [C10.22 — CNF-005: Contractor never populated](#c10-22) | Reproduced here | PASS (2026-12-16) |
+| [C10.23 — REA-021 confirms LOG-001 by a different route](#c10-23) | Reproduced here | PASS (2026-12-16) |
 | [C10.24 — The suite's walkthrough called it environment-flaky](#c10-24) | Cited from upstream | Cited from upstream |
-| [C10.25 — --sample caps the reasoning pass](#c10-25) | Reproduced here | PASS (2026-12-09) |
+| [C10.25 — --sample caps the reasoning pass](#c10-25) | Reproduced here | PASS (2026-12-16) |
 | [C10.26 — CT-32 to CT-38: when every file is right and the set is wrong](#c10-26) | Cited from upstream | Cited from upstream |
 | [C10.27 — CT-32's mapping is wired to no CSV](#c10-27) | Cited from upstream | Cited from upstream |
-| [C10.28 — tq:PrefixBinding and the per-file sketch dataset](#c10-28) | Reproduced here | PASS (2026-12-09) |
-| [C10.29 — The merged sketch and one prefix bound two ways: odd file first](#c10-29) | Reproduced here | PASS (2026-12-09) |
-| [C10.30 — The merged sketch and one prefix bound two ways: odd file last](#c10-30) | Reproduced here | PASS (2026-12-09) |
+| [C10.28 — tq:PrefixBinding and the per-file sketch dataset](#c10-28) | Reproduced here | PASS (2026-12-16) |
+| [C10.29 — The merged sketch and one prefix bound two ways: odd file first](#c10-29) | Reproduced here | PASS (2026-12-16) |
+| [C10.30 — The merged sketch and one prefix bound two ways: odd file last](#c10-30) | Reproduced here | PASS (2026-12-16) |
 
 ### 11. Rules and inference
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C11.01 — The suite and the extension do not run SHACL-AF rules](#c11-01) | Reproduced here | PASS (2026-12-09) |
-| [C11.02 — The Python surface: inference modes, and an unknown one is an error](#c11-02) | Reproduced here | PASS (2026-12-09) |
+| [C11.01 — The suite and the extension do not run SHACL-AF rules](#c11-01) | Reproduced here | PASS (2026-12-16) |
+| [C11.02 — The Python surface: inference modes, and an unknown one is an error](#c11-02) | Reproduced here | PASS (2026-12-16) |
 | [C11.03 — Rules shipped in 0.1.8; the $this fix came with them](#c11-03) | Cited from upstream | Cited from upstream |
-| [C11.04 — Warnings break conformance; --allow-warnings records the choice](#c11-04) | Reproduced here | PASS (2026-12-09) |
-| [C11.05 — The WebAssembly build agrees since 0.3.2](#c11-05) | Reproduced here | PASS (2026-12-09) |
-| [C11.06 — The one-shots refuse an empty shapes graph](#c11-06) | Reproduced here | PASS (2026-12-09) |
-| [C11.07 — The CLI and an empty shapes graph: conforms up to 0.3.3, refused from 0.3.4](#c11-07) | Reproduced here | PASS (2026-12-09) |
+| [C11.04 — Warnings break conformance; --allow-warnings records the choice](#c11-04) | Reproduced here | PASS (2026-12-16) |
+| [C11.05 — The WebAssembly build agrees since 0.3.2](#c11-05) | Reproduced here | PASS (2026-12-16) |
+| [C11.06 — The one-shots refuse an empty shapes graph](#c11-06) | Reproduced here | PASS (2026-12-16) |
+| [C11.07 — The CLI and an empty shapes graph: conforms up to 0.3.3, refused from 0.3.4](#c11-07) | Reproduced here | PASS (2026-12-16) |
 | [C11.08 — 425 of 426 W3C tests, the exception named](#c11-08) | Cited from upstream | Cited from upstream |
-| [C11.09 — holos rules materialises into a graph of its own](#c11-09) | Reproduced here | PASS (2026-12-09) |
-| [C11.10 — RDFS closure lets a shape see a sub-property](#c11-10) | Reproduced here | PASS (2026-12-09) |
-| [C11.30 — Since 0.3.3 the closure is handed out, minus what RDF cannot write](#c11-30) | Reproduced here | PASS (2026-12-09) |
-| [C11.11 — Triple rules are off by default and fire with -a](#c11-11) | Reproduced here | PASS (2026-12-09) |
-| [C11.12 — One result per source instance, at 1,000 and 100,000](#c11-12) | Reproduced here | PASS (2026-12-09) |
-| [C11.13 — A SPARQL rule computes the area, and validation sees it](#c11-13) | Reproduced here | PASS (2026-12-09) |
+| [C11.09 — holos rules materialises into a graph of its own](#c11-09) | Reproduced here | PASS (2026-12-16) |
+| [C11.10 — RDFS closure lets a shape see a sub-property](#c11-10) | Reproduced here | PASS (2026-12-16) |
+| [C11.30 — Since 0.3.3 the closure is handed out, minus what RDF cannot write](#c11-30) | Reproduced here | PASS (2026-12-16) |
+| [C11.11 — Triple rules are off by default and fire with -a](#c11-11) | Reproduced here | PASS (2026-12-16) |
+| [C11.12 — One result per source instance, at 1,000 and 100,000](#c11-12) | Reproduced here | PASS (2026-12-16) |
+| [C11.13 — A SPARQL rule computes the area, and validation sees it](#c11-13) | Reproduced here | PASS (2026-12-16) |
 | [C11.14 — Since 0.3.0 only sh:ShapesGraph declarations apply](#c11-14) | Cited from upstream | Cited from upstream |
 | [C11.15 — Rule compile errors are held on the rule](#c11-15) | Cited from upstream | Cited from upstream |
-| [C11.16 — Hazard 1: a rule on a shape with no target never fires](#c11-16) | Reproduced here | PASS (2026-12-09) |
-| [C11.17 — Hazard 2: one pass does not close a transitive rule](#c11-17) | Reproduced here | PASS (2026-12-09) |
-| [C11.18 — Hazard 3: equal sh:order cannot see each other's inferences](#c11-18) | Reproduced here | PASS (2026-12-09) |
-| [C11.19 — Hazard 4: a conclusion from absence outlives the absence](#c11-19) | Reproduced here | PASS (2026-12-09) |
+| [C11.16 — Hazard 1: a rule on a shape with no target never fires](#c11-16) | Reproduced here | PASS (2026-12-16) |
+| [C11.17 — Hazard 2: one pass does not close a transitive rule](#c11-17) | Reproduced here | PASS (2026-12-16) |
+| [C11.18 — Hazard 3: equal sh:order cannot see each other's inferences](#c11-18) | Reproduced here | PASS (2026-12-16) |
+| [C11.19 — Hazard 4: a conclusion from absence outlives the absence](#c11-19) | Reproduced here | PASS (2026-12-16) |
 | [C11.20 — Rules never modify the input graph](#c11-20) | Cited from upstream | Cited from upstream |
 | [C11.21 — The previous edition's timings, and 0.3.0's own measurement](#c11-21) | Cited from upstream | Cited from upstream |
 | [C11.22 — The index holds the graph three times; results sorted by focus node](#c11-22) | Cited from upstream | Cited from upstream |
-| [C11.23 — --build-index caches the parsed graph](#c11-23) | Reproduced here | PASS (2026-12-09) |
-| [C11.24 — A SHACL function in a rule is an error, exit 2](#c11-24) | Reproduced here | PASS (2026-12-09) |
-| [C11.25 — Rules in WebAssembly, and an unknown mode is an error there too](#c11-25) | Reproduced here | PASS (2026-12-09) |
+| [C11.23 — --build-index caches the parsed graph](#c11-23) | Reproduced here | PASS (2026-12-16) |
+| [C11.24 — A SHACL function in a rule is an error, exit 2](#c11-24) | Reproduced here | PASS (2026-12-16) |
+| [C11.25 — Rules in WebAssembly, and an unknown mode is an error there too](#c11-25) | Reproduced here | PASS (2026-12-16) |
 | [C11.26 — The editor asks for inference 'none', deliberately](#c11-26) | Cited from upstream | Cited from upstream |
-| [C11.27 — Named graphs are flattened](#c11-27) | Reproduced here | PASS (2026-12-09) |
-| [C11.28 — Exit codes 0, 1 and 2](#c11-28) | Reproduced here | PASS (2026-12-09) |
-| [C11.29 — holos validate: exit 0 whatever it found up to 0.21.1, a gate from 0.22.0](#c11-29) | Reproduced here | PASS (2026-12-09) |
+| [C11.27 — Named graphs are flattened](#c11-27) | Reproduced here | PASS (2026-12-16) |
+| [C11.28 — Exit codes 0, 1 and 2](#c11-28) | Reproduced here | PASS (2026-12-16) |
+| [C11.29 — holos validate: exit 0 whatever it found up to 0.21.1, a gate from 0.22.0](#c11-29) | Reproduced here | PASS (2026-12-16) |
 
 ### 12. Release and change
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C12.01 — version-diff: the verdict comes from the axioms](#c12-01) | Reproduced here | PASS (2026-12-09) |
-| [C12.02 — Reversed, the diff describes the inverse release](#c12-02) | Reproduced here | PASS (2026-12-09) |
-| [C12.03 — Without FOAF resolved, consistency reports foaf:name and foaf:mbox](#c12-03) | Reproduced here | PASS (2026-12-09) |
-| [C12.04 — consistency: what breaks, and a 100% repair](#c12-04) | Reproduced here | PASS (2026-12-09) |
-| [C12.05 — The tombstone is read in both directions; isReplacedBy in one](#c12-05) | Reproduced here | PASS (2026-12-09) |
+| [C12.01 — version-diff: the verdict comes from the axioms](#c12-01) | Reproduced here | PASS (2026-12-16) |
+| [C12.02 — Reversed, the diff describes the inverse release](#c12-02) | Reproduced here | PASS (2026-12-16) |
+| [C12.03 — Without FOAF resolved, consistency reports foaf:name and foaf:mbox](#c12-03) | Reproduced here | PASS (2026-12-16) |
+| [C12.04 — consistency: what breaks, and a 100% repair](#c12-04) | Reproduced here | PASS (2026-12-16) |
+| [C12.05 — The tombstone is read in both directions; isReplacedBy in one](#c12-05) | Reproduced here | PASS (2026-12-16) |
 | [C12.06 — Symmetric since suite 0.3.5, 12 August 2026](#c12-06) | Cited from upstream | Cited from upstream |
-| [C12.07 — The reversed equivalentClass at 100%](#c12-07) | Reproduced here | PASS (2026-12-09) |
-| [C12.08 — --apply-repairs changes the one code line on line 14](#c12-08) | Reproduced here | PASS (2026-12-09) |
+| [C12.07 — The reversed equivalentClass at 100%](#c12-07) | Reproduced here | PASS (2026-12-16) |
+| [C12.08 — --apply-repairs changes the one code line on line 14](#c12-08) | Reproduced here | PASS (2026-12-16) |
 | [C12.09 — Comments used to be rewritten too](#c12-09) | Cited from upstream | Cited from upstream |
-| [C12.10 — String literals are still rewritten, deliberately](#c12-10) | Reproduced here | PASS (2026-12-09) |
+| [C12.10 — String literals are still rewritten, deliberately](#c12-10) | Reproduced here | PASS (2026-12-16) |
 | [C12.11 — The same defect in the editor](#c12-11) | Cited from upstream | Cited from upstream |
-| [C12.12 — pattern-consistency catches MKT only from the output data](#c12-12) | Reproduced here | PASS (2026-12-09) |
-| [C12.13 — Omit --output-data and it reports clean](#c12-13) | Reproduced here | PASS (2026-12-09) |
-| [C12.14 — Both consistency commands are report-only by default](#c12-14) | Reproduced here | PASS (2026-12-09) |
+| [C12.12 — pattern-consistency catches MKT only from the output data](#c12-12) | Reproduced here | PASS (2026-12-16) |
+| [C12.13 — Omit --output-data and it reports clean](#c12-13) | Reproduced here | PASS (2026-12-16) |
+| [C12.14 — Both consistency commands are report-only by default](#c12-14) | Reproduced here | PASS (2026-12-16) |
 | [C12.15 — The approval workflow is not implemented here](#c12-15) | Argument | Argument |
 | [C12.16 — UPDATING.md as a governance playbook](#c12-16) | Cited from upstream | Cited from upstream |
 
@@ -423,20 +423,20 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C13.01 — consistency-remote against holos-server; the imports rule applies in the store](#c13-01) | Reproduced here | PASS (2026-12-09) |
-| [C13.02 — The manifest, as JSON or built in Python; the flags](#c13-02) | Reproduced here | PASS (2026-12-09) |
-| [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03) | Reproduced here | PASS (2026-12-09) |
-| [C13.04 — A mistyped role is refused at load, from 0.24.0](#c13-04) | Reproduced here | PASS (2026-12-09) |
-| [C13.05 — SHACL validation flattens named graphs](#c13-05) | Reproduced here | PASS (2026-12-09) |
-| [C13.06 — Policy at the scan: rows without the column, unless you are in HR](#c13-06) | Reproduced here | PASS (2026-12-09) |
-| [C13.07 — The fluent API mistake](#c13-07) | Reproduced here | PASS (2026-12-09) |
-| [C13.08 — The holos command gives the same answers](#c13-08) | Reproduced here | PASS (2026-12-09) |
+| [C13.01 — consistency-remote against holos-server; the imports rule applies in the store](#c13-01) | Reproduced here | PASS (2026-12-16) |
+| [C13.02 — The manifest, as JSON or built in Python; the flags](#c13-02) | Reproduced here | PASS (2026-12-16) |
+| [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03) | Reproduced here | PASS (2026-12-16) |
+| [C13.04 — A mistyped role is refused at load, from 0.24.0](#c13-04) | Reproduced here | PASS (2026-12-16) |
+| [C13.05 — SHACL validation flattens named graphs](#c13-05) | Reproduced here | PASS (2026-12-16) |
+| [C13.06 — Policy at the scan: rows without the column, unless you are in HR](#c13-06) | Reproduced here | PASS (2026-12-16) |
+| [C13.07 — The fluent API mistake](#c13-07) | Reproduced here | PASS (2026-12-16) |
+| [C13.08 — The holos command gives the same answers](#c13-08) | Reproduced here | PASS (2026-12-16) |
 | [C13.09 — 8 ns per quad, by HOLOS's own measurement](#c13-09) | Cited from upstream | Cited from upstream |
-| [C13.10 — Validation and the store: written into it up to 0.21.0, untouched from 0.21.1](#c13-10) | Reproduced here | PASS (2026-12-09) |
-| [C13.11 — docgen: 4 classes, 5 external terms, 3 resolved](#c13-11) | Reproduced here | PASS (2026-12-09) |
-| [C13.12 — Three runs, three pages; pinned, one](#c13-12) | Reproduced here | PASS (2026-12-09) |
-| [C13.13 — Every row carries source_file and line](#c13-13) | Reproduced here | PASS (2026-12-09) |
-| [C13.14 — HOLOS: embeddable, RDF 1.2, GeoSPARQL](#c13-14) | Reproduced here | PASS (2026-12-09) |
+| [C13.10 — Validation and the store: written into it up to 0.21.0, untouched from 0.21.1](#c13-10) | Reproduced here | PASS (2026-12-16) |
+| [C13.11 — docgen: 4 classes, 5 external terms, 3 resolved](#c13-11) | Reproduced here | PASS (2026-12-16) |
+| [C13.12 — Three runs, three pages; pinned, one](#c13-12) | Reproduced here | PASS (2026-12-16) |
+| [C13.13 — Every row carries source_file and line](#c13-13) | Reproduced here | PASS (2026-12-16) |
+| [C13.14 — HOLOS: embeddable, RDF 1.2, GeoSPARQL](#c13-14) | Reproduced here | PASS (2026-12-16) |
 | [C13.15 — The editor's checks run on holos-wasm-node](#c13-15) | Cited from upstream | Cited from upstream |
 | [C13.16 — Observability and APIs are not covered](#c13-16) | Argument | Argument |
 
@@ -444,47 +444,47 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C14.01 — A scoped run could not see that the reasoner did not run (fixed in 0.24.0)](#c14-01) | Reproduced here | PASS (2026-12-09) |
-| [C14.02 — The shacl CLI reported conformance when it checked nothing, up to 0.3.3](#c14-02) | Reproduced here | PASS (2026-12-09) |
-| [C14.03 — holos validate exited 0 on a non-conforming graph, up to 0.21.1](#c14-03) | Reproduced here | PASS (2026-12-09) |
-| [C14.43 — A mandatory OTTR parameter with no column stops the run, from tarka 0.3.1](#c14-43) | Reproduced here | PASS (2026-12-09) |
-| [C14.04 — tarka dropped instances it could not build, silently, up to 0.1.1](#c14-04) | Reproduced here | PASS (2026-12-09) |
-| [C14.05 — docgen reshuffles the page on every run](#c14-05) | Reproduced here | PASS (2026-12-09) |
-| [C14.06 — The reasoner's outcome follows the hash seed](#c14-06) | Reproduced here | PASS (2026-12-09) |
-| [C14.07 — SHACL validates the union of the named graphs](#c14-07) | Reproduced here | PASS (2026-12-09) |
-| [C14.08 — Almost: the seed decides most of owlready2's load, and not all of it](#c14-08) | Reproduced here | PASS (2026-12-09) |
-| [C14.09 — Without Java the message is the operating system's](#c14-09) | Reproduced here | PASS (2026-12-09) |
-| [C14.39 — REA-020 said inconsistent when only a class was unsatisfiable; fixed in 0.23.0](#c14-39) | Reproduced here | PASS (2026-12-09) |
-| [C14.10 — A mistyped manifest role compared nothing, successfully (fixed in 0.24.0)](#c14-10) | Reproduced here | PASS (2026-12-09) |
-| [C14.11 — --help offers owlrl; asking for it gives a traceback](#c14-11) | Reproduced here | PASS (2026-12-09) |
-| [C14.12 — --inference is ignored under --engine sparql](#c14-12) | Reproduced here | PASS (2026-12-09) |
-| [C14.13 — The near-miss warning listed blank-node identifiers, until 0.24.0](#c14-13) | Reproduced here | PASS (2026-12-09) |
-| [C14.14 — --registry replaces, so @builtin with a house registry is UNMAPPED](#c14-14) | Reproduced here | PASS (2026-12-09) |
-| [C14.15 — One contradiction, two LOG-001s, until 0.24.0](#c14-15) | Reproduced here | PASS (2026-12-09) |
-| [C14.16 — The DSL's TypeError and Quad type, up to 0.16.0](#c14-16) | Reproduced here | PASS (2026-12-09) |
-| [C14.17 — triplify drove oxi-gen only, up to 0.28.0; tarka from 0.29.0](#c14-17) | Reproduced here | PASS (2026-12-09) |
-| [C14.18 — consistency and pattern-consistency are report-only by default](#c14-18) | Reproduced here | PASS (2026-12-09) |
-| [C14.19 — The holos CLI and holosdb defaulted to different validators, up to 0.21.1](#c14-19) | Reproduced here | PASS (2026-12-09) |
-| [C14.20 — sketch reads every file with the first file's prefixes](#c14-20) | Reproduced here | PASS (2026-12-09) |
-| [C14.21 — Documentation drift, upstream](#c14-21) | Reproduced here | PASS (2026-12-09) |
+| [C14.01 — A scoped run could not see that the reasoner did not run (fixed in 0.24.0)](#c14-01) | Reproduced here | PASS (2026-12-16) |
+| [C14.02 — The shacl CLI reported conformance when it checked nothing, up to 0.3.3](#c14-02) | Reproduced here | PASS (2026-12-16) |
+| [C14.03 — holos validate exited 0 on a non-conforming graph, up to 0.21.1](#c14-03) | Reproduced here | PASS (2026-12-16) |
+| [C14.43 — A mandatory OTTR parameter with no column stops the run, from tarka 0.3.1](#c14-43) | Reproduced here | PASS (2026-12-16) |
+| [C14.04 — tarka dropped instances it could not build, silently, up to 0.1.1](#c14-04) | Reproduced here | PASS (2026-12-16) |
+| [C14.05 — docgen reshuffles the page on every run](#c14-05) | Reproduced here | PASS (2026-12-16) |
+| [C14.06 — The reasoner's outcome follows the hash seed](#c14-06) | Reproduced here | PASS (2026-12-16) |
+| [C14.07 — SHACL validates the union of the named graphs](#c14-07) | Reproduced here | PASS (2026-12-16) |
+| [C14.08 — Almost: the seed decides most of owlready2's load, and not all of it](#c14-08) | Reproduced here | PASS (2026-12-16) |
+| [C14.09 — Without Java the message is the operating system's](#c14-09) | Reproduced here | PASS (2026-12-16) |
+| [C14.39 — REA-020 said inconsistent when only a class was unsatisfiable; fixed in 0.23.0](#c14-39) | Reproduced here | PASS (2026-12-16) |
+| [C14.10 — A mistyped manifest role compared nothing, successfully (fixed in 0.24.0)](#c14-10) | Reproduced here | PASS (2026-12-16) |
+| [C14.11 — --help offers owlrl; asking for it gives a traceback](#c14-11) | Reproduced here | PASS (2026-12-16) |
+| [C14.12 — --inference is ignored under --engine sparql](#c14-12) | Reproduced here | PASS (2026-12-16) |
+| [C14.13 — The near-miss warning listed blank-node identifiers, until 0.24.0](#c14-13) | Reproduced here | PASS (2026-12-16) |
+| [C14.14 — --registry replaces, so @builtin with a house registry is UNMAPPED](#c14-14) | Reproduced here | PASS (2026-12-16) |
+| [C14.15 — One contradiction, two LOG-001s, until 0.24.0](#c14-15) | Reproduced here | PASS (2026-12-16) |
+| [C14.16 — The DSL's TypeError and Quad type, up to 0.16.0](#c14-16) | Reproduced here | PASS (2026-12-16) |
+| [C14.17 — triplify drove oxi-gen only, up to 0.28.0; tarka from 0.29.0](#c14-17) | Reproduced here | PASS (2026-12-16) |
+| [C14.18 — consistency and pattern-consistency are report-only by default](#c14-18) | Reproduced here | PASS (2026-12-16) |
+| [C14.19 — The holos CLI and holosdb defaulted to different validators, up to 0.21.1](#c14-19) | Reproduced here | PASS (2026-12-16) |
+| [C14.20 — sketch reads every file with the first file's prefixes](#c14-20) | Reproduced here | PASS (2026-12-16) |
+| [C14.21 — Documentation drift, upstream](#c14-21) | Reproduced here | PASS (2026-12-16) |
 | [C14.22 — The registry grew from 50 checks to 61](#c14-22) | Cited from upstream | Cited from upstream |
-| [C14.23 — Closed: the engines are the toolchain's own](#c14-23) | Reproduced here | PASS (2026-12-09) |
-| [C14.24 — Closed: messages on blank nodes](#c14-24) | Reproduced here | PASS (2026-12-09) |
-| [C14.25 — Closed: findings say where they are](#c14-25) | Reproduced here | PASS (2026-12-09) |
-| [C14.26 — Closed: house rules compose with the built-ins](#c14-26) | Reproduced here | PASS (2026-12-09) |
+| [C14.23 — Closed: the engines are the toolchain's own](#c14-23) | Reproduced here | PASS (2026-12-16) |
+| [C14.24 — Closed: messages on blank nodes](#c14-24) | Reproduced here | PASS (2026-12-16) |
+| [C14.25 — Closed: findings say where they are](#c14-25) | Reproduced here | PASS (2026-12-16) |
+| [C14.26 — Closed: house rules compose with the built-ins](#c14-26) | Reproduced here | PASS (2026-12-16) |
 | [C14.27 — Five suite defects found by the testing repository](#c14-27) | Cited from upstream | Cited from upstream |
-| [C14.28 — Closed: sh:conforms follows the specification](#c14-28) | Reproduced here | PASS (2026-12-09) |
+| [C14.28 — Closed: sh:conforms follows the specification](#c14-28) | Reproduced here | PASS (2026-12-16) |
 | [C14.29 — Closed: the repair engine keeps blank nodes and base directions](#c14-29) | Cited from upstream | Cited from upstream |
-| [C14.40 — Closed: HOLOS validation leaves the store as it found it, from 0.21.1](#c14-40) | Reproduced here | PASS (2026-12-09) |
-| [C14.41 — Closed: three suite defects this edition found, fixed in 0.23.0](#c14-41) | Reproduced here | PASS (2026-12-09) |
-| [C14.42 — Closed: gates that could not fail, and the DSL's two rough edges](#c14-42) | Reproduced here | PASS (2026-12-09) |
-| [C14.30 — Early, but real: policy, rules, a triplifier](#c14-30) | Reproduced here | PASS (2026-12-09) |
-| [C14.31 — Wrong: the migration annotation's direction](#c14-31) | Reproduced here | PASS (2026-12-09) |
-| [C14.32 — Wrong: REA-022 as the tell in a scoped run](#c14-32) | Reproduced here | PASS (2026-12-09) |
-| [C14.33 — Wrong: the reasoner as flaky](#c14-33) | Reproduced here | PASS (2026-12-09) |
-| [C14.34 — Wrong: the reasoner as an optional extra](#c14-34) | Reproduced here | PASS (2026-12-09) |
+| [C14.40 — Closed: HOLOS validation leaves the store as it found it, from 0.21.1](#c14-40) | Reproduced here | PASS (2026-12-16) |
+| [C14.41 — Closed: three suite defects this edition found, fixed in 0.23.0](#c14-41) | Reproduced here | PASS (2026-12-16) |
+| [C14.42 — Closed: gates that could not fail, and the DSL's two rough edges](#c14-42) | Reproduced here | PASS (2026-12-16) |
+| [C14.30 — Early, but real: policy, rules, a triplifier](#c14-30) | Reproduced here | PASS (2026-12-16) |
+| [C14.31 — Wrong: the migration annotation's direction](#c14-31) | Reproduced here | PASS (2026-12-16) |
+| [C14.32 — Wrong: REA-022 as the tell in a scoped run](#c14-32) | Reproduced here | PASS (2026-12-16) |
+| [C14.33 — Wrong: the reasoner as flaky](#c14-33) | Reproduced here | PASS (2026-12-16) |
+| [C14.34 — Wrong: the reasoner as an optional extra](#c14-34) | Reproduced here | PASS (2026-12-16) |
 | [C14.35 — Wrong: stale numbers](#c14-35) | Cited from upstream | Cited from upstream |
-| [C14.36 — Wrong: where a CONCAT-built IRI goes](#c14-36) | Reproduced here | PASS (2026-12-09) |
+| [C14.36 — Wrong: where a CONCAT-built IRI goes](#c14-36) | Reproduced here | PASS (2026-12-16) |
 | [C14.37 — Wrong: when rules arrived in the SHACL engine](#c14-37) | Cited from upstream | Cited from upstream |
 | [C14.38 — Wrong: the SHACL engine's pass rate](#c14-38) | Cited from upstream | Cited from upstream |
 
@@ -492,15 +492,15 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 
 | Claim | Kind | Result |
 |---|---|---|
-| [C15.01 — 479 unscoped, 23 scoped, four false with --exclude-imports](#c15-01) | Reproduced here | PASS (2026-12-09) |
-| [C15.02 — --output-data is not optional](#c15-02) | Reproduced here | PASS (2026-12-09) |
-| [C15.03 — PYTHONHASHSEED for docgen](#c15-03) | Reproduced here | PASS (2026-12-09) |
+| [C15.01 — 479 unscoped, 23 scoped, four false with --exclude-imports](#c15-01) | Reproduced here | PASS (2026-12-16) |
+| [C15.02 — --output-data is not optional](#c15-02) | Reproduced here | PASS (2026-12-16) |
+| [C15.03 — PYTHONHASHSEED for docgen](#c15-03) | Reproduced here | PASS (2026-12-16) |
 
 ### Appendix A — Diagram and brand conventions
 
 | Claim | Kind | Result |
 |---|---|---|
-| [CA.01 — All six fills clear 12:1 against the text colour](#ca-01) | Reproduced here | PASS (2026-12-09) |
+| [CA.01 — All six fills clear 12:1 against the text colour](#ca-01) | Reproduced here | PASS (2026-12-16) |
 | [CA.02 — FOAF is published as RDF/XML](#ca-02) | Argument | Argument |
 
 ---
@@ -514,7 +514,7 @@ Annotated chapter: [manual/README.md](manual/README.md) · plain chapter: [../RE
 ### C00.01 — A 61-check registry
 
 **In the manual:** [README, at the claim](manual/README.md#ev-c00-01) · [plain edition](../README.md#what-this-is)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The gate: a Python CLI and library with the 61-check registry
 
@@ -538,7 +538,7 @@ A statement of method. This folder is the re-run: each `run` claim records the d
 ### C00.03 — Twenty diagrams
 
 **In the manual:** [README, at the claim](manual/README.md#ev-c00-03) · [plain edition](../README.md#read-it-on-paper-or-on-an-e-reader)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > numbers, all twenty diagrams rendered, and an index of commands, flags and check
 
@@ -607,11 +607,11 @@ The previous wording said nineteen, which counted the chapters and not the PDF.
 ### C00.04 — pip install shacl gives the library only
 
 **In the manual:** [README, at the claim](manual/README.md#ev-c00-04) · [plain edition](../README.md#run-it-yourself)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `pip install shacl`
 
-**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.34.1/n    commands installed: semops', 'shacl 0.34.1/n    commands installed: none (library only)', 'tarka-rdf 0.34.1/n    commands installed: none (library only)', 'holosdb 0.34.1/n    commands installed: none (library only)'; suite 0.32.0: step 1 output contains 'semops-system<0.35,>=0.34.1'
+**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.35.0/n    commands installed: semops', 'shacl 0.35.0/n    commands installed: none (library only)', 'tarka-rdf 0.35.0/n    commands installed: none (library only)', 'holosdb 0.35.0/n    commands installed: none (library only)'; suite 0.32.2: step 1 output contains 'semops-system<0.36,>=0.35.0'
 
 ---
 
@@ -619,11 +619,11 @@ The previous wording said nineteen, which counted the chapters and not the PDF.
 ### C00.05 — 54 or 55, and REA-021 or REA-022
 
 **In the manual:** [README, at the claim](manual/README.md#ev-c00-05) · [plain edition](../README.md#conventions)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Two outputs move unless you pin one variable, and both are labelled where they
 
-**Evidence:** the same as [C10.18 — data: 548 unscoped (549 at 0.23.0, 550 at 0.22.0), 54 scoped, with HermiT running](#c10-18), which reproduces it: suite 0.32.0: step 2: 548 findings (66 V, 363 W, 119 I); suite 0.32.0: step 3: 54 findings (12 V, 40 W, 2 I); REA-021 present; REA-022 absent
+**Evidence:** the same as [C10.18 — data: 548 unscoped (549 at 0.23.0, 550 at 0.22.0), 54 scoped, with HermiT running](#c10-18), which reproduces it: suite 0.32.2: step 2: 548 findings (66 V, 363 W, 119 I); suite 0.32.2: step 3: 54 findings (12 V, 40 W, 2 I); REA-021 present; REA-022 absent
 
 The 54 is C10.19; the hash seed's part, and the residual it does not control, are C14.06 and C14.08; docgen's reshuffling is C13.12.
 
@@ -633,7 +633,7 @@ The 54 is C10.19; the hash seed's part, and the residual it does not control, ar
 ### C00.06 — Everything else is exactly reproducible
 
 **In the manual:** [README, at the claim](manual/README.md#ev-c00-06) · [plain edition](../README.md#conventions)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Everything else is exactly reproducible across repeated runs, and survived a change of the engine
 
@@ -652,7 +652,7 @@ Annotated chapter: [manual/docs/01-the-business-case.md](manual/docs/01-the-busi
 ### C01.01 — Ten systems, forty-five pairings; twenty, a hundred and ninety
 
 **In the manual:** [Chapter 1, at the claim](manual/docs/01-the-business-case.md#ev-c01-01) · [plain edition](../docs/01-the-business-case.md#integration-cost-that-scales-quadratically)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > mappings. Ten systems is forty-five potential pairings; twenty is a hundred and
 
@@ -740,7 +740,7 @@ From the author's Semantic Arts article 'From Labels to Verbs — Child's Play!'
 ### C02.03 — gist 14.1.0: 42 of 66 object properties constrain neither; gist 13: 40 of 63
 
 **In the manual:** [Chapter 2, at the claim](manual/docs/02-people-and-cognition.md#ev-c02-03) · [plain edition](../docs/02-people-and-cognition.md#from-labels-to-verbs)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > current release, gist 14.1.0, 42 of its 66 object properties constrain neither;
 
@@ -819,7 +819,7 @@ Downloads the two releases from Semantic Arts' GitHub; nothing of gist is copied
 ### C02.04 — 479 findings, 23 once scoped
 
 **In the manual:** [Chapter 2, at the claim](manual/docs/02-people-and-cognition.md#ev-c02-04) · [plain edition](../docs/02-people-and-cognition.md#the-479-finding-report)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > FOAF imports resolved produces **479 findings**. Adding a single flag that scopes
 
@@ -836,7 +836,7 @@ Annotated chapter: [manual/docs/03-across-the-boundary.md](manual/docs/03-across
 ### C03.01 — foaf:name has domain owl:Thing, and the suite has been taught it
 
 **In the manual:** [Chapter 3, at the claim](manual/docs/03-across-the-boundary.md#ev-c03-01) · [plain edition](../docs/03-across-the-boundary.md#c-open-ecosystem-the-stability-problem)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The classic case is FOAF, which deliberately declares `foaf:name` with
 
@@ -870,7 +870,7 @@ Findings: 548 total (65 Violation, 363 Warning, 120 Info)
 Reports written to: ./work/C03_01/data
   - work/C03_01/data/findings.txt (start here -- what, where, and the source line)
   - work/C03_01/data/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpd_o_qhnt -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpyp65zzcz -Y
 [exit 0]
 ```
 
@@ -882,7 +882,7 @@ Reports written to: ./work/C03_01/data
 ### C03.02 — version-diff says MAJOR, with the machine-readable diff
 
 **In the manual:** [Chapter 3, at the claim](manual/docs/03-across-the-boundary.md#ev-c03-02) · [plain edition](../docs/03-across-the-boundary.md#33-the-cross-boundary-release-problem)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The bump decision must be evidence-based, not a judgement call.**
 
@@ -894,7 +894,7 @@ Reports written to: ./work/C03_01/data
 ### C03.03 — The tombstone is read in both directions
 
 **In the manual:** [Chapter 3, at the claim](manual/docs/03-across-the-boundary.md#ev-c03-03) · [plain edition](../docs/03-across-the-boundary.md#migration-annotations-are-a-cross-boundary-contract)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Earlier editions of this manual told you that the suite's rename detection read this
 
@@ -906,7 +906,7 @@ Reports written to: ./work/C03_01/data
 ### C03.04 — Policy at the scan for a consortium
 
 **In the manual:** [Chapter 3, at the claim](manual/docs/03-across-the-boundary.md#ev-c03-04) · [plain edition](../docs/03-across-the-boundary.md#a-peer-consortium-the-coordination-problem)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > knowing even though the component is young. A store that enforces access policy **at
 
@@ -918,7 +918,7 @@ Reports written to: ./work/C03_01/data
 ### C03.05 — A registry is a distributable artefact
 
 **In the manual:** [Chapter 3, at the claim](manual/docs/03-across-the-boundary.md#ev-c03-05) · [plain edition](../docs/03-across-the-boundary.md#b-supply-chain-the-capability-asymmetry-problem)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > - Publish your SHACL shapes and check registry as files, not as prose in a PDF. The
 
@@ -930,7 +930,7 @@ Reports written to: ./work/C03_01/data
 ### C03.06 — Speak the protocol, not the product
 
 **In the manual:** [Chapter 3, at the claim](manual/docs/03-across-the-boundary.md#ev-c03-06) · [plain edition](../docs/03-across-the-boundary.md#35-where-this-leaves-the-practice)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > One last design lesson, which I took from the triplifier rather than from a
 
@@ -949,11 +949,11 @@ Annotated chapter: [manual/docs/04-from-research-to-industry.md](manual/docs/04-
 ### C04.01 — REA-022 carries owlready2's internal error
 
 **In the manual:** [Chapter 4, at the claim](manual/docs/04-from-research-to-industry.md#ev-c04-01) · [plain edition](../docs/04-from-research-to-industry.md#43-a-verified-example-from-this-manuals-own-toolchain)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > > The external DL reasoner ('hermit') could not be run: `cannot access local
 
-**Evidence:** the same as [C14.06 — The reasoner's outcome follows the hash seed](#c14-06), which reproduces it: seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 0 of 10, did not run 10; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
+**Evidence:** the same as [C14.06 — The reasoner's outcome follows the hash seed](#c14-06), which reproduces it: seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 1 of 10, did not run 9; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
 
 C14.06's record lists the REA-022 messages its seed-0 runs produced. 'Five runs of ten' describes this edition's unpinned runs.
 
@@ -963,7 +963,7 @@ C14.06's record lists the REA-022 messages its seed-0 runs produced. 'Five runs 
 ### C04.02 — The failure is in owlready2's loader, not HermiT
 
 **In the manual:** [Chapter 4, at the claim](manual/docs/04-from-research-to-industry.md#ev-c04-02) · [plain edition](../docs/04-from-research-to-industry.md#43-a-verified-example-from-this-manuals-own-toolchain)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Reading the traceback for this edition showed something else: owlready2's *loader*
 
@@ -975,7 +975,7 @@ C14.06's record lists the REA-022 messages its seed-0 runs produced. 'Five runs 
 ### C04.03 — Without Java, the operating system's message; LOG-001 regardless
 
 **In the manual:** [Chapter 4, at the claim](manual/docs/04-from-research-to-industry.md#ev-c04-03) · [plain edition](../docs/04-from-research-to-industry.md#43-a-verified-example-from-this-manuals-own-toolchain)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Java runtime** HermiT runs in. Hide Java and `REA-022` says so in different
 
@@ -1007,9 +1007,9 @@ That owlready2 installs with the suite is C07.05; LOG-001 without any reasoner i
 
 **Sources:**
 
-- [HOLOS README, conformance table](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/holos/README.md#L122): “| SPARQL 1.1 | **511/511** · 100% | 511/625 · **82%** |” (quote found, checked 2026-12-09)
-- [HOLOS README, tests not yet run](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/holos/README.md#L155): “| SPARQL 1.1 | **511 / 511** | 0 | 114 | **0** |” (quote found, checked 2026-12-09)
-- [HOLOS README, the withdrawn target](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/holos/README.md#L106): “it was written before anything was measured” (quote found, checked 2026-12-09)
+- [HOLOS README, conformance table](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/holos/README.md#L122): “| SPARQL 1.1 | **511/511** · 100% | 511/625 · **82%** |” (quote found, checked 2026-12-16)
+- [HOLOS README, tests not yet run](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/holos/README.md#L155): “| SPARQL 1.1 | **511 / 511** | 0 | 114 | **0** |” (quote found, checked 2026-12-16)
+- [HOLOS README, the withdrawn target](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/holos/README.md#L106): “it was written before anything was measured” (quote found, checked 2026-12-16)
 
 ---
 
@@ -1052,7 +1052,7 @@ Reported results from the literature in the chapter's references; not reproduced
 
 **Sources:**
 
-- [suite docs/REPORTS.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/docs/REPORTS.md#L8): “a person at a terminal, or an agent” (quote found, checked 2026-12-09)
+- [suite docs/REPORTS.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/docs/REPORTS.md#L8): “a person at a terminal, or an agent” (quote found, checked 2026-12-16)
 
 The '[a blank node]' fix it mentions is C07.07 and C07.09.
 
@@ -1062,7 +1062,7 @@ The '[a blank node]' fix it mentions is C07.07 and C07.09.
 ### C05.03 — Tombstones at 100% apply; guesses at 57% do not
 
 **In the manual:** [Chapter 5, at the claim](manual/docs/05-genai-and-agents.md#ev-c05-03) · [plain edition](../docs/05-genai-and-agents.md#53-agents-as-participants-in-the-pipeline)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > an explicit tombstone comes in at 100% and applies; the same rename guessed from
 
@@ -1074,7 +1074,7 @@ The '[a blank node]' fix it mentions is C07.07 and C07.09.
 ### C05.04 — An agent as a principal with roles
 
 **In the manual:** [Chapter 5, at the claim](manual/docs/05-genai-and-agents.md#ev-c05-04) · [plain edition](../docs/05-genai-and-agents.md#53-agents-as-participants-in-the-pipeline)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > service account that reads and writes everything. A store that enforces policy at the
 
@@ -1108,7 +1108,7 @@ Annotated chapter: [manual/docs/07-the-toolchain.md](manual/docs/07-the-toolchai
 ### C07.01 — The versions every Part III number was measured against
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-01) · [plain edition](../docs/07-the-toolchain.md#7-the-toolchain)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > > **Versions this edition was measured against.**
 
@@ -1143,7 +1143,7 @@ for k, v in versions().items():
 
 **What is checked:** the installed packages, release binaries and npm packages are the versions in the table
 
-**Recorded result:** PASS — step 1 output contains 'PyPI ontology-quality-suite  0.32.0', 'PyPI shacl                   0.34.1', 'PyPI holosdb                 0.34.1', 'PyPI tarka-rdf               0.34.1', 'release shacl                shacl 0.34.1', 'release tarka                tarka 0.34.1', 'release holos                holos 0.34.1', 'npm ontology-suite           0.19.1', 'npm shacl-wasm-node          0.34.1', 'npm holos-wasm-node          0.34.1'
+**Recorded result:** PASS — step 1 output contains 'PyPI ontology-quality-suite  0.32.2', 'PyPI shacl                   0.35.0', 'PyPI holosdb                 0.35.0', 'PyPI tarka-rdf               0.35.0', 'release shacl                shacl 0.35.0', 'release tarka                tarka 0.35.0', 'release holos                holos 0.35.0', 'npm ontology-suite           0.19.1', 'npm shacl-wasm-node          0.35.0', 'npm holos-wasm-node          0.35.0'
 
 <details><summary>Output, as recorded</summary>
 
@@ -1151,31 +1151,30 @@ for k, v in versions().items():
 $ python scripts/versions.py
 python                       3.12.13
 platform                     Windows 11 (AMD64)
-PyPI ontology-quality-suite  0.32.0
-PyPI semops-system           0.34.1
-PyPI shacl                   0.34.1
-PyPI holosdb                 0.34.1
-PyPI tarka-rdf               0.34.1
+PyPI ontology-quality-suite  0.32.2
+PyPI semops-system           0.35.0
+PyPI shacl                   0.35.0
+PyPI holosdb                 0.35.0
+PyPI tarka-rdf               0.35.0
 PyPI rdflib                  7.6.0
 PyPI pyoxigraph              0.5.13
 PyPI polars                  2.2.0
-release shacl                shacl 0.34.1
-release tarka                tarka 0.34.1
-release holos                holos 0.34.1 (9dbdc4f)
+release shacl                shacl 0.35.0
+release tarka                tarka 0.35.0
+release holos                holos 0.35.0 (9e5d90a)
 node                         v22.21.1
 npm ontology-suite           0.19.1
-npm semops-wasm-node         0.34.1
-npm shacl-wasm-node          0.34.1
-npm holos-wasm-node          0.34.1
+npm semops-wasm-node         0.35.0
+npm shacl-wasm-node          0.35.0
+npm holos-wasm-node          0.35.0
 npm typescript               7.0.2
 java (for HermiT)            openjdk version "25.0.3" 2026-04-21 LTS
-oxi-gen (testing repo only)  oxi_gen 0.5.1
 [exit 0]
 ```
 
 </details>
 
-The testing repository was used at [05ec27d](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/05ec27d13c2018c8427eb8cfe5a98474ee522789); see C09.15.
+The testing repository was used at [2733ea9](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/2733ea99e9ea8ef2b1e7b4f3981c65d988299693); see C09.15.
 
 ---
 
@@ -1189,7 +1188,7 @@ The testing repository was used at [05ec27d](https://github.com/pwin/consolidate
 
 **Sources:**
 
-- [the previous edition of Chapter 9 (suite 0.14.2, rdflib and pyshacl)](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/09-continuous-integration.md#L56): “Findings: 479 total (55 Violation, 340 Warning, 84 Info)” (quote found, checked 2026-12-09)
+- [the previous edition of Chapter 9 (suite 0.14.2, rdflib and pyshacl)](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/09-continuous-integration.md#L56): “Findings: 479 total (55 Violation, 340 Warning, 84 Info)” (quote found, checked 2026-12-16)
 
 Today's figures, on holosdb and the shacl engine, are reproduced in C09.02 (479: 55/340/84), C09.03 (27) and C09.04 (23).
 
@@ -1199,7 +1198,7 @@ Today's figures, on holosdb and the shacl engine, are reproduced in C09.02 (479:
 ### C07.03 — One registry: 61 checks in ten categories, 44 SPARQL files and 6 shape files
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-03) · [plain edition](../docs/07-the-toolchain.md#71-the-idea-one-registry-two-runtimes-one-set-of-engines)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The suite's quality rules are not code. They are **data**
 
@@ -1262,19 +1261,19 @@ print(f".rq checks building a message with STR(?...) and no isBlank guard: {len(
 
 ```text
 $ python scripts/inspect_packages.py
-ontology-quality-suite 0.32.0
+ontology-quality-suite 0.32.2
     commands installed: ontology-quality-suite
-    runtime dependencies: matplotlib>=3.7.0, owlready2>=0.51, pandas>=2.0.0, rdflib>=7.6.0, semops-system<0.35,>=0.34.1, tabulate>=0.9.0
-semops-system 0.34.1
+    runtime dependencies: matplotlib>=3.7.0, owlready2>=0.51, pandas>=2.0.0, rdflib>=7.6.0, semops-system<0.36,>=0.35.0, tabulate>=0.9.0
+semops-system 0.35.0
     commands installed: semops
     runtime dependencies: none
-shacl 0.34.1
+shacl 0.35.0
     commands installed: none (library only)
     runtime dependencies: none
-tarka-rdf 0.34.1
+tarka-rdf 0.35.0
     commands installed: none (library only)
     runtime dependencies: polars>=1.30
-holosdb 0.34.1
+holosdb 0.35.0
     commands installed: none (library only)
     runtime dependencies: none
 registry entries: 61 in 10 categories (conformance, data, efficiency, logical, quality, reasoning, structural, style, tarql, vocabulary)
@@ -1298,12 +1297,12 @@ portable .rq checks: 44; SHACL shape files: 6
 
 **Sources:**
 
-- [extension package.json (0.19.1)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/package.json#L506): “"semops-wasm-node": "^0.34.1"” (quote found, checked 2026-12-09)
-- [extension package-lock.json (0.19.1): the semops-wasm-node it bundles](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/package-lock.json#L6823-L6824): “"version": "0.34.1",” (quote found, checked 2026-12-09)
-- [suite uv.lock (0.32.0): the semops-system it locks](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/uv.lock#L861-L862): “version = "0.34.1"” (quote found, checked 2026-12-09)
+- [extension package.json (0.19.2)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/package.json#L506): “"semops-wasm-node": "^0.35.0"” (quote found, checked 2026-12-16)
+- [extension package-lock.json (0.19.2): the semops-wasm-node it bundles](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/package-lock.json#L6823-L6824): “"version": "0.35.0",” (quote found, checked 2026-12-16)
+- [suite uv.lock (0.32.2): the semops-system it locks](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/uv.lock#L861-L862): “version = "0.35.0"” (quote found, checked 2026-12-16)
 - [HOLOS commit 8b2a949: every query entry point through one pipeline](https://github.com/pwin/triplestore/commit/8b2a9495af52ff56a7ebedd49e9dbd0f1ead93ce): “Send every query entry point through one pipeline” (quote found, checked 2026-11-20)
 
-Both sides now take the engines from one SemOps System build: the extension's 0.19.1 bundles semops-wasm-node 0.34.1, which holds HOLOS and the SHACL engine in one WebAssembly module, and the suite's 0.32.0 locks semops-system 0.34.1, the same commit's Python build. The suite's floor is `semops-system>=0.34.1,<0.35` (C07.05), so a fresh install resolves the same release. The extension reaches HOLOS through `queryRdf`, the suite through `Store.query`; from HOLOS 0.24.0 both run the same pipeline.
+Both sides now take the engines from one SemOps System build: the extension's 0.19.2 bundles semops-wasm-node 0.35.0, which holds HOLOS and the SHACL engine in one WebAssembly module, and the suite's 0.32.2 locks semops-system 0.35.0, the same commit's Python build. The suite's floor is `semops-system>=0.35.0,<0.36` (C07.05), so a fresh install resolves the same release. The extension reaches HOLOS through `queryRdf`, the suite through `Store.query`; from HOLOS 0.24.0 both run the same pipeline.
 
 ---
 
@@ -1311,7 +1310,7 @@ Both sides now take the engines from one SemOps System build: the extension's 0.
 ### C07.33 — sh:datatype xsd:gYear: the editor and CI give one answer since extension 0.18.1
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-33) · [plain edition](../docs/07-the-toolchain.md#71-the-idea-one-registry-two-runtimes-one-set-of-engines)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Until the end of November the versions were only near enough, and the SHACL side
 
@@ -1386,16 +1385,16 @@ for (const name of ['semops-wasm-node', 'shacl-wasm-node']) {
 
 </details>
 
-**What is checked:** semops-wasm-node 0.34.1, the build the 0.19.1 extension bundles, refuses "not-a-year"^^xsd:gYear and accepts "1972"; shacl-wasm-node 0.34.1 and the shacl 0.34.1 command give the same answer, exit 1
+**What is checked:** semops-wasm-node 0.35.0, the build the 0.19.2 extension bundles, refuses "not-a-year"^^xsd:gYear and accepts "1972"; shacl-wasm-node 0.35.0 and the shacl 0.35.0 command give the same answer, exit 1
 
-**Recorded result:** PASS — step 1 output contains 'semops-wasm-node 0.34.1  conforms=false  results=1  focus=ex:globex', 'shacl-wasm-node 0.34.1  conforms=false  results=1  focus=ex:globex'; step 2 output contains 'conforms: false', 'focus <https://example.org/globex>'; step 2 output has none of 'focus <https://example.org/acme>'; step 2 exits 1
+**Recorded result:** PASS — step 1 output contains 'semops-wasm-node 0.35.0  conforms=false  results=1  focus=ex:globex', 'shacl-wasm-node 0.35.0  conforms=false  results=1  focus=ex:globex'; step 2 output contains 'conforms: false', 'focus <https://example.org/globex>'; step 2 output has none of 'focus <https://example.org/acme>'; step 2 exits 1
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ node scripts/datatype_gap.mjs data/datatypes
-semops-wasm-node 0.34.1  conforms=false  results=1  focus=ex:globex
-shacl-wasm-node 0.34.1  conforms=false  results=1  focus=ex:globex
+semops-wasm-node 0.35.0  conforms=false  results=1  focus=ex:globex
+shacl-wasm-node 0.35.0  conforms=false  results=1  focus=ex:globex
 [exit 0]
 
 $ shacl -d data/datatypes/data.ttl -s data/datatypes/shapes.ttl
@@ -1409,9 +1408,9 @@ conforms: false
 **Sources:**
 
 - [engine commit 75cdb43 (0.3.9)](https://github.com/pwin/SHACL_Engine/commit/75cdb434220305a19ba922776768de04fb8ed13d): “Check the seven datatypes sh:datatype was letting through” (quote found, checked 2026-11-20)
-- [extension package-lock.json (0.19.1): the semops-wasm-node it bundles](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/package-lock.json#L6823-L6824): “"version": "0.34.1",” (quote found, checked 2026-12-09)
+- [extension package-lock.json (0.19.2): the semops-wasm-node it bundles](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/package-lock.json#L6823-L6824): “"version": "0.35.0",” (quote found, checked 2026-12-16)
 
-Up to extension 0.18.0 the editor bundled shacl-wasm-node 0.3.8, which let the seven datatypes through by name, while CI resolved shacl 0.3.9, which checks them: "not-a-year"^^xsd:gYear conformed in the editor and failed in CI. Extension 0.18.1 (26 November 2026) bundles semops-wasm-node 0.31.0, and suite 0.29.0, the same day, locks semops-system 0.31.0: one SemOps System release on both sides. Run against semops-wasm-node 0.31.0 this script gives conforms=false, results=1, as 0.34.1 does. So the gap is closed, and this claim shows the closing rather than the gap. The suite's own shapes use none of the seven datatypes (gYear, gYearMonth, gMonth, gDay, gMonthDay, dayTimeDuration, yearMonthDuration).
+Up to extension 0.18.0 the editor bundled shacl-wasm-node 0.3.8, which let the seven datatypes through by name, while CI resolved shacl 0.3.9, which checks them: "not-a-year"^^xsd:gYear conformed in the editor and failed in CI. Extension 0.18.1 (26 November 2026) bundles semops-wasm-node 0.31.0, and suite 0.29.0, the same day, locks semops-system 0.31.0: one SemOps System release on both sides. Run against semops-wasm-node 0.31.0 this script gives conforms=false, results=1, as 0.35.0 does. So the gap is closed, and this claim shows the closing rather than the gap. The suite's own shapes use none of the seven datatypes (gYear, gYearMonth, gMonth, gDay, gMonthDay, dayTimeDuration, yearMonthDuration).
 
 ---
 
@@ -1419,7 +1418,7 @@ Up to extension 0.18.0 the editor bundled shacl-wasm-node 0.3.8, which let the s
 ### C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-05) · [plain edition](../docs/07-the-toolchain.md#the-python-suite)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > That one line now brings both engines, in one package: `semops-system`, which
 
@@ -1474,27 +1473,27 @@ print(f".rq checks building a message with STR(?...) and no isBlank guard: {len(
 
 </details>
 
-**What is checked:** ontology-quality-suite declares the engines and owlready2 as runtime dependencies and installs the only command. Since suite 0.29.0 the engines come as one requirement, semops-system (below 0.35, from 0.34.1 at suite 0.32.0); before that it declared holosdb (from 0.24 since suite 0.24.3, 0.23 at 0.24.2, 0.15 before) and shacl (below 0.4; from 0.3.3 since suite 0.23.0, which needs shacl.rdfs_closure). semops-system installs the semops command; shacl, tarka-rdf and holosdb install none
+**What is checked:** ontology-quality-suite declares the engines and owlready2 as runtime dependencies and installs the only command. Since suite 0.29.0 the engines come as one requirement, semops-system (below 0.36, from 0.35.0 at suite 0.32.2); before that it declared holosdb (from 0.24 since suite 0.24.3, 0.23 at 0.24.2, 0.15 before) and shacl (below 0.4; from 0.3.3 since suite 0.23.0, which needs shacl.rdfs_closure). semops-system installs the semops command; shacl, tarka-rdf and holosdb install none
 
-**Recorded result:** PASS — step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.34.1/n    commands installed: semops', 'shacl 0.34.1/n    commands installed: none (library only)', 'tarka-rdf 0.34.1/n    commands installed: none (library only)', 'holosdb 0.34.1/n    commands installed: none (library only)'; suite 0.32.0: step 1 output contains 'semops-system<0.35,>=0.34.1'
+**Recorded result:** PASS — step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.35.0/n    commands installed: semops', 'shacl 0.35.0/n    commands installed: none (library only)', 'tarka-rdf 0.35.0/n    commands installed: none (library only)', 'holosdb 0.35.0/n    commands installed: none (library only)'; suite 0.32.2: step 1 output contains 'semops-system<0.36,>=0.35.0'
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ python scripts/inspect_packages.py
-ontology-quality-suite 0.32.0
+ontology-quality-suite 0.32.2
     commands installed: ontology-quality-suite
-    runtime dependencies: matplotlib>=3.7.0, owlready2>=0.51, pandas>=2.0.0, rdflib>=7.6.0, semops-system<0.35,>=0.34.1, tabulate>=0.9.0
-semops-system 0.34.1
+    runtime dependencies: matplotlib>=3.7.0, owlready2>=0.51, pandas>=2.0.0, rdflib>=7.6.0, semops-system<0.36,>=0.35.0, tabulate>=0.9.0
+semops-system 0.35.0
     commands installed: semops
     runtime dependencies: none
-shacl 0.34.1
+shacl 0.35.0
     commands installed: none (library only)
     runtime dependencies: none
-tarka-rdf 0.34.1
+tarka-rdf 0.35.0
     commands installed: none (library only)
     runtime dependencies: polars>=1.30
-holosdb 0.34.1
+holosdb 0.35.0
     commands installed: none (library only)
     runtime dependencies: none
 registry entries: 61 in 10 categories (conformance, data, efficiency, logical, quality, reasoning, structural, style, tarql, vocabulary)
@@ -1518,7 +1517,7 @@ portable .rq checks: 44; SHACL shape files: 6
 
 **Sources:**
 
-- [suite commit 9e6f99c](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/9e6f99c420699294917b608a36869500150933e9): “BIND left the variable unbound and the template dropped the message -- 60 of 65 findings on the stress fixture” (quote found, checked 2026-12-09)
+- [suite commit 9e6f99c](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/9e6f99c420699294917b608a36869500150933e9): “BIND left the variable unbound and the template dropped the message -- 60 of 65 findings on the stress fixture” (quote found, checked 2026-12-16)
 
 ---
 
@@ -1526,7 +1525,7 @@ portable .rq checks: 44; SHACL shape files: 6
 ### C07.07 — STR() of a blank node: lenient, conformant, and the guard
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-07) · [plain edition](../docs/07-the-toolchain.md#why-own-the-engines)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > What happened next depended on the engine:
 
@@ -1627,11 +1626,11 @@ for label, q in (("unguarded STR(?e)", UNGUARDED), ("COALESCE(STR(?e), ...)", CO
 ```text
 $ python scripts/engine_leniency.py
 == unguarded STR(?e)
-   rdflib      ['A label on n7cefc45f056c413c8628bef967d403ccb1 has no language tag.']
+   rdflib      ['A label on n0db9e88787004d189d66dac45f71a06fb1 has no language tag.']
    holosdb     ['(unbound)']
    pyoxigraph  ['(unbound)']
 == COALESCE(STR(?e), ...)
-   rdflib      ['A label on n1fa628461d60439ca03d586dbfed8a14b1 has no language tag.']
+   rdflib      ['A label on n8388862c3fc64b5b9a345b034b34aaebb1 has no language tag.']
    holosdb     ['A label on [a blank node] has no language tag.']
    pyoxigraph  ['A label on [a blank node] has no language tag.']
 == guarded IF(isBlank(?e), ...)
@@ -1655,7 +1654,7 @@ $ python scripts/engine_leniency.py
 
 **Sources:**
 
-- [suite commit 9e6f99c](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/9e6f99c420699294917b608a36869500150933e9): “pyshacl is what caught the isIRI($this) blank-node regression in shacl 0.1.5” (quote found, checked 2026-12-09)
+- [suite commit 9e6f99c](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/9e6f99c420699294917b608a36869500150933e9): “pyshacl is what caught the isIRI($this) blank-node regression in shacl 0.1.5” (quote found, checked 2026-12-16)
 
 ---
 
@@ -1669,8 +1668,8 @@ $ python scripts/engine_leniency.py
 
 **Sources:**
 
-- [suite commit 9e6f99c](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/9e6f99c420699294917b608a36869500150933e9): “merge._anonymous_key matches anonymous findings positionally within (check, path, value)” (quote found, checked 2026-12-09)
-- [extension commit 7198f91](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/7198f91e256b613503ad385f666460006c4631fe): “The text "[a blank node]" is deliberately identical to the queries'” (quote found, checked 2026-12-09)
+- [suite commit 9e6f99c](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/9e6f99c420699294917b608a36869500150933e9): “merge._anonymous_key matches anonymous findings positionally within (check, path, value)” (quote found, checked 2026-12-16)
+- [extension commit 7198f91](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/7198f91e256b613503ad385f666460006c4631fe): “The text "[a blank node]" is deliberately identical to the queries'” (quote found, checked 2026-12-16)
 
 ---
 
@@ -1702,7 +1701,7 @@ $ python scripts/engine_leniency.py
 ### C07.12 — Severity belongs to the shape that produces the result
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-12) · [plain edition](../docs/07-the-toolchain.md#--engine)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Severity belongs to the shape that produces the result.**
 
@@ -1810,7 +1809,7 @@ _:r1 a sh:ValidationResult ;
 
 **Sources:**
 
-- [suite docs/EXTENDING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/docs/EXTENDING.md#L29): “The registry declares; the directories decide.” (quote found, checked 2026-12-09)
+- [suite docs/EXTENDING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/docs/EXTENDING.md#L29): “The registry declares; the directories decide.” (quote found, checked 2026-12-16)
 
 C08.24 shows a query with no registry entry running and reporting as UNMAPPED.
 
@@ -1838,8 +1837,8 @@ C08.24 shows a query with no registry entry running and reporting as UNMAPPED.
 
 **Sources:**
 
-- [suite commit 6295588](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/629558887b2d7fd378229e736be841de8e68ae28): “The cases are hand-written, not generated from either implementation.” (quote found, checked 2026-12-09)
-- [extension commit 6489c1a](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/6489c1ae0c17a4cf7c30c2571dd6a605dbd90383): “A fixture of 16 cases now states that, and both repos carry it.” (quote found, checked 2026-12-09)
+- [suite commit 6295588](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/629558887b2d7fd378229e736be841de8e68ae28): “The cases are hand-written, not generated from either implementation.” (quote found, checked 2026-12-16)
+- [extension commit 6489c1a](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/6489c1ae0c17a4cf7c30c2571dd6a605dbd90383): “A fixture of 16 cases now states that, and both repos carry it.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -1853,7 +1852,7 @@ C08.24 shows a query with no registry entry running and reporting as UNMAPPED.
 
 **Sources:**
 
-- [suite pyproject.toml (0.32.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/pyproject.toml#L88-L89): “It installs nothing: the SHACL engine is a runtime dependency now (in `semops-system`), not an opt-in.” (quote found, checked 2026-12-09)
+- [suite pyproject.toml (0.32.2)](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/pyproject.toml#L90-L91): “It installs nothing: the SHACL engine is a runtime dependency now (in `semops-system`), not an opt-in.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -1867,9 +1866,9 @@ C08.24 shows a query with no registry entry running and reporting as UNMAPPED.
 
 **Sources:**
 
-- [suite commit 1b6000a](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/1b6000aa96742b04b2e70f29d07298bad3770a2d): “uv pip install --upgrade does not move it: uv run re-syncs from uv.lock, so uv lock --upgrade-package is the step.” (quote found, checked 2026-12-09)
-- [suite commit 091e0e4](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/091e0e4effe1a9cbaddccc63436851decac09035): “The committed uv.lock had gone stale at 0.14.3” (quote found, checked 2026-12-09)
-- [suite uv.lock at the 0.22.0 release](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/749af3e1be749ace3aab3ea4b492d72b3b21dbde/uv.lock#L167-L168): “version = "0.15.0"” (quote found, checked 2026-12-09)
+- [suite commit 1b6000a](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/1b6000aa96742b04b2e70f29d07298bad3770a2d): “uv pip install --upgrade does not move it: uv run re-syncs from uv.lock, so uv lock --upgrade-package is the step.” (quote found, checked 2026-12-16)
+- [suite commit 091e0e4](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/091e0e4effe1a9cbaddccc63436851decac09035): “The committed uv.lock had gone stale at 0.14.3” (quote found, checked 2026-12-16)
+- [suite uv.lock at the 0.22.0 release](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/749af3e1be749ace3aab3ea4b492d72b3b21dbde/uv.lock#L167-L168): “version = "0.15.0"” (quote found, checked 2026-12-16)
 
 ---
 
@@ -1883,7 +1882,7 @@ C08.24 shows a query with no registry entry running and reporting as UNMAPPED.
 
 **Sources:**
 
-- [extension commit e4583b9](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/e4583b9a9d47f678bba2e5efaba7b7d0b21ca504): “The vsix goes from 20.22 MB to 17.52 MB.” (quote found, checked 2026-12-09)
+- [extension commit e4583b9](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/e4583b9a9d47f678bba2e5efaba7b7d0b21ca504): “The vsix goes from 20.22 MB to 17.52 MB.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -1897,7 +1896,7 @@ C08.24 shows a query with no registry entry running and reporting as UNMAPPED.
 
 **Sources:**
 
-- [extension commit ec96b93](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/ec96b93b163f8c11b85cf90ecc5c9151f927c0b6): “contains none of the engines” (quote found, checked 2026-12-09)
+- [extension commit ec96b93](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/ec96b93b163f8c11b85cf90ecc5c9151f927c0b6): “contains none of the engines” (quote found, checked 2026-12-16)
 
 ---
 
@@ -1905,11 +1904,11 @@ C08.24 shows a query with no registry entry running and reporting as UNMAPPED.
 ### C07.20 — Two packages install a command: the suite and semops-system
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-20) · [plain edition](../docs/07-the-toolchain.md#the-engine-the-store-and-the-triplifier)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The engine wheels are libraries only.**
 
-**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.34.1/n    commands installed: semops', 'shacl 0.34.1/n    commands installed: none (library only)', 'tarka-rdf 0.34.1/n    commands installed: none (library only)', 'holosdb 0.34.1/n    commands installed: none (library only)'; suite 0.32.0: step 1 output contains 'semops-system<0.35,>=0.34.1'
+**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.35.0/n    commands installed: semops', 'shacl 0.35.0/n    commands installed: none (library only)', 'tarka-rdf 0.35.0/n    commands installed: none (library only)', 'holosdb 0.35.0/n    commands installed: none (library only)'; suite 0.32.2: step 1 output contains 'semops-system<0.36,>=0.35.0'
 
 ---
 
@@ -1929,7 +1928,7 @@ C08.24 shows a query with no registry entry running and reporting as UNMAPPED.
     python tools/fetch_binaries.py
 
 For this machine's platform, fetches `shacl`, `tarka` and `holos` + `holos-server`
-from the SemOps System 0.34.1 release, which builds all three from one commit,
+from the SemOps System 0.35.0 release, which builds all three from one commit,
 verifies each archive against the release's SHA256SUMS, and unpacks it under
 evidence/bin/. Nothing is installed anywhere else. If a binary is already
 there, it is left alone; a superseded version of it is removed.
@@ -1947,9 +1946,9 @@ from pathlib import Path
 
 BIN = Path(__file__).resolve().parent.parent / "bin"
 RELEASES = {
-    "shacl": ("pwin/SemopsSystem", "v0.34.1", "shacl-0.34.1-{target}"),
-    "tarka": ("pwin/SemopsSystem", "v0.34.1", "tarka-0.34.1-{target}"),
-    "holos": ("pwin/SemopsSystem", "v0.34.1", "holos-0.34.1-{target}"),
+    "shacl": ("pwin/SemopsSystem", "v0.35.0", "shacl-0.35.0-{target}"),
+    "tarka": ("pwin/SemopsSystem", "v0.35.0", "tarka-0.35.0-{target}"),
+    "holos": ("pwin/SemopsSystem", "v0.35.0", "holos-0.35.0-{target}"),
 }
 
 
@@ -2024,7 +2023,7 @@ if __name__ == "__main__":
 
 **Sources:**
 
-- [SemOps System v0.34.1 release: shacl, holos and tarka, with SHA256SUMS](https://github.com/pwin/SemopsSystem/releases/tag/v0.34.1)
+- [SemOps System v0.35.0 release: shacl, holos and tarka, with SHA256SUMS](https://github.com/pwin/SemopsSystem/releases/tag/v0.35.0)
 
 `tools/fetch_binaries.py` downloads each archive and refuses one whose SHA-256 does not match the release's SHA256SUMS; the binaries used throughout this evidence came through it.
 
@@ -2034,7 +2033,7 @@ if __name__ == "__main__":
 ### C07.22 — --engine: native misses QUA-004; sparql and both give 23
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-22) · [plain edition](../docs/07-the-toolchain.md#--engine)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > All modes, against this manual's fixture with `--own-namespace`, same ontology,
 
@@ -2099,7 +2098,7 @@ Reports written to: ./work/C07_22/both
 ### C07.23 — The engine choice is not about speed at this size
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-23) · [plain edition](../docs/07-the-toolchain.md#--engine)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > On the unscoped run the three take about 1.7 s (`native`), 2.0 s (`sparql`) and
 
@@ -2113,7 +2112,7 @@ ontology-quality-suite checks --ontology fixtures/acme_robotics/acme-org-v1.ttl 
 
 **What is checked:** nothing is asserted about the times; they are recorded. Each run must succeed
 
-**Recorded result:** PASS — whole-process times: native 1.9 s, native+sparql 2.5 s, sparql 2.3 s
+**Recorded result:** PASS — whole-process times: native 3.3 s, native+sparql 4.4 s, sparql 4.6 s
 
 <details><summary>Output, as recorded</summary>
 
@@ -2156,8 +2155,8 @@ Times vary by machine. Three repeated runs here gave native 1.7 s, sparql 2.0–
 
 **Sources:**
 
-- [this manual's earlier edition (14 August 2026, suite 0.5.x), measured then](https://github.com/pwin/SemOpsManual/blob/aba4679abe7456c70fd638ae18e0084e07f2f3b1/docs/07-the-toolchain.md#L197-L198): “`both` reports **five Violations where `native+sparql` reports two**” (quote found, checked 2026-12-09)
-- [suite commit 2f4950c (0.6.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/2f4950c4436868fb6ea203c0ce271727b256cfef): “sh:severity was declared inside each sh:sparql [...] SPARQLConstraint block rather than on the enclosing shape, where SHACL defines it.” (quote found, checked 2026-12-09)
+- [this manual's earlier edition (14 August 2026, suite 0.5.x), measured then](https://github.com/pwin/SemOpsManual/blob/aba4679abe7456c70fd638ae18e0084e07f2f3b1/docs/07-the-toolchain.md#L197-L198): “`both` reports **five Violations where `native+sparql` reports two**” (quote found, checked 2026-12-16)
+- [suite commit 2f4950c (0.6.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/2f4950c4436868fb6ea203c0ce271727b256cfef): “sh:severity was declared inside each sh:sparql [...] SPARQLConstraint block rather than on the enclosing shape, where SHACL defines it.” (quote found, checked 2026-12-16)
 
 The commit gives its own measurement on a different fixture: 17 V / 1 W / 0 I under pyshacl against 1 / 15 / 2 under the native engine, for the same 18 findings.
 
@@ -2167,7 +2166,7 @@ The commit gives its own measurement on a different fixture: 17 V / 1 W / 0 I un
 ### C07.25 — My own node-shape severity mistake
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-25) · [plain edition](../docs/07-the-toolchain.md#--engine)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > I tripped over the same thing myself while testing the engine for this
 
@@ -2179,7 +2178,7 @@ The commit gives its own measurement on a different fixture: 17 V / 1 W / 0 I un
 ### C07.26 — --inference owlrl is refused: a traceback at 0.22.0, a usage error from 0.23.0
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-26) · [plain edition](../docs/07-the-toolchain.md#--engine)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > > **`--inference owlrl` and `both` are gone from the checks path.**
 
@@ -2192,7 +2191,7 @@ ontology-quality-suite checks --help
 
 **What is checked:** --inference owlrl exits non-zero. At 0.22.0, with a Python traceback ending in the ValueError, and --help lists owlrl and both; from 0.23.0, with a one-line usage error, and --help offers none and rdfs only
 
-**Recorded result:** PASS — step 1 exits non-zero (2); suite 0.32.0: step 1 output contains "argument --inference: invalid choice: 'owlrl'"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'
+**Recorded result:** PASS — step 1 exits non-zero (2); suite 0.32.2: step 1 output contains "argument --inference: invalid choice: 'owlrl'"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'
 
 <details><summary>Output, as recorded</summary>
 
@@ -2265,7 +2264,7 @@ options:
 ### C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-27) · [plain edition](../docs/07-the-toolchain.md#--engine)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **And `--inference rdfs` reached only half the suite until 0.23.0.**
 
@@ -2281,7 +2280,7 @@ python scripts/diff_findings.py work/C07_27/none/full_results.csv work/C07_27/rd
 
 **What is checked:** at 0.22.0: under --engine sparql, owlrl, rdfs and none give 479 each, exit 0, and the default engine with rdfs gives 497. From 0.23.0: owlrl is refused; rdfs gives 489 under sparql and under the default engine alike, against 479 without it; the closure gains 21 findings (STR-007 9, STY-003 9, STR-009 3) and loses 11 (STR-007 9, STR-006, DAT-002)
 
-**Recorded result:** PASS — suite 0.32.0: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
+**Recorded result:** PASS — suite 0.32.2: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
 
 <details><summary>Output, as recorded</summary>
 
@@ -2335,8 +2334,8 @@ before 479, after 489
 
 **Sources:**
 
-- [suite pipeline.py at 0.22.0: inference applied inside `if uses_shacl:`](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/749af3e1be749ace3aab3ea4b492d72b3b21dbde/ontology_suite/pipeline.py#L141-L168): “if inference not in ("none", "rdfs"):” (quote found, checked 2026-12-09)
-- [suite commit d7d7a98, the fix](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/d7d7a987cb754221b6c57a5997445628e219851b): “The closure is now materialised once, centrally, and both arms read the result.” (quote found, checked 2026-12-09)
+- [suite pipeline.py at 0.22.0: inference applied inside `if uses_shacl:`](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/749af3e1be749ace3aab3ea4b492d72b3b21dbde/ontology_suite/pipeline.py#L141-L168): “if inference not in ("none", "rdfs"):” (quote found, checked 2026-12-16)
+- [suite commit d7d7a98, the fix](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/d7d7a987cb754221b6c57a5997445628e219851b): “The closure is now materialised once, centrally, and both arms read the result.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -2344,7 +2343,7 @@ before 479, after 489
 ### C07.28 — --verbose shows what each input resolved to
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-28) · [plain edition](../docs/07-the-toolchain.md#--verbose)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Every subcommand takes `-v`/`--verbose`, which prints what each input option
 
@@ -2364,8 +2363,8 @@ ontology-quality-suite checks --ontology fixtures/acme_robotics/acme-org-v1.ttl 
 $ ontology-quality-suite checks --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --own-namespace https://acme.example.org/ns/ --engine sparql --out-dir work/C07_28/v --fail-on never --reports minimal -v
 [verbose] fixtures/acme_robotics/acme-org-v1.ttl:
   2 owl:imports resolved:
-    http://www.w3.org/ns/org#  <-  fixtures/acme_robotics/reference_vocab/org.ttl
     http://xmlns.com/foaf/0.1/  <-  fixtures/acme_robotics/reference_vocab/foaf.rdf
+    http://www.w3.org/ns/org#  <-  fixtures/acme_robotics/reference_vocab/org.ttl
 [verbose] engine: sparql
 Findings: 23 total (1 Violation, 22 Warning, 0 Info)
 Reports written to: ./work/C07_28/v
@@ -2382,7 +2381,7 @@ Reports written to: ./work/C07_28/v
 ### C07.29 — Each deliberate flaw produces exactly one finding
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-29) · [plain edition](../docs/07-the-toolchain.md#75-the-fixture-used-throughout-part-iii)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Each deliberate flaw produces **exactly one finding**
 
@@ -2427,7 +2426,7 @@ total 23: 1 Violation, 22 Warning, 0 Info
 ### C07.30 — v2 renames Engineer, with a migration annotation, and adds a class and a property
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-30) · [plain edition](../docs/07-the-toolchain.md#75-the-fixture-used-throughout-part-iii)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `acme-org-v2.ttl` is a plausible next release.
 
@@ -2451,7 +2450,7 @@ total 23: 1 Violation, 22 Warning, 0 Info
 ### C07.32 — A lenient engine let a check pass in tests and fail in the field
 
 **In the manual:** [Chapter 7, at the claim](manual/docs/07-the-toolchain.md#ev-c07-32) · [plain edition](../docs/07-the-toolchain.md#7-the-toolchain)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **A lenient engine let a check pass in the
 
@@ -2474,9 +2473,9 @@ Annotated chapter: [manual/docs/08-model-and-validate.md](manual/docs/08-model-a
 
 **Sources:**
 
-- [extension CHANGELOG, 0.16.0: MAL-003, and Local Checks no longer fails on one](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/CHANGELOG.md#L576-L577): “The statements that use a relative IRI are now reported” (quote found, checked 2026-12-09)
-- [extension CHANGELOG, 0.14.0](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/CHANGELOG.md#L714): “search it for the regular expression `<[^:>]+>`” (quote found, checked 2026-12-09)
-- [extension commit d480ace (first released in v0.14.0)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/d480ace5adc99616ca36ca563af8feb3cb2fb99d) (exists, checked 2026-12-09)
+- [extension CHANGELOG, 0.16.0: MAL-003, and Local Checks no longer fails on one](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/CHANGELOG.md#L627-L628): “The statements that use a relative IRI are now reported” (quote found, checked 2026-12-16)
+- [extension CHANGELOG, 0.14.0](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/CHANGELOG.md#L765): “search it for the regular expression `<[^:>]+>`” (quote found, checked 2026-12-16)
+- [extension commit d480ace (first released in v0.14.0)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/d480ace5adc99616ca36ca563af8feb3cb2fb99d) (exists, checked 2026-12-16)
 
 ---
 
@@ -2484,7 +2483,7 @@ Annotated chapter: [manual/docs/08-model-and-validate.md](manual/docs/08-model-a
 ### C08.02 — Run Local Checks reads 44 SPARQL and 6 SHACL files from the 61-check registry
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-02) · [plain edition](../docs/08-model-and-validate.md#live-diagnostics-including-one-shacl-cannot-give-you)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > *Run Local Checks* evaluates the 44 SPARQL and 6 SHACL check files
 
@@ -2504,9 +2503,9 @@ The editor and the CLI read the same registry; C07.03 counts it in the installed
 
 **Sources:**
 
-- [extension src/checks/modellingGuidance.test.ts](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/src/checks/modellingGuidance.test.ts#L20-L24): “MDL-002: ex:Veterinarian owl:equivalentClass ex:AnimalDoctor” (quote found, checked 2026-12-09)
-- [extension src/checks/malformed.ts (0.16.0)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/src/checks/malformed.ts#L10-L15): “MAL-001: a qualified cardinality written with owl:cardinality (or min/max) beside owl:onClass.” (quote found, checked 2026-12-09)
-- [extension CHANGELOG, 0.16.0](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/CHANGELOG.md#L583): “this extension's own rather than the registry's” (quote found, checked 2026-12-09)
+- [extension src/checks/modellingGuidance.test.ts](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/src/checks/modellingGuidance.test.ts#L20-L24): “MDL-002: ex:Veterinarian owl:equivalentClass ex:AnimalDoctor” (quote found, checked 2026-12-16)
+- [extension src/checks/malformed.ts (0.16.0)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/src/checks/malformed.ts#L10-L15): “MAL-001: a qualified cardinality written with owl:cardinality (or min/max) beside owl:onClass.” (quote found, checked 2026-12-16)
+- [extension CHANGELOG, 0.16.0](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/CHANGELOG.md#L634): “this extension's own rather than the registry's” (quote found, checked 2026-12-16)
 
 Neither family is in the shared registry.json, which is why the CLI cannot produce them.
 
@@ -2522,8 +2521,8 @@ Neither family is in the shared registry.json, which is why the CLI cannot produ
 
 **Sources:**
 
-- [suite tests/test_check_coverage.py, EXTENSION_ONLY_IDS](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/tests/test_check_coverage.py#L98-L101): “checks/vocabularyChecks.ts -- a closed-world scan of the axiom positions” (quote found, checked 2026-12-09)
-- [the same list: REA-005 and REA-006 left it at suite 0.32.0](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/tests/test_check_coverage.py#L104-L106): “REA-005 and REA-006 were here until this repo's reasoning tier moved to” (quote found, checked 2026-12-09)
+- [suite tests/test_check_coverage.py, EXTENSION_ONLY_IDS](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/tests/test_check_coverage.py#L98-L101): “checks/vocabularyChecks.ts -- a closed-world scan of the axiom positions” (quote found, checked 2026-12-16)
+- [the same list: REA-005 and REA-006 left it at suite 0.32.0](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/tests/test_check_coverage.py#L104-L106): “REA-005 and REA-006 were here until this repo's reasoning tier moved to” (quote found, checked 2026-12-16)
 
 C08.06 shows the consequence: the CLI reports the typo as STR-001, never as VOC-001.
 
@@ -2539,8 +2538,8 @@ C08.06 shows the consequence: the CLI reports the typo as STR-001, never as VOC-
 
 **Sources:**
 
-- [extension registryCoverage.test.ts, CLI_ONLY](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/src/checks/registryCoverage.test.ts#L33-L61): “'TQL-004', 'TQL-005',” (quote found, checked 2026-12-09)
-- [the same test: a query it cannot run is not counted](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/src/checks/registryCoverage.test.ts#L99-L107): “make the CLI_ONLY list above assert something false while still passing” (quote found, checked 2026-12-09)
+- [extension registryCoverage.test.ts, CLI_ONLY](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/src/checks/registryCoverage.test.ts#L33-L61): “'TQL-004', 'TQL-005',” (quote found, checked 2026-12-16)
+- [the same test: a query it cannot run is not counted](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/src/checks/registryCoverage.test.ts#L99-L107): “make the CLI_ONLY list above assert something false while still passing” (quote found, checked 2026-12-16)
 
 CLI_ONLY lists REA-020, REA-021, REA-022, REA-010, REA-011, REA-012, CNF-001, CNF-002, CNF-005, TQL-004 and TQL-005: eleven.
 
@@ -2550,7 +2549,7 @@ CLI_ONLY lists REA-020, REA-021, REA-022, REA-010, REA-011, REA-012, CNF-001, CN
 ### C08.06 — The CLI catches the typo as STR-001, not VOC-001
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-06) · [plain edition](../docs/08-model-and-validate.md#live-diagnostics-including-one-shacl-cannot-give-you)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Run against that file, the CLI reports `STR-001`; `VOC-001` is not among its findings.
 
@@ -2610,7 +2609,7 @@ total 1: 1 Violation, 0 Warning, 0 Info
 
 **Sources:**
 
-- [extension resources/checks-registry/repairs/manifest.json](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/resources/checks-registry/repairs/manifest.json): “PRJ-REQUIRED” (quote found, checked 2026-12-09)
+- [extension resources/checks-registry/repairs/manifest.json](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/resources/checks-registry/repairs/manifest.json): “PRJ-REQUIRED” (quote found, checked 2026-12-16)
 
 The manifest's `checks` object has 16 keys: LOG-003, MDL-001, MDL-002, MDL-003, PRJ-REQUIRED, QUA-001, QUA-002, QUA-004, QUA-005, QUA-007, STR-001, STR-002, STR-005, STR-007, STR-008, STY-003.
 
@@ -2626,8 +2625,8 @@ The manifest's `checks` object has 16 keys: LOG-003, MDL-001, MDL-002, MDL-003, 
 
 **Sources:**
 
-- [extension CHANGELOG, 0.13.11](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/CHANGELOG.md#L842): “Blank nodes now cross the boundary as IRIs and come back as blank nodes” (quote found, checked 2026-12-09)
-- [extension commit e4583b9](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/e4583b9a9d47f678bba2e5efaba7b7d0b21ca504) (exists, checked 2026-12-09)
+- [extension CHANGELOG, 0.13.11](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/CHANGELOG.md#L893): “Blank nodes now cross the boundary as IRIs and come back as blank nodes” (quote found, checked 2026-12-16)
+- [extension commit e4583b9](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/e4583b9a9d47f678bba2e5efaba7b7d0b21ca504) (exists, checked 2026-12-16)
 
 ---
 
@@ -2641,8 +2640,8 @@ The manifest's `checks` object has 16 keys: LOG-003, MDL-001, MDL-002, MDL-003, 
 
 **Sources:**
 
-- [extension CHANGELOG, 0.13.12](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/CHANGELOG.md#L798): “datatype from `rdf:dirLangString` to `rdf:langString` in the user's own file” (quote found, checked 2026-12-09)
-- [extension commit e3364fc (first released in v0.13.12)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/e3364fc5bf6b7a7c5028d5e868b5b3c12164ae2c) (exists, checked 2026-12-09)
+- [extension CHANGELOG, 0.13.12](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/CHANGELOG.md#L849): “datatype from `rdf:dirLangString` to `rdf:langString` in the user's own file” (quote found, checked 2026-12-16)
+- [extension commit e3364fc (first released in v0.13.12)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/e3364fc5bf6b7a7c5028d5e868b5b3c12164ae2c) (exists, checked 2026-12-16)
 
 ---
 
@@ -2656,8 +2655,8 @@ The manifest's `checks` object has 16 keys: LOG-003, MDL-001, MDL-002, MDL-003, 
 
 **Sources:**
 
-- [extension commit 71981b4 (first released in v0.13.5)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/71981b41283528abbd6fa509a2ffa8c3bd231270): “Stop reading CURIEs out of comments” (quote found, checked 2026-12-09)
-- [extension CHANGELOG, 0.13.5](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/CHANGELOG.md#L967): “a line whose *first* non-space character was `#`” (quote found, checked 2026-12-09)
+- [extension commit 71981b4 (first released in v0.13.5)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/71981b41283528abbd6fa509a2ffa8c3bd231270): “Stop reading CURIEs out of comments” (quote found, checked 2026-12-16)
+- [extension CHANGELOG, 0.13.5](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/CHANGELOG.md#L1018): “a line whose *first* non-space character was `#`” (quote found, checked 2026-12-16)
 
 ---
 
@@ -2671,7 +2670,7 @@ The manifest's `checks` object has 16 keys: LOG-003, MDL-001, MDL-002, MDL-003, 
 
 **Sources:**
 
-- [extension CHANGELOG, 0.13.5](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/CHANGELOG.md#L1017): “It now names the directory it searched and how many ontology files it found” (quote found, checked 2026-12-09)
+- [extension CHANGELOG, 0.13.5](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/CHANGELOG.md#L1068): “It now names the directory it searched and how many ontology files it found” (quote found, checked 2026-12-16)
 
 ---
 
@@ -2679,7 +2678,7 @@ The manifest's `checks` object has 16 keys: LOG-003, MDL-001, MDL-002, MDL-003, 
 ### C08.12 — The DSL script type-checks and builds against the npm package
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-12) · [plain edition](../docs/08-model-and-validate.md#82-ontologies-as-code-literally)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Verified against the published 0.19.1 package.
 
@@ -2762,7 +2761,7 @@ The script is the manual's listing plus four lines that write the Turtle to a fi
 ### C08.13 — tsc refuses a bare string as a datatype range (TS2322)
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-13) · [plain edition](../docs/08-model-and-validate.md#82-ontologies-as-code-literally)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The type checker catches a mistake of kind.**
 
@@ -2809,7 +2808,7 @@ The manual quotes the error at line 16 of its first draft; this file is shorter,
 ### C08.14 — The gate catches the contradiction in the script's output
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-14) · [plain edition](../docs/08-model-and-validate.md#82-ontologies-as-code-literally)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The gate catches a mistake of logic.**
 
@@ -2836,7 +2835,7 @@ Findings: 2 total (2 Violation, 0 Warning, 0 Info)
 Reports written to: ./work/C08_14/gate
   - work/C08_14/gate/findings.txt (start here -- what, where, and the source line)
   - work/C08_14/gate/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpkub31wtx -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp77cj9jqz -Y
 [exit 1]
 ```
 
@@ -2848,7 +2847,7 @@ Reports written to: ./work/C08_14/gate
 ### C08.15 — Unchecked code: an internal TypeError up to 0.16.0, an error naming the mistake from 0.16.1
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-15) · [plain edition](../docs/08-model-and-validate.md#82-ontologies-as-code-literally)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Code the checker did not see still gets an error, and since 0.16.1 a useful
 
@@ -2888,7 +2887,7 @@ Node.js v22.21.1
 
 **Sources:**
 
-- [extension commit 2f1a6ce (0.16.1)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/2f1a6ce960f60b1d77bd16f5655cabcc43f78d42): “Check the DSL's arguments, so unchecked code gets an error that names its mistake” (quote found, checked 2026-12-09)
+- [extension commit 2f1a6ce (0.16.1)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/2f1a6ce960f60b1d77bd16f5655cabcc43f78d42): “Check the DSL's arguments, so unchecked code gets an error that names its mistake” (quote found, checked 2026-12-16)
 
 ---
 
@@ -2896,7 +2895,7 @@ Node.js v22.21.1
 ### C08.16 — build().quads and n3's Writer: TS2345 up to 0.16.0, no cast needed from 0.16.1
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-16) · [plain edition](../docs/08-model-and-validate.md#82-ontologies-as-code-literally)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **`build().quads` goes straight to n3's `Writer` from 0.16.1**
 
@@ -2939,7 +2938,7 @@ $ node node_modules/typescript/bin/tsc --noEmit --strict --module nodenext --mod
 
 **Sources:**
 
-- [extension commit dbb0cdf (0.16.1)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/dbb0cdf74ed2180c58c05b8068311be2bc3e07c7): “Give the DSL's Quad the RDF/JS shape, so build().quads goes to n3's Writer uncast” (quote found, checked 2026-12-09)
+- [extension commit dbb0cdf (0.16.1)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/dbb0cdf74ed2180c58c05b8068311be2bc3e07c7): “Give the DSL's Quad the RDF/JS shape, so build().quads goes to n3's Writer uncast” (quote found, checked 2026-12-16)
 
 ---
 
@@ -2947,7 +2946,7 @@ $ node node_modules/typescript/bin/tsc --noEmit --strict --module nodenext --mod
 ### C08.17 — ontology reports 2 findings, and findings.txt quotes the line
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-17) · [plain edition](../docs/08-model-and-validate.md#83-the-tightest-cli-loop-ontology)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > That first report is new since the last edition
 
@@ -3016,7 +3015,7 @@ Java is hidden here so that the reasoner's failure is certain. With Java visible
 ### C08.18 — LOG-001's message is a model of what a message should be
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-18) · [plain edition](../docs/08-model-and-validate.md#83-the-tightest-cli-loop-ontology)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > No description-logic background is needed to act on that.
 
@@ -3028,7 +3027,7 @@ Java is hidden here so that the reasoner's failure is certain. With Java visible
 ### C08.19 — With HermiT running: REA-021, and up to 0.22.0 a false REA-020
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-19) · [plain edition](../docs/08-model-and-validate.md#83-the-tightest-cli-loop-ontology)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **You may see a different second finding.**
 
@@ -3041,7 +3040,7 @@ python scripts/summarise_findings.py work/C08_19/seed5/full_results.csv
 
 **What is checked:** with HermiT running, at 0.22.0: 3 Violations, LOG-001, REA-020 and REA-021; from 0.23.0: 2, LOG-001 and REA-021. No REA-022 either way
 
-**Recorded result:** PASS — suite 0.32.0: step 1: 2 findings (2 V, 0 W, 0 I); seed5/full_results.csv: {'LOG-001': 1, 'REA-021': 1}
+**Recorded result:** PASS — suite 0.32.2: step 1: 2 findings (2 V, 0 W, 0 I); seed5/full_results.csv: {'LOG-001': 1, 'REA-021': 1}
 
 <details><summary>Output, as recorded</summary>
 
@@ -3051,7 +3050,7 @@ Findings: 2 total (2 Violation, 0 Warning, 0 Info)
 Reports written to: ./work/C08_19/seed5
   - work/C08_19/seed5/findings.txt (start here -- what, where, and the source line)
   - work/C08_19/seed5/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpnetb4cb8 -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp0nw02d7f -Y
 [exit 1]
 
 $ python scripts/summarise_findings.py work/C08_19/seed5/full_results.csv
@@ -3071,7 +3070,7 @@ C14.06 shows how the hash seed decides whether HermiT runs; C14.39 why REA-020 w
 ### C08.20 — --profile is off by default and repeatable
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-20) · [plain edition](../docs/08-model-and-validate.md#83-the-tightest-cli-loop-ontology)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Want a specific OWL2 profile checked?**
 
@@ -3139,7 +3138,7 @@ options:
 ### C08.21 — checks reports 479 findings against the fixture
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-21) · [plain edition](../docs/08-model-and-validate.md#84-the-full-registry-checks)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > this reports **479 findings** (55 Violations, 340 Warnings, 84 Infos),
 
@@ -3151,7 +3150,7 @@ options:
 ### C08.22 — A project tree alone now warns that 42 built-in checks did not run
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-22) · [plain edition](../docs/08-model-and-validate.md#alongside-the-built-in-checks-not-instead-of-them)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Point the CLI at that directory on its own and listen to what it says:
 
@@ -3196,7 +3195,7 @@ WARNING: --sparql replaced the suite's own query tree: 1 project check(s) ran an
 
 **Sources:**
 
-- [suite commit cae9ef2 (first released in v0.18.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cae9ef21cf33ceb8eba33ef94da66b32bf810ded): “the separate testing repo's CI gate config named eight CMP-* queries, its merged registry declared 61 checks, and the gate reported a clean run” (quote found, checked 2026-12-09)
+- [suite commit cae9ef2 (first released in v0.18.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cae9ef21cf33ceb8eba33ef94da66b32bf810ded): “the separate testing repo's CI gate config named eight CMP-* queries, its merged registry declared 61 checks, and the gate reported a clean run” (quote found, checked 2026-12-16)
 
 ---
 
@@ -3204,7 +3203,7 @@ WARNING: --sparql replaced the suite's own query tree: 1 project check(s) ran an
 ### C08.24 — With @builtin and a one-entry registry, every built-in finding is UNMAPPED
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-24) · [plain edition](../docs/08-model-and-validate.md#alongside-the-built-in-checks-not-instead-of-them)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **But the registry still replaces rather than composes.**
 
@@ -3242,7 +3241,7 @@ Reports written to: ./work/C08_24/out
 ### C08.25 — A merged registry names every finding, and ACM-001 fires on its fault only
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-25) · [plain edition](../docs/08-model-and-validate.md#alongside-the-built-in-checks-not-instead-of-them)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > (the built-in entries plus your own) as a generated file, pass that to
 
@@ -3341,7 +3340,7 @@ total 1: 1 Violation, 0 Warning, 0 Info
 ### C08.26 — The warning named the site path @builtin was made to avoid, until 0.24.0
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-26) · [plain edition](../docs/08-model-and-validate.md#alongside-the-built-in-checks-not-instead-of-them)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Up to 0.23.0 the warning above recommended passing the
 
@@ -3359,7 +3358,7 @@ total 1: 1 Violation, 0 Warning, 0 Info
 
 **Sources:**
 
-- [suite commit cae9ef2](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cae9ef21cf33ceb8eba33ef94da66b32bf810ded): “Discovery is filesystem-based and consults the registry only afterwards, so a query with no entry still runs and reports UNMAPPED, and an entry with no file never fires at all.” (quote found, checked 2026-12-09)
+- [suite commit cae9ef2](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cae9ef21cf33ceb8eba33ef94da66b32bf810ded): “Discovery is filesystem-based and consults the registry only afterwards, so a query with no entry still runs and reports UNMAPPED, and an entry with no file never fires at all.” (quote found, checked 2026-12-16)
 
 C08.24 shows the first half: queries with no registry entry still ran, and reported UNMAPPED.
 
@@ -3369,7 +3368,7 @@ C08.24 shows the first half: queries with no registry entry still ran, and repor
 ### C08.28 — Every full run writes cucumber.json
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-28) · [plain edition](../docs/08-model-and-validate.md#alongside-the-built-in-checks-not-instead-of-them)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Fill in the cucumber fields.**
 
@@ -3381,7 +3380,7 @@ C08.24 shows the first half: queries with no registry entry still ran, and repor
 ### C08.29 — Guard a label with isBlank; COALESCE is the weaker fix
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-29) · [plain edition](../docs/08-model-and-validate.md#the-contract-a-check-has-to-satisfy)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Never build a message out of a label.**
 
@@ -3399,7 +3398,7 @@ C08.24 shows the first half: queries with no registry entry still ran, and repor
 
 **Sources:**
 
-- [testing repo CT-39 README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/CT-39-finding-names-something-findable/README.md#L1): “CT-39 — A finding names something a reader can find” (quote found, checked 2026-12-09)
+- [testing repo CT-39 README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/CT-39-finding-names-something-findable/README.md#L1): “CT-39 — A finding names something a reader can find” (quote found, checked 2026-12-16)
 
 ---
 
@@ -3407,7 +3406,7 @@ C08.24 shows the first half: queries with no registry entry still ran, and repor
 ### C08.31 — sh:severity on a node shape does not reach its property shapes
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-31) · [plain edition](../docs/08-model-and-validate.md#writing-the-shacl-half-too)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Put `sh:severity` on the shape that produces the result.**
 
@@ -3425,7 +3424,7 @@ C08.24 shows the first half: queries with no registry entry still ran, and repor
 
 **Sources:**
 
-- [suite commit 2f4950c](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/2f4950c4436868fb6ea203c0ce271727b256cfef): “matched nothing (REA-001's symmetry assumption, DAT-001's UNION of FILTER-only branches, EFF-002's unjoined $this, and DAT-001's boolean branch above)” (quote found, checked 2026-12-09)
+- [suite commit 2f4950c](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/2f4950c4436868fb6ea203c0ce271727b256cfef): “matched nothing (REA-001's symmetry assumption, DAT-001's UNION of FILTER-only branches, EFF-002's unjoined $this, and DAT-001's boolean branch above)” (quote found, checked 2026-12-16)
 
 ---
 
@@ -3433,7 +3432,7 @@ C08.24 shows the first half: queries with no registry entry still ran, and repor
 ### C08.34 — inverse(p): the inline inverse, new in the DSL at 0.16.0
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-34) · [plain edition](../docs/08-model-and-validate.md#82-ontologies-as-code-literally)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > restriction builder also takes `inverse(p)`, the inline inverse that `MDL-001`
 
@@ -3493,7 +3492,7 @@ https://example.org/cars/hasPart,https://example.org/cars/Car
 
 **Sources:**
 
-- [extension CHANGELOG, 0.16.0](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/CHANGELOG.md#L597): “Manchester's `inverse p some C`, written as OWL 2 does with `[ owl:inverseOf p ]`” (quote found, checked 2026-12-09)
+- [extension CHANGELOG, 0.16.0](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/CHANGELOG.md#L648): “Manchester's `inverse p some C`, written as OWL 2 does with `[ owl:inverseOf p ]`” (quote found, checked 2026-12-16)
 
 ---
 
@@ -3505,7 +3504,7 @@ https://example.org/cars/hasPart,https://example.org/cars/Car
 
 > **How the editor behaviour in this chapter was established.**
 
-A statement of method. The extension's unit tests were run on a Windows checkout of [534ce51](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/534ce517f9aabc0c27d33f1af5eb85f88296a16f) (the 0.16.1 release), with core.autocrlf on: 56 files, 509 tests, all passing, which matches the release's own count ([CHANGELOG](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/CHANGELOG.md#L30)). At 0.16.0 ([02ffaf6](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/02ffaf6c35dae3e2b47fff9f723e501d24dc26cf)) the same run gave 55 files and 466 tests, all passing. The DSL claims (C08.12–C08.16, C08.34) are reproduced here from the npm package.
+A statement of method. The extension's unit tests were run on a Windows checkout of [534ce51](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/534ce517f9aabc0c27d33f1af5eb85f88296a16f) (the 0.16.1 release), with core.autocrlf on: 56 files, 509 tests, all passing, which matches the release's own count ([CHANGELOG](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/CHANGELOG.md#L30)). At 0.16.0 ([02ffaf6](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/commit/02ffaf6c35dae3e2b47fff9f723e501d24dc26cf)) the same run gave 55 files and 466 tests, all passing. The DSL claims (C08.12–C08.16, C08.34) are reproduced here from the npm package.
 
 ---
 
@@ -3518,7 +3517,7 @@ Annotated chapter: [manual/docs/09-continuous-integration.md](manual/docs/09-con
 ### C09.01 — --fail-on Violation exits non-zero on the fixture
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-01) · [plain edition](../docs/09-continuous-integration.md#91-the-mechanism)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `--fail-on` takes `Violation`, `Warning`, `Info` or `never`.
 
@@ -3553,7 +3552,7 @@ Reports written to: ./work/C09_01/gate
 ### C09.02 — The unscoped run reports 479 findings, every time
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-02) · [plain edition](../docs/09-continuous-integration.md#92-the-problem-479-findings)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > 479 every time, and 479 on a new engine.
 
@@ -3604,7 +3603,7 @@ Reports written to: ./work/C09_02/run3
 ### C09.03 — --exclude-imports gives 27 findings, four of them false
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-03) · [plain edition](../docs/09-continuous-integration.md#93-the-obvious-fix-is-wrong)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > 479 findings become **27**.
 
@@ -3667,7 +3666,7 @@ total 3: 0 Violation, 3 Warning, 0 Info
 ### C09.04 — --own-namespace gives 23 findings, all Acme's
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-04) · [plain edition](../docs/09-continuous-integration.md#94-the-right-fix---own-namespace)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Twenty-three findings. All twenty-three are Acme's. None are artefacts.**
 
@@ -3714,7 +3713,7 @@ total 23: 1 Violation, 22 Warning, 0 Info
 ### C09.05 — The three runs compared: 479, 27, 23
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-05) · [plain edition](../docs/09-continuous-integration.md#94-the-right-fix---own-namespace)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | `--own-namespace` | **23** | 23 | 0 | 0 |
 
@@ -3728,7 +3727,7 @@ The table's three rows are C09.02 (479), C09.03 (27, four false) and C09.04 (23)
 ### C09.06 — --themes groups findings under questions in your words
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-06) · [plain edition](../docs/09-continuous-integration.md#reading-the-23-as-questions-not-as-check-ids)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `--themes` takes a small file mapping check ids to
 
@@ -3787,7 +3786,7 @@ total 23: 1 Violation, 22 Warning, 0 Info
 ### C09.07 — A near-miss namespace warns, on stderr, and offers only real namespaces
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-07) · [plain edition](../docs/09-continuous-integration.md#a-real-mistake-worth-repeating)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The tool now says so.** Reported from that experience
 
@@ -3827,7 +3826,7 @@ WARNING: --own-namespace http://example.org/acme# matched none of the 479 findin
 
 **Sources:**
 
-- [suite cli.py, _filter_own_namespace](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/ontology_suite/cli.py#L248-L319): “if rows and not matched:” (quote found, checked 2026-12-09)
+- [suite cli.py, _filter_own_namespace](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/ontology_suite/cli.py#L248-L319): “if rows and not matched:” (quote found, checked 2026-12-16)
 
 The warning is emitted only when the filter removes everything from a non-empty set of rows; an empty run never reaches it. The condition tests `matched` rather than the returned `kept`: 0.24.0 keeps run-level findings such as REA-022 through the filter, and counting those as a match would switch this warning off on exactly the runs that most need it.
 
@@ -3837,7 +3836,7 @@ The warning is emitted only when the filter removes everything from a non-empty 
 ### C09.09 — A scoped run keeps the 'reasoner did not run' finding, from 0.24.0
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-09) · [plain edition](../docs/09-continuous-integration.md#what-the-filter-could-not-see-until-0240)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > findings about the run survive the filter
 
@@ -3917,7 +3916,7 @@ Reports written to: ./work/C09_09/scoped
 ### C09.10 — Which reports a run writes, and --reports minimal
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-10) · [plain edition](../docs/09-continuous-integration.md#95-wiring-it-up)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | `findings.txt` | A person at a terminal, or an agent
 
@@ -3994,9 +3993,9 @@ $ python scripts/list_files.py work/C09_10/minimal
 
 **Sources:**
 
-- [suite commit f6ee897, 'Say where the finding is, and say each thing once'](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/f6ee897c7065569805c27cc7c8af0c2ff0738a8b): “Six files stopped being written: summary_by_category, summary_by_check and top_offenders” (quote found, checked 2026-12-09)
-- [suite commit 1af2a2d, 'Bump to 0.17.0' (the first tag containing f6ee897)](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/1af2a2d5a77eaa7cb07b03ee75bf1ec282c35bfe): “Minor rather than patch: six report files are no longer written” (quote found, checked 2026-12-09)
-- [suite docs/REPORTS.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/docs/REPORTS.md#L18): “## What changed in 0.15.0” (quote found, checked 2026-12-09)
+- [suite commit f6ee897, 'Say where the finding is, and say each thing once'](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/f6ee897c7065569805c27cc7c8af0c2ff0738a8b): “Six files stopped being written: summary_by_category, summary_by_check and top_offenders” (quote found, checked 2026-12-16)
+- [suite commit 1af2a2d, 'Bump to 0.17.0' (the first tag containing f6ee897)](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/1af2a2d5a77eaa7cb07b03ee75bf1ec282c35bfe): “Minor rather than patch: six report files are no longer written” (quote found, checked 2026-12-16)
+- [suite docs/REPORTS.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/docs/REPORTS.md#L18): “## What changed in 0.15.0” (quote found, checked 2026-12-16)
 
 ---
 
@@ -4004,13 +4003,13 @@ $ python scripts/list_files.py work/C09_10/minimal
 ### C09.12 — The suite pins shacl below 0.4
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-12) · [plain edition](../docs/09-continuous-integration.md#95-wiring-it-up)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The suite responded by pinning `shacl>=0.3.0,<0.4`
 
-**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.34.1/n    commands installed: semops', 'shacl 0.34.1/n    commands installed: none (library only)', 'tarka-rdf 0.34.1/n    commands installed: none (library only)', 'holosdb 0.34.1/n    commands installed: none (library only)'; suite 0.32.0: step 1 output contains 'semops-system<0.35,>=0.34.1'
+**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.35.0/n    commands installed: semops', 'shacl 0.35.0/n    commands installed: none (library only)', 'tarka-rdf 0.35.0/n    commands installed: none (library only)', 'holosdb 0.35.0/n    commands installed: none (library only)'; suite 0.32.2: step 1 output contains 'semops-system<0.36,>=0.35.0'
 
-The installed package's declared dependencies include `shacl<0.4,>=0.3.0`; the reason is in the [pyproject comment](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/pyproject.toml#L33-L37).
+The installed package's declared dependencies include `shacl<0.4,>=0.3.0`; the reason is in the [pyproject comment](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/pyproject.toml#L33-L37).
 
 ---
 
@@ -4018,7 +4017,7 @@ The installed package's declared dependencies include `shacl<0.4,>=0.3.0`; the r
 ### C09.13 — --reports minimal writes two files
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-13) · [plain edition](../docs/09-continuous-integration.md#95-wiring-it-up)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `--reports minimal` writes only `findings.txt` and `full_results.csv`.
 
@@ -4030,7 +4029,7 @@ The installed package's declared dependencies include `shacl<0.4,>=0.3.0`; the r
 ### C09.14 — run reports 26 findings, one contradiction once, from 0.24.0
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-14) · [plain edition](../docs/09-continuous-integration.md#96-the-one-command-version)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The two Violations are `LOG-001`, the deliberate
 
@@ -4055,7 +4054,7 @@ Findings: 26 total (2 Violation, 22 Warning, 2 Info)
 Reports written to: ./work/C09_14/out
   - work/C09_14/out/findings.txt (start here -- what, where, and the source line)
   - work/C09_14/out/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpose7_tak -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp8eeqx3v5 -Y
 [exit 1]
 
 $ python scripts/summarise_findings.py work/C09_14/out/full_results.csv --by focus --check LOG-001
@@ -4072,9 +4071,9 @@ total 1: 1 Violation, 0 Warning, 0 Info
 ### C09.15 — The testing repository: 166 passed, 10 skipped
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-15) · [plain edition](../docs/09-continuous-integration.md#the-pattern-a-fixture-per-error-category)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-11-20)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
-> **166 passed, 10 skipped**. The engine move changed none of it; the one test more
+> **166 passed, 10 skipped**. The engine moves changed none of it; the one test more
 
 **Commands** (from the `evidence/` folder):
 
@@ -4095,28 +4094,23 @@ $ uv run pytest -q
 ................................                                         [100%]
 ============================== warnings summary ===============================
 competency_tests/test_competency.py::test_competency_test_is_evidenced[1]
-  <tmp>/claude/04c64bae26a30c5d/a18b25d3-8470-4427-bd56-07be6e720a26/scratchpad/consolidated_ontology_suite_python/ontology_suite/sketch/prefix_alignment.py:211: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+  <tmp>/claude/cfc1e2619808e7b5/5bb282a4-4cf8-430c-81f1-fa3406a02c2a/scratchpad/evtest/consolidated_ontology_suite_python/ontology_suite/sketch/prefix_alignment.py:211: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
     default = getattr(dataset, "default_graph", None) or dataset.default_context
 tests/test_detection.py::test_expected_checks_fire[06-datatype-conformance]
 tests/test_detection.py::test_both_formulations_still_find_what_they_both_used_to
 tests/test_detection.py::test_each_formulation_agrees_about_severity[06-datatype-conformance]
 tests/test_detection.py::test_datatype_errors_are_found_whatever_the_reasoner[auto]
 tests/test_detection.py::test_every_finding_carries_a_message[06-datatype-conformance]
-  <tmp>/claude/04c64bae26a30c5d/a18b25d3-8470-4427-bd56-07be6e720a26/scratchpad/testing-clone/.venv/Lib/site-packages/rdflib/term.py:1862: UserWarning: Parsing weird boolean, 'yes' does not map to True or False
+  <tmp>/claude/cfc1e2619808e7b5/5bb282a4-4cf8-430c-81f1-fa3406a02c2a/scratchpad/evtest/consolidated-ontology-suite-python-testing/.venv/Lib/site-packages/rdflib/term.py:1862: UserWarning: Parsing weird boolean, 'yes' does not map to True or False
     warnings.warn(
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-166 passed, 10 skipped, 6 warnings in 55.31s
-Using CPython 3.12.13
-Creating virtual environment at: .venv
-   Building ontology-quality-suite @ file:///<tmp>/claude/04c64bae26a30c5d/a18b25d3-8470-4427-bd56-07be6e720a26/scratchpad/consolidated_ontology_suite_python
-      Built ontology-quality-suite @ file:///<tmp>/claude/04c64bae26a30c5d/a18b25d3-8470-4427-bd56-07be6e720a26/scratchpad/consolidated_ontology_suite_python
-Installed 26 packages in 13.41s
+166 passed, 10 skipped, 6 warnings in 41.88s
 [exit 0]
 ```
 
 </details>
 
-Set EVIDENCE_TESTING_REPO to a clone of the testing repository at [05ec27d](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/05ec27d13c2018c8427eb8cfe5a98474ee522789). It installs the suite from a sibling checkout, `../consolidated_ontology_suite_python` (v0.28.0 here), and its competency tests triplify with oxi-gen, found through ONTOLOGY_SUITE_OXI_GEN_BIN (0.5.1 here). The run resolved holosdb 0.26.4 and shacl 0.3.8 from the testing repository's own lock. At 6cdfb14, with suite 0.23.0, holosdb 0.21.0 and shacl 0.3.3, it was 165 passed, 10 skipped. Without oxi-gen 40 of those tests error at setup, saying so.
+Set EVIDENCE_TESTING_REPO to a clone of the testing repository at [2733ea9](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/2733ea99e9ea8ef2b1e7b4f3981c65d988299693). It installs the suite from a sibling checkout, `../consolidated_ontology_suite_python` (v0.32.2 here), and the run resolved semops-system 0.35.0 from the testing repository's own lock. The competency tests no longer need oxi-gen: the suite's `triplify` has run tarka since 0.29.0, and this run had no oxi-gen installed. On 18 November, at 05ec27d with suite 0.28.0, holosdb 0.26.4 and shacl 0.3.8, it was 166 passed, 10 skipped as well; at 6cdfb14, with suite 0.23.0, holosdb 0.21.0 and shacl 0.3.3, 165 passed, 10 skipped.
 
 ---
 
@@ -4124,7 +4118,7 @@ Set EVIDENCE_TESTING_REPO to a clone of the testing repository at [05ec27d](http
 ### C09.16 — The competency board: 27 green, 0 red
 
 **In the manual:** [Chapter 9, at the claim](manual/docs/09-continuous-integration.md#ev-c09-16) · [plain edition](../docs/09-continuous-integration.md#one-folder-per-question)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-11-20)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Re-run for this edition: **27 green, 0 red**, in two minutes.
 
@@ -4190,7 +4184,7 @@ Needs the same sibling suite checkout as C09.15.
 
 **Sources:**
 
-- [testing repo experiments/SpecificTests/REVIEW.md](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/REVIEW.md#L32-L41): “Half the tests can be answered before a row of data exists.” (quote found, checked 2026-12-09)
+- [testing repo experiments/SpecificTests/REVIEW.md](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/REVIEW.md#L32-L41): “Half the tests can be answered before a row of data exists.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -4204,7 +4198,7 @@ Needs the same sibling suite checkout as C09.15.
 
 **Sources:**
 
-- [testing repo commit fb24a3d](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/fb24a3d302409deea6b31da5d061a3edb54839a2): “A clean minimal ontology turns out not to be writable, which is worth knowing before a clean run is read as proof.” (quote found, checked 2026-12-09)
+- [testing repo commit fb24a3d](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/fb24a3d302409deea6b31da5d061a3edb54839a2): “A clean minimal ontology turns out not to be writable, which is worth knowing before a clean run is read as proof.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -4218,8 +4212,8 @@ Needs the same sibling suite checkout as C09.15.
 
 **Sources:**
 
-- [testing repo detect.py (17 fixtures declared)](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/detect.py) (exists, checked 2026-12-09)
-- [testing repo README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/README.md#L38-L40): “58 of the 61 checks are pinned by a test” (quote found, checked 2026-12-09)
+- [testing repo detect.py (17 fixtures declared)](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/detect.py) (exists, checked 2026-12-16)
+- [testing repo README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/README.md#L38-L40): “58 of the 61 checks are pinned by a test” (quote found, checked 2026-12-16)
 
 ---
 
@@ -4233,8 +4227,8 @@ Needs the same sibling suite checkout as C09.15.
 
 **Sources:**
 
-- [testing repo commit 34606a4](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/34606a42744cba730cc58944155549631225d621): “The second found EFF-001 immediately, on 10-efficiency” (quote found, checked 2026-12-09)
-- [suite commit 5360394](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/5360394d1ac92537998116245662b15fee8636c7) (exists, checked 2026-12-09)
+- [testing repo commit 34606a4](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/34606a42744cba730cc58944155549631225d621): “The second found EFF-001 immediately, on 10-efficiency” (quote found, checked 2026-12-16)
+- [suite commit 5360394](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/5360394d1ac92537998116245662b15fee8636c7) (exists, checked 2026-12-16)
 
 ---
 
@@ -4248,8 +4242,8 @@ Needs the same sibling suite checkout as C09.15.
 
 **Sources:**
 
-- [testing repo ontology-suite.yml](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/ontology-suite.yml) (exists, checked 2026-12-09)
-- [testing repo commit 3c5afbd](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/3c5afbdb2c5196ebd3f2c7c05be6ceb07c8e9c28): “the gate ran eight checks while its merged registry declared 61” (quote found, checked 2026-12-09)
+- [testing repo ontology-suite.yml](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/ontology-suite.yml) (exists, checked 2026-12-16)
+- [testing repo commit 3c5afbd](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/3c5afbdb2c5196ebd3f2c7c05be6ceb07c8e9c28): “the gate ran eight checks while its merged registry declared 61” (quote found, checked 2026-12-16)
 
 ---
 
@@ -4274,7 +4268,7 @@ Annotated chapter: [manual/docs/10-ingest-and-transform.md](manual/docs/10-inges
 ### C10.01 — sketch: 38 Infos, 8 triples and 7 entities from one query file
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-01) · [plain edition](../docs/10-ingest-and-transform.md#102-stage-1-sketch-before-any-csv-is-read)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The summary line is the useful part: **8 triples, 7 entities from 1 query
 
@@ -4324,7 +4318,7 @@ total 3: 0 Violation, 0 Warning, 3 Info
 ### C10.02 — The 38 Infos, and what TQL-003 says
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-02) · [plain edition](../docs/10-ingest-and-transform.md#102-stage-1-sketch-before-any-csv-is-read)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The 38 Infos are 35 × `CNF-005`
 
@@ -4336,7 +4330,7 @@ total 3: 0 Violation, 0 Warning, 3 Info
 ### C10.03 — --queries, --query-pattern (alias --file-pattern), four extensions
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-03) · [plain edition](../docs/10-ingest-and-transform.md#102-stage-1-sketch-before-any-csv-is-read)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `--queries` takes a file or a directory. Use `--query-pattern` to narrow or widen
 
@@ -4404,7 +4398,7 @@ options:
 ### C10.04 — TQL-004, with its position as fields
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-04) · [plain edition](../docs/10-ingest-and-transform.md#the-query-itself-is-checked)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Since 0.17.0 the TARQL checks carry their position as **fields**
 
@@ -4458,7 +4452,7 @@ Sketch used 1 query file(s); 1 triples, 1 entities.
 ### C10.05 — A CONCAT-built IRI: dropped as a subject, a literal as an object
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-05) · [plain edition](../docs/10-ingest-and-transform.md#the-query-itself-is-checked)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `TQL-004` repays reading twice.
 
@@ -4542,7 +4536,7 @@ $ tarka run -q data/tql004/works-in.rq -i data/tql004/depts.csv --ntriples
 ### C10.06 — sketch writes bind-facts.ttl and bind-review.txt
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-06) · [plain edition](../docs/10-ingest-and-transform.md#the-query-itself-is-checked)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The stage also writes **`bind-facts.ttl`**
 
@@ -4586,7 +4580,7 @@ $ python scripts/list_files.py work/C10_06/sketch
 ### C10.07 — tarka's output for E004 is the block quoted in earlier editions
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-07) · [plain edition](../docs/10-ingest-and-transform.md#103-stage-2-produce-real-rdf-with-tarka)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The output is genuine RDF, and for this fixture it is the same, term for term
 
@@ -4612,7 +4606,7 @@ $ tarka run -q fixtures/acme_robotics/employees.rq -i fixtures/acme_robotics/emp
 
 **Sources:**
 
-- [the previous edition's oxi-gen listing](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/10-ingest-and-transform.md): “foaf:mbox <mailto:margaret.hamilton@acme.example.org> ;” (quote found, checked 2026-12-09)
+- [the previous edition's oxi-gen listing](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/10-ingest-and-transform.md): “foaf:mbox <mailto:margaret.hamilton@acme.example.org> ;” (quote found, checked 2026-12-16)
 
 ---
 
@@ -4620,7 +4614,7 @@ $ tarka run -q fixtures/acme_robotics/employees.rq -i fixtures/acme_robotics/emp
 ### C10.08 — tarka takes oxi-gen's options; --test N reads N rows
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-08) · [plain edition](../docs/10-ingest-and-transform.md#103-stage-2-produce-real-rdf-with-tarka)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > tarka takes `oxi-gen`'s options
 
@@ -4706,7 +4700,7 @@ isomorphic: True
 
 **Sources:**
 
-- [tarka README](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/tarka/README.md#L44-L46): “tarka ran the TARQL query 1.7 times as fast as oxi-gen, and the OTTR templates 2.6 times as fast.” (quote found, checked 2026-12-09)
+- [tarka README](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/tarka/README.md#L44-L46): “tarka ran the TARQL query 1.7 times as fast as oxi-gen, and the OTTR templates 2.6 times as fast.” (quote found, checked 2026-12-16)
 
 Not reproduced here: it needs oxi-gen and the 200,000-row file.
 
@@ -4716,7 +4710,7 @@ Not reproduced here: it needs oxi-gen and the 200,000-row file.
 ### C10.10 — The OTTR template lints clean and gives the same 40 triples
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-10) · [plain edition](../docs/10-ingest-and-transform.md#tarql-or-ottr-two-ways-to-say-the-same-mapping)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Sorted, the 40 triples are identical to the TARQL query's. Verified.
 
@@ -4805,7 +4799,7 @@ The CSV for the template carries full IRIs, since an OTTR template receives IRIs
 ### C10.11 — Without a mailto: prefix, run -l dropped every row, silently, up to 0.1.1
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-11) · [plain edition](../docs/10-ingest-and-transform.md#tarql-or-ottr-two-ways-to-say-the-same-mapping)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > > **One silent failure, found while checking this, and fixed since.**
 
@@ -4995,7 +4989,7 @@ Up to 0.1.1 the first run wrote 0 triples, and with ?mbox optional 35, each with
 ### C10.12 — Parquet input, data frames, and typed literals from typed columns
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-12) · [plain edition](../docs/10-ingest-and-transform.md#data-frames-not-just-csv)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `-i` takes Parquet and Arrow IPC files as well as CSV, read with Polars, and the
 
@@ -5153,7 +5147,7 @@ isomorphic: True
 ### C10.13 — Shapes from the mapping, and --validate conforms
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-13) · [plain edition](../docs/10-ingest-and-transform.md#shapes-from-the-mapping-and-what-they-cannot-tell-you)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > and `tarka run … --validate` checks the output against them. On the acme data
 
@@ -5188,7 +5182,7 @@ $ tarka run -q fixtures/acme_robotics/employees.rq -i fixtures/acme_robotics/emp
 ### C10.14 — Generated shapes accept the dangling departments
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-14) · [plain edition](../docs/10-ingest-and-transform.md#shapes-from-the-mapping-and-what-they-cannot-tell-you)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > That is useful, and it is worth being exact about why.
 
@@ -5202,7 +5196,7 @@ The same run that conforms (C10.13) is the one in which `data` finds every `work
 ### C10.15 — --post streams into holos-server: the graph arrives whole
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-15) · [plain edition](../docs/10-ingest-and-transform.md#straight-into-a-store)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Verified for this edition against `holos-server`: the
 
@@ -5251,7 +5245,7 @@ https://acme.example.org/graph/triplified/employees,40
 **Sources:**
 
 - [tarka commit 26f256a](https://github.com/pwin/tarka/commit/26f256a28f10d299a4cf1c5dd49ba52cd37122a7) (exists, checked 2026-11-20)
-- [tarka README](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/tarka/README.md#L48): “tarka works with RDF 1.1 and SPARQL 1.1.” (quote found, checked 2026-12-09)
+- [tarka README](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/tarka/README.md#L48): “tarka works with RDF 1.1 and SPARQL 1.1.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -5259,7 +5253,7 @@ https://acme.example.org/graph/triplified/employees,40
 ### C10.17 — The suite's triplify runs tarka, with nothing else to install
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-17) · [plain edition](../docs/10-ingest-and-transform.md#the-suites-triplify)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `triplify` runs tarka, which comes with the suite
 
@@ -5293,7 +5287,7 @@ Up to suite 0.28.0 `triplify` shelled out to an oxi-gen build and, without one, 
 ### C10.18 — data: 548 unscoped (549 at 0.23.0, 550 at 0.22.0), 54 scoped, with HermiT running
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-18) · [plain edition](../docs/10-ingest-and-transform.md#104-stage-3-data-assess-what-was-actually-produced)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Findings: 548 total (66 Violation, 363 Warning, 119 Info)
 
@@ -5308,7 +5302,7 @@ python scripts/summarise_findings.py work/C10_18/own/full_results.csv
 
 **What is checked:** unscoped 550 (68 V, 363 W, 119 I) at 0.22.0; 549 (67 V) from 0.23.0, without the false REA-020; 548 (66 V) from 0.24.0, which reports one contradiction once instead of twice. Scoped to https://acme.example.org/: 55 (13 V, 40 W, 2 I) up to 0.23.0 and 54 (12 V) from 0.24.0, with REA-021 throughout
 
-**Recorded result:** PASS — suite 0.32.0: step 2: 548 findings (66 V, 363 W, 119 I); suite 0.32.0: step 3: 54 findings (12 V, 40 W, 2 I); REA-021 present; REA-022 absent
+**Recorded result:** PASS — suite 0.32.2: step 2: 548 findings (66 V, 363 W, 119 I); suite 0.32.2: step 3: 54 findings (12 V, 40 W, 2 I); REA-021 present; REA-022 absent
 
 <details><summary>Output, as recorded</summary>
 
@@ -5322,7 +5316,7 @@ Findings: 548 total (66 Violation, 363 Warning, 119 Info)
 Reports written to: ./work/C10_18/all
   - work/C10_18/all/findings.txt (start here -- what, where, and the source line)
   - work/C10_18/all/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpbw62ymjv -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpg__sgtti -Y
 [exit 0]
 
 $ ontology-quality-suite data work/C10_18/employees.ttl --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --engine sparql --own-namespace https://acme.example.org/ --out-dir work/C10_18/own --fail-on never --reports minimal
@@ -5330,7 +5324,7 @@ Findings: 54 total (12 Violation, 40 Warning, 2 Info)
 Reports written to: ./work/C10_18/own
   - work/C10_18/own/findings.txt (start here -- what, where, and the source line)
   - work/C10_18/own/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpno37va8o -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpa_699vrd -Y
 [exit 0]
 
 $ python scripts/summarise_findings.py work/C10_18/own/full_results.csv
@@ -5357,7 +5351,7 @@ total 54: 12 Violation, 40 Warning, 2 Info
 ### C10.19 — 54 when HermiT does not run, and from 0.24.0 the scoped report says so
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-19) · [plain edition](../docs/10-ingest-and-transform.md#54-or-55-and-how-the-report-tells-you-which-from-0240)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > That run gave 55 three times running. The fourth time it gave 54.
 
@@ -5401,7 +5395,7 @@ sys.exit(subprocess.run(cmd, env=env).returncode)
 
 **What is checked:** with HermiT unable to run: the unscoped run reports REA-022 on every version. The scoped run holds 54 findings on both sides of the fix, but differently -- up to 0.23.0 it had neither REA-021 nor REA-022 (54 = 12 V, 40 W, 2 I), and from 0.24.0 it reports REA-022 (54 = 11 V, 40 W, 3 I): one Violation fewer, because the duplicated LOG-001 is merged, and one Info more, because the reasoner's caveat survives the filter. The total is the same number for two different reasons, which is why a gate should assert on the severity split
 
-**Recorded result:** PASS — suite 0.32.0: step 3: 54 findings (11 V, 40 W, 3 I); REA-022 present; REA-021 absent; suite 0.32.0: REA-022 present; REA-021 absent
+**Recorded result:** PASS — suite 0.32.2: step 3: 54 findings (11 V, 40 W, 3 I); REA-022 present; REA-021 absent; suite 0.32.2: REA-022 present; REA-021 absent
 
 <details><summary>Output, as recorded</summary>
 
@@ -5437,7 +5431,7 @@ The manual's 'three times… the fourth time' describes unpinned runs. Java is h
 ### C10.20 — Real defects: every worksIn target is untyped and dangling
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-20) · [plain edition](../docs/10-ingest-and-transform.md#what-those-findings-actually-say)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Real data defects.** The largest group:
 
@@ -5466,7 +5460,7 @@ Findings: 54 total (12 Violation, 40 Warning, 2 Info)
 Reports written to: ./work/C10_20/own
   - work/C10_20/own/findings.txt (start here -- what, where, and the source line)
   - work/C10_20/own/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpqz2osiwu -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp3q__a97z -Y
 [exit 0]
 
 $ python scripts/summarise_findings.py work/C10_20/own/full_results.csv --by focus --check STR-006
@@ -5474,12 +5468,12 @@ STR-006  focus=https://acme.example.org/data/employee/E001  path=http://xmlns.co
 STR-006  focus=https://acme.example.org/data/employee/E001  path=https://acme.example.org/ns/worksIn  value=https://acme.example.org/data/department/ENG
 STR-006  focus=https://acme.example.org/data/employee/E002  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:ada.lovelace@acme.example.org
 STR-006  focus=https://acme.example.org/data/employee/E002  path=https://acme.example.org/ns/worksIn  value=https://acme.example.org/data/department/ENG
-STR-006  focus=https://acme.example.org/data/employee/E003  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:alan.turing@acme.example.org
 STR-006  focus=https://acme.example.org/data/employee/E003  path=https://acme.example.org/ns/worksIn  value=https://acme.example.org/data/department/ENG
+STR-006  focus=https://acme.example.org/data/employee/E003  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:alan.turing@acme.example.org
 STR-006  focus=https://acme.example.org/data/employee/E004  path=https://acme.example.org/ns/worksIn  value=https://acme.example.org/data/department/QA
 STR-006  focus=https://acme.example.org/data/employee/E004  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:margaret.hamilton@acme.example.org
-STR-006  focus=https://acme.example.org/data/employee/E005  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:katherine.johnson@acme.example.org
 STR-006  focus=https://acme.example.org/data/employee/E005  path=https://acme.example.org/ns/worksIn  value=https://acme.example.org/data/department/MKT
+STR-006  focus=https://acme.example.org/data/employee/E005  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:katherine.johnson@acme.example.org
 total 10: 10 Violation, 0 Warning, 0 Info
 [exit 0]
 
@@ -5498,7 +5492,7 @@ total 2: 0 Violation, 0 Warning, 2 Info
 ### C10.21 — Half the defects are mailboxes
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-21) · [plain edition](../docs/10-ingest-and-transform.md#what-those-findings-actually-say)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Read the list to the end, though. Of the ten of each, five are the departments.
 
@@ -5510,7 +5504,7 @@ total 2: 0 Violation, 0 Warning, 2 Info
 ### C10.22 — CNF-005: Contractor never populated
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-22) · [plain edition](../docs/10-ingest-and-transform.md#what-those-findings-actually-say)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Nothing is wrong. `acme:Contractor` is declared and this extract has no
 
@@ -5522,7 +5516,7 @@ total 2: 0 Violation, 0 Warning, 2 Info
 ### C10.23 — REA-021 confirms LOG-001 by a different route
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-23) · [plain edition](../docs/10-ingest-and-transform.md#the-reasoner-when-it-turns-up)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > When HermiT starts, the scoped run carries one extra finding:
 
@@ -5540,7 +5534,7 @@ total 2: 0 Violation, 0 Warning, 2 Info
 
 **Sources:**
 
-- [suite docs/ACME_ROBOTICS_WALKTHROUGH.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/docs/ACME_ROBOTICS_WALKTHROUGH.md#L73): “occasionally environment-flaky” (quote found, checked 2026-12-09)
+- [suite docs/ACME_ROBOTICS_WALKTHROUGH.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/docs/ACME_ROBOTICS_WALKTHROUGH.md#L73): “occasionally environment-flaky” (quote found, checked 2026-12-16)
 
 The seed mechanism is reproduced in C14.06.
 
@@ -5550,7 +5544,7 @@ The seed mechanism is reproduced in C14.06.
 ### C10.25 — --sample caps the reasoning pass
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-25) · [plain edition](../docs/10-ingest-and-transform.md#large-graphs)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > For a data graph too large to reason over in full, `--sample N` caps the
 
@@ -5624,8 +5618,8 @@ options:
 
 **Sources:**
 
-- [testing repo commit 1370f6c](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/1370f6c5362501c91a584bb1f3fe022720ed4357) (exists, checked 2026-12-09)
-- [testing repo drift.py (CT-34, 35, 36, 38)](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py#L1-L9): “CT-34, CT-35, CT-36, CT-38 -- drift across a *set* of mappings.” (quote found, checked 2026-12-09)
+- [testing repo commit 1370f6c](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/1370f6c5362501c91a584bb1f3fe022720ed4357) (exists, checked 2026-12-16)
+- [testing repo drift.py (CT-34, 35, 36, 38)](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py#L1-L9): “CT-34, CT-35, CT-36, CT-38 -- drift across a *set* of mappings.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -5639,7 +5633,7 @@ options:
 
 **Sources:**
 
-- [testing repo CT-32 README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/CT-32-property-outside-its-domain/README.md): “This mapping is wired to no CSV, which settles the argument.” (quote found, checked 2026-12-09)
+- [testing repo CT-32 README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/CT-32-property-outside-its-domain/README.md): “This mapping is wired to no CSV, which settles the argument.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -5647,7 +5641,7 @@ options:
 ### C10.28 — tq:PrefixBinding and the per-file sketch dataset
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-28) · [plain edition](../docs/10-ingest-and-transform.md#106-when-every-file-is-right-and-the-set-is-wrong)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The suite now publishes two facts that make set-level questions a query rather
 
@@ -5795,7 +5789,7 @@ named graphs: ['legacy.rq', 'payroll.rq', 'people.rq']
 ### C10.29 — The merged sketch and one prefix bound two ways: odd file first
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-29) · [plain edition](../docs/10-ingest-and-transform.md#106-when-every-file-is-right-and-the-set-is-wrong)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > > **And one thing the merged sketch got wrong, until 0.23.0.**
 
@@ -5862,7 +5856,7 @@ ontology-quality-suite sketch --queries data/mapping-set --query-pattern people.
 
 **What is checked:** with legacy.rq sorting first. At 0.22.0 the merged sketch reports acme:Employee, hasSkill and hasEmployeeId as undeclared in the hash namespace and acme:Employee as never populated. From 0.23.0 it reports only legacy.rq's own acme:Department, in the hash namespace where it was written, and acme:Employee is populated. The two correct files on their own are clean on both
 
-**Recorded result:** PASS — suite 0.32.0: the warning says each file is read with its own definition; step 2 output contains 'focus=https://acme.example.org/ns#Department'; step 2 output has none of 'ns#Employee'; step 3 output has none of 'ns#hasSkill', 'ns#hasEmployeeId'; three/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee; two/full_results.csv: {'CNF-005': 36, 'TQL-003': 1}; two/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee
+**Recorded result:** PASS — suite 0.32.2: the warning says each file is read with its own definition; step 2 output contains 'focus=https://acme.example.org/ns#Department'; step 2 output has none of 'ns#Employee'; step 3 output has none of 'ns#hasSkill', 'ns#hasEmployeeId'; three/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee; two/full_results.csv: {'CNF-005': 36, 'TQL-003': 1}; two/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee
 
 <details><summary>Output, as recorded</summary>
 
@@ -5903,7 +5897,7 @@ Sketch used 2 query file(s); 3 triples, 3 entities.
 ### C10.30 — The merged sketch and one prefix bound two ways: odd file last
 
 **In the manual:** [Chapter 10, at the claim](manual/docs/10-ingest-and-transform.md#ev-c10-30) · [plain edition](../docs/10-ingest-and-transform.md#106-when-every-file-is-right-and-the-set-is-wrong)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > It cuts the other way too, which is worse.
 
@@ -5972,7 +5966,7 @@ python scripts/summarise_findings.py work/C10_30/out/full_results.csv --by focus
 
 **What is checked:** with the hash-namespace file sorting last. At 0.22.0 the run reports no CNF-001 or CNF-002 at all: its acme:Department is read in the ontology's own namespace, and a warning on stderr is the only trace. From 0.23.0 its acme:Department is reported in the hash namespace, in this order as in the other, because the sketch re-declares each file's prefixes ahead of its triples
 
-**Recorded result:** PASS — the warning names zz-legacy.rq, on stderr; suite 0.32.0: out/full_results.csv: CNF-001 includes https://acme.example.org/ns#Department; sketch.ttl re-declares acme: ahead of zz-legacy.rq's triples
+**Recorded result:** PASS — the warning names zz-legacy.rq, on stderr; suite 0.32.2: out/full_results.csv: CNF-001 includes https://acme.example.org/ns#Department; sketch.ttl re-declares acme: ahead of zz-legacy.rq's triples
 
 <details><summary>Output, as recorded</summary>
 
@@ -6017,7 +6011,7 @@ Annotated chapter: [manual/docs/11-rules-and-inference.md](manual/docs/11-rules-
 ### C11.01 — The suite and the extension do not run SHACL-AF rules
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-01) · [plain edition](../docs/11-rules-and-inference.md#111-the-engine-that-runs-the-rules)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The Ontology Quality Suite does not run SHACL-AF rules (there is no `--advanced`
 
@@ -6214,7 +6208,7 @@ options:
 ### C11.02 — The Python surface: inference modes, and an unknown one is an error
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-02) · [plain edition](../docs/11-rules-and-inference.md#111-the-engine-that-runs-the-rules)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > From Python, rules are reached through the `inference` argument rather than a
 
@@ -6322,7 +6316,7 @@ for mode in ("none", "rdfs", "rules", "rules-iterated", "bogus"):
 
 ```text
 $ python scripts/shacl_python.py data/shacl data/rules
-shacl 0.34.1
+shacl 0.35.0
 validate(data, shapes)                       conforms=False results=1
 validate(shapes, data)  [swapped]            REFUSED: ValueError: the shapes graph declares no shapes, so this would report that the data conforms without having checked anything. Note the argument order is validate(data, shapes). To validate against an empty shapes graph deliberately, use Shapes.from_file and check len() yourself.
 validate(data, no-shapes)                    REFUSED: ValueError: the shapes graph declares no shapes, so this would report that the data conforms without having checked anything. Note the argument order is validate(data, shapes). To validate against an empty shapes graph deliberately, use Shapes.from_file and check len() yourself.
@@ -6364,7 +6358,7 @@ inference=bogus            ERROR: unknown inference "bogus"; use "none", "rdfs",
 ### C11.04 — Warnings break conformance; --allow-warnings records the choice
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-04) · [plain edition](../docs/11-rules-and-inference.md#what-030-changed-what-conforms-means)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Verified on 0.3.4, with a shape whose only result is a Warning:
 
@@ -6488,7 +6482,7 @@ Options:
 ### C11.05 — The WebAssembly build agrees since 0.3.2
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-05) · [plain edition](../docs/11-rules-and-inference.md#what-030-changed-what-conforms-means)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The surfaces disagreed for two releases.**
 
@@ -6541,16 +6535,16 @@ for (const mode of ['none', 'rules', 'bogus']) {
 
 </details>
 
-**What is checked:** shacl-wasm-node 0.34.1 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)
+**What is checked:** shacl-wasm-node 0.35.0 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)
 
-**Recorded result:** PASS — step 1 output contains 'shacl-wasm-node 0.34.1  shapes-warning.ttl     conforms=false'
+**Recorded result:** PASS — step 1 output contains 'shacl-wasm-node 0.35.0  shapes-warning.ttl     conforms=false'
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ node scripts/wasm_conforms.mjs data/shacl
-shacl-wasm-node 0.34.1  shapes-warning.ttl     conforms=false  results=1  severities=http://www.w3.org/ns/shacl#Warning
-shacl-wasm-node 0.34.1  shapes-violation.ttl   conforms=false  results=1  severities=http://www.w3.org/ns/shacl#Violation
+shacl-wasm-node 0.35.0  shapes-warning.ttl     conforms=false  results=1  severities=http://www.w3.org/ns/shacl#Warning
+shacl-wasm-node 0.35.0  shapes-violation.ttl   conforms=false  results=1  severities=http://www.w3.org/ns/shacl#Violation
 inference=none   conforms=true  results=0
 inference=rules  conforms=false  results=1
 inference=bogus  ERROR: unknown inference "bogus": expected "none", "rdfs", "rules", "rules-iterated" or "owl-rl"
@@ -6569,7 +6563,7 @@ inference=bogus  ERROR: unknown inference "bogus": expected "none", "rdfs", "rul
 ### C11.06 — The one-shots refuse an empty shapes graph
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-06) · [plain edition](../docs/11-rules-and-inference.md#what-020-changed-and-the-one-surface-it-did-not-reach)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > So the one-shots now refuse a shapes graph that declares nothing.
 
@@ -6641,7 +6635,7 @@ for mode in ("none", "rdfs", "rules", "rules-iterated", "bogus"):
 
 ```text
 $ python scripts/shacl_python.py data/shacl data/rules
-shacl 0.34.1
+shacl 0.35.0
 validate(data, shapes)                       conforms=False results=1
 validate(shapes, data)  [swapped]            REFUSED: ValueError: the shapes graph declares no shapes, so this would report that the data conforms without having checked anything. Note the argument order is validate(data, shapes). To validate against an empty shapes graph deliberately, use Shapes.from_file and check len() yourself.
 validate(data, no-shapes)                    REFUSED: ValueError: the shapes graph declares no shapes, so this would report that the data conforms without having checked anything. Note the argument order is validate(data, shapes). To validate against an empty shapes graph deliberately, use Shapes.from_file and check len() yourself.
@@ -6669,7 +6663,7 @@ inference=bogus            ERROR: unknown inference "bogus"; use "none", "rdfs",
 ### C11.07 — The CLI and an empty shapes graph: conforms up to 0.3.3, refused from 0.3.4
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-07) · [plain edition](../docs/11-rules-and-inference.md#what-020-changed-and-the-one-surface-it-did-not-reach)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Until 0.3.4 the command line did not refuse.**
 
@@ -6696,7 +6690,7 @@ shacl --version
 
 **What is checked:** up to 0.3.3: both runs say conforms true and exit 0. From 0.3.4: both exit 2, one saying the shapes graph declares no shapes and the other that no --shapes was given, and --allow-no-shapes restores the old answer
 
-**Recorded result:** PASS — shacl 0.34.1: step 1 exits 2; step 1 output contains 'the shapes graph declares no shapes'; step 2 exits 2; step 2 output contains 'no --shapes was given'; step 3: conforms: true; step 3 exits 0
+**Recorded result:** PASS — shacl 0.35.0: step 1 exits 2; step 1 output contains 'the shapes graph declares no shapes'; step 2 exits 2; step 2 output contains 'no --shapes was given'; step 3: conforms: true; step 3 exits 0
 
 <details><summary>Output, as recorded</summary>
 
@@ -6714,7 +6708,7 @@ conforms: true
 [exit 0]
 
 $ shacl --version
-shacl 0.34.1
+shacl 0.35.0
 [exit 0]
 ```
 
@@ -6723,7 +6717,7 @@ shacl 0.34.1
 **Sources:**
 
 - [engine commit 986c31b (0.3.4)](https://github.com/pwin/SHACL_Engine/commit/986c31ba4e071560d51fed36e99abd8cb3747a87): “Refuse to validate against no shapes on the command line” (quote found, checked 2026-11-20)
-- [engine README, coming from pySHACL](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/shacl/README.md#L302-L305): “reports `Conforms: True` and exits 0; this exits 2 unless you pass” (quote found, checked 2026-12-09)
+- [engine README, coming from pySHACL](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/shacl/README.md#L302-L305): “reports `Conforms: True` and exits 0; this exits 2 unless you pass” (quote found, checked 2026-12-16)
 
 ---
 
@@ -6737,10 +6731,10 @@ shacl 0.34.1
 
 **Sources:**
 
-- [engine README](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/shacl/README.md#L315-L316): “425 of 426” (quote found, checked 2026-12-09)
-- [engine README, the subquery rule](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/shacl/README.md#L339-L346): “0.3.0 briefly enforced the letter of the rule and passed all 426.” (quote found, checked 2026-12-09)
+- [engine README](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/shacl/README.md#L315-L316): “425 of 426” (quote found, checked 2026-12-16)
+- [engine README, the subquery rule](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/shacl/README.md#L339-L346): “0.3.0 briefly enforced the letter of the rule and passed all 426.” (quote found, checked 2026-12-16)
 - [engine commit 1944802 (0.3.1)](https://github.com/pwin/SHACL_Engine/commit/1944802e9a33b0116d6b660045c9d2813f9ef2d5) (exists, checked 2026-11-20)
-- [engine README, the EARL report](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/shacl/README.md#L389-L392): “The W3C compiles a specification's implementation report from EARL files” (quote found, checked 2026-12-09)
+- [engine README, the EARL report](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/shacl/README.md#L389-L392): “The W3C compiles a specification's implementation report from EARL files” (quote found, checked 2026-12-16)
 
 ---
 
@@ -6748,7 +6742,7 @@ shacl 0.34.1
 ### C11.09 — holos rules materialises into a graph of its own
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-09) · [plain edition](../docs/11-rules-and-inference.md#112-four-ways-to-derive-a-triple)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Verified on the acme employees, with one rule typing every `acme:Employee` as a
 
@@ -6791,7 +6785,7 @@ quads            40
 dictionary terms 31
 named graphs     0
 on disk          150.2 KiB
-free here        27.2 GiB
+free here        47.6 GiB
 room to compact  yes (needs up to 150.2 KiB)
 predicates by frequency
           10  <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
@@ -6801,7 +6795,7 @@ predicates by frequency
            5  <https://acme.example.org/ns/worksIn>
            5  <https://acme.example.org/ns/hasRole>
            5  <https://acme.example.org/ns/hasSkill>
-loaded 40 quads in 0.24s (168 quads/s)
+loaded 40 quads in 0.31s (130 quads/s)
 [exit 0]
 
 $ holos rules --store work/C11_09/store --rules data/holos/rules.rq
@@ -6825,7 +6819,7 @@ $ holos query --store work/C11_09/store --query "SELECT ?g (COUNT(*) AS ?n) WHER
 ### C11.10 — RDFS closure lets a shape see a sub-property
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-10) · [plain edition](../docs/11-rules-and-inference.md#why-rdfs-closure-is-not-optional-trivia)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > SHACL follows `rdfs:subClassOf` when deciding class membership, and **nothing
 
@@ -6889,7 +6883,7 @@ conforms: false
 ### C11.30 — Since 0.3.3 the closure is handed out, minus what RDF cannot write
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-30) · [plain edition](../docs/11-rules-and-inference.md#why-rdfs-closure-is-not-optional-trivia)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Since 0.3.3 the engine also hands the closure out: `shacl.rdfs_closure` in Python,
 
@@ -6986,7 +6980,7 @@ $ python scripts/rdfs_closure.py data/shacl/rdfs/data.ttl
 ### C11.11 — Triple rules are off by default and fire with -a
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-11) · [plain edition](../docs/11-rules-and-inference.md#113-triple-rules)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Rules are **off by default** and enabled with `-a`:
 
@@ -7059,7 +7053,7 @@ conforms: false
 ### C11.12 — One result per source instance, at 1,000 and 100,000
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-12) · [plain edition](../docs/11-rules-and-inference.md#verified-behaviour)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > inferred `ex:Party` instances against a shape requiring a property none of them
 
@@ -7130,8 +7124,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
 ```text
 $ python scripts/rule_scale.py 1000 100000
-N=  1,000  with rules:   1,000 results on   1,000 distinct focus nodes (0.08 s)  without rules: 0 results
-N=100,000  with rules: 100,000 results on 100,000 distinct focus nodes (4.09 s)  without rules: 0 results
+N=  1,000  with rules:   1,000 results on   1,000 distinct focus nodes (0.12 s)  without rules: 0 results
+N=100,000  with rules: 100,000 results on 100,000 distinct focus nodes (5.59 s)  without rules: 0 results
 [exit 0]
 ```
 
@@ -7143,7 +7137,7 @@ N=100,000  with rules: 100,000 results on 100,000 distinct focus nodes (4.09 s) 
 ### C11.13 — A SPARQL rule computes the area, and validation sees it
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-13) · [plain edition](../docs/11-rules-and-inference.md#114-sparql-rules)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Verified at 0.3.4: with `width 3` and `height 4`, a shape asserting
 
@@ -7239,7 +7233,7 @@ conforms: false
 ### C11.16 — Hazard 1: a rule on a shape with no target never fires
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-16) · [plain edition](../docs/11-rules-and-inference.md#115-four-ways-to-get-a-wrong-answer)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Verified: the rule never runs, nothing is inferred, and no message says so.
 
@@ -7299,7 +7293,7 @@ conforms: true
 ### C11.17 — Hazard 2: one pass does not close a transitive rule
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-17) · [plain edition](../docs/11-rules-and-inference.md#115-four-ways-to-get-a-wrong-answer)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **One pass, so a transitive rule does not close.**
 
@@ -7366,7 +7360,7 @@ conforms: true
 ### C11.18 — Hazard 3: equal sh:order cannot see each other's inferences
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-18) · [plain edition](../docs/11-rules-and-inference.md#115-four-ways-to-get-a-wrong-answer)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Rules at the same `sh:order` cannot see each other's inferences.**
 
@@ -7434,7 +7428,7 @@ conforms: false
 ### C11.19 — Hazard 4: a conclusion from absence outlives the absence
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-19) · [plain edition](../docs/11-rules-and-inference.md#115-four-ways-to-get-a-wrong-answer)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Negation is not monotonic, and iteration exposes it.**
 
@@ -7530,10 +7524,10 @@ Shown with two sh:order levels in one pass, which is the same mechanism iteratio
 
 **Sources:**
 
-- [the previous edition's rules-at-scale table](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/11-rules-and-inference.md#L333): “| 100,000 | ~690,000 | 2.7s | **11.9s** |” (quote found, checked 2026-12-09)
-- [the previous edition's pySHACL comparison](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/11-rules-and-inference.md#L346): “| 1,000 | 0.040s | 2.992s | 75× |” (quote found, checked 2026-12-09)
-- [the previous edition's WebAssembly table](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/11-rules-and-inference.md#L371): “| 100,000 | 400,000 | **12,611 ms** | **3,119 ms** | 329 MB |” (quote found, checked 2026-12-09)
-- [engine README, current timings](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/shacl/README.md#L68-L71): “| cached index, all cores — the defaults | **0.23s** |” (quote found, checked 2026-12-09)
+- [the previous edition's rules-at-scale table](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/11-rules-and-inference.md#L333): “| 100,000 | ~690,000 | 2.7s | **11.9s** |” (quote found, checked 2026-12-16)
+- [the previous edition's pySHACL comparison](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/11-rules-and-inference.md#L346): “| 1,000 | 0.040s | 2.992s | 75× |” (quote found, checked 2026-12-16)
+- [the previous edition's WebAssembly table](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/11-rules-and-inference.md#L371): “| 100,000 | 400,000 | **12,611 ms** | **3,119 ms** | 329 MB |” (quote found, checked 2026-12-16)
+- [engine README, current timings](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/shacl/README.md#L68-L71): “| cached index, all cores — the defaults | **0.23s** |” (quote found, checked 2026-12-16)
 - [engine commit 6fa00e3 (0.3.0)](https://github.com/pwin/SHACL_Engine/commit/6fa00e3deb2e02b5b32e6a1a78f7360e33da31e8) (exists, checked 2026-11-20)
 
 Recorded measurements, not reproduced here. C11.12 reproduces the result counts behind the first table, at 1,000 and 100,000.
@@ -7550,8 +7544,8 @@ Recorded measurements, not reproduced here. C11.12 reproduces the result counts 
 
 **Sources:**
 
-- [engine README](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/shacl/README.md#L117-L118): “A graph is held three times over, once per permutation” (quote found, checked 2026-12-09)
-- [engine README](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/shacl/README.md#L101): “That order is by focus node” (quote found, checked 2026-12-09)
+- [engine README](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/shacl/README.md#L117-L118): “A graph is held three times over, once per permutation” (quote found, checked 2026-12-16)
+- [engine README](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/shacl/README.md#L101): “That order is by focus node” (quote found, checked 2026-12-16)
 
 ---
 
@@ -7559,7 +7553,7 @@ Recorded measurements, not reproduced here. C11.12 reproduces the result counts 
 ### C11.23 — --build-index caches the parsed graph
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-23) · [plain edition](../docs/11-rules-and-inference.md#116-rules-at-scale)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > (The CLI now offers `--build-index`,
 
@@ -7627,7 +7621,7 @@ Options:
 ### C11.24 — A SHACL function in a rule is an error, exit 2
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-24) · [plain edition](../docs/11-rules-and-inference.md#117-what-is-not-there)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | **SHACL functions** (`sh:SPARQLFunction`) | A rule calling one errors (exit 2) rather than returning
 
@@ -7684,7 +7678,7 @@ error: applying SHACL-AF rules: invalid shapes graph: unsupported node expressio
 
 **Sources:**
 
-- [engine README, what does not work](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/shacl/README.md#L483-L492): “is vendored under `testsuite/shacl12/tests/rules/` but is not wired into the” (quote found, checked 2026-12-09)
+- [engine README, what does not work](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/shacl/README.md#L483-L492): “is vendored under `testsuite/shacl12/tests/rules/` but is not wired into the” (quote found, checked 2026-12-16)
 
 ---
 
@@ -7692,7 +7686,7 @@ error: applying SHACL-AF rules: invalid shapes graph: unsupported node expressio
 ### C11.25 — Rules in WebAssembly, and an unknown mode is an error there too
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-25) · [plain edition](../docs/11-rules-and-inference.md#rules-in-the-browser-the-engine-can-the-editor-does-not)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Every binding runs rules, CLI, Python and WebAssembly alike, through the same
 
@@ -7753,8 +7747,8 @@ for (const mode of ['none', 'rules', 'bogus']) {
 
 ```text
 $ node scripts/wasm_conforms.mjs data/shacl
-shacl-wasm-node 0.34.1  shapes-warning.ttl     conforms=false  results=1  severities=http://www.w3.org/ns/shacl#Warning
-shacl-wasm-node 0.34.1  shapes-violation.ttl   conforms=false  results=1  severities=http://www.w3.org/ns/shacl#Violation
+shacl-wasm-node 0.35.0  shapes-warning.ttl     conforms=false  results=1  severities=http://www.w3.org/ns/shacl#Warning
+shacl-wasm-node 0.35.0  shapes-violation.ttl   conforms=false  results=1  severities=http://www.w3.org/ns/shacl#Violation
 inference=none   conforms=true  results=0
 inference=rules  conforms=false  results=1
 inference=bogus  ERROR: unknown inference "bogus": expected "none", "rdfs", "rules", "rules-iterated" or "owl-rl"
@@ -7775,7 +7769,7 @@ inference=bogus  ERROR: unknown inference "bogus": expected "none", "rdfs", "rul
 
 **Sources:**
 
-- [extension src/checks/shaclRunner.ts](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/src/checks/shaclRunner.ts#L25-L31): “so this deliberately stays at `"none"`” (quote found, checked 2026-12-09)
+- [extension src/checks/shaclRunner.ts](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/src/checks/shaclRunner.ts#L28-L34): “so this deliberately stays at `"none"`” (quote found, checked 2026-12-16)
 
 ---
 
@@ -7783,7 +7777,7 @@ inference=bogus  ERROR: unknown inference "bogus": expected "none", "rdfs", "rul
 ### C11.27 — Named graphs are flattened
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-27) · [plain edition](../docs/11-rules-and-inference.md#named-graphs-are-flattened-in-the-engine)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Worth repeating because rules make it sharper: quad syntaxes parse, and then every
 
@@ -7795,7 +7789,7 @@ inference=bogus  ERROR: unknown inference "bogus": expected "none", "rdfs", "rul
 ### C11.28 — Exit codes 0, 1 and 2
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-28) · [plain edition](../docs/11-rules-and-inference.md#exit-codes-make-this-gateable)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Verified across all three at 0.3.4.
 
@@ -7836,7 +7830,7 @@ error: applying SHACL-AF rules: invalid shapes graph: unsupported node expressio
 ### C11.29 — holos validate: exit 0 whatever it found up to 0.21.1, a gate from 0.22.0
 
 **In the manual:** [Chapter 11, at the claim](manual/docs/11-rules-and-inference.md#ev-c11-29) · [plain edition](../docs/11-rules-and-inference.md#exit-codes-make-this-gateable)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > > **`holos validate` became a gate in HOLOS 0.22.0.**
 
@@ -7923,17 +7917,17 @@ if len(sys.argv) > 3:
 
 **What is checked:** both engines print conforms false. Up to 0.21.1 they exit 0 doing so, and the default (native) engine refuses sh:sparql. From 0.22.0 a non-conforming graph exits 1 and a conforming one 0, and the default is adapted, which validates sh:sparql; up to 0.27.0 --engine native refuses it, exit 2. From 0.31.0, built in SemOps System, HOLOS validates with the one SHACL engine, so native validates sh:sparql too: the SPARQL constraint's result, exit 1. holosdb's Store.validate() returns a dictionary with conforms False either way
 
-**Recorded result:** PASS — step 1 output contains 'conforms          false'; step 2 output contains 'conforms          false'; holos 0.34.1: step 5 output contains "'conforms': False", "native, sh:sparql shapes: {'conforms': False", 'SPARQLConstraintComponent'; step 1 exits 1; step 2 exits 1; step 3 exits 1; step 3 output contains 'conforms          false'; step 4 exits 1; step 6 exits 1; step 6 output contains 'conforms          false'; step 7 exits 0
+**Recorded result:** PASS — step 1 output contains 'conforms          false'; step 2 output contains 'conforms          false'; holos 0.35.0: step 5 output contains "'conforms': False", "native, sh:sparql shapes: {'conforms': False", 'SPARQLConstraintComponent'; step 1 exits 1; step 2 exits 1; step 3 exits 1; step 3 output contains 'conforms          false'; step 4 exits 1; step 6 exits 1; step 6 output contains 'conforms          false'; step 7 exits 0
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ holos validate --data data/shacl/data.ttl --shapes data/shacl/shapes-violation.ttl
-bridged+compiled  3 triples, 2 shapes in 0.000s
+bridged+compiled  3 triples, 2 shapes in 0.004s
 validated         0.000s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (3739 quads/s)
+loaded 3 quads in 0.00s (819 quads/s)
 read 5 shape quads from data/shacl/shapes-violation.ttl, and kept none of them
 [exit 1]
 
@@ -7942,40 +7936,40 @@ bridged+compiled  3 triples, 2 shapes in 0.000s
 validated         0.000s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (3751 quads/s)
+loaded 3 quads in 0.00s (2833 quads/s)
 read 5 shape quads from data/shacl/shapes-violation.ttl, and kept none of them
 [exit 1]
 
 $ holos validate --data data/shacl/data.ttl --shapes data/shacl/shapes-sparql.ttl
-bridged+compiled  3 triples, 1 shapes in 0.000s
-validated         0.000s
+bridged+compiled  3 triples, 1 shapes in 0.001s
+validated         0.003s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (3915 quads/s)
+loaded 3 quads in 0.00s (2990 quads/s)
 read 6 shape quads from data/shacl/shapes-sparql.ttl, and kept none of them
 [exit 1]
 
 $ holos validate --data data/shacl/data.ttl --shapes data/shacl/shapes-sparql.ttl --engine adapted
 bridged+compiled  3 triples, 1 shapes in 0.000s
-validated         0.000s
+validated         0.001s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (4329 quads/s)
+loaded 3 quads in 0.00s (2439 quads/s)
 read 6 shape quads from data/shacl/shapes-sparql.ttl, and kept none of them
 [exit 1]
 
 $ python scripts/holosdb_validate.py data/shacl/data.ttl data/shacl/shapes-violation.ttl data/shacl/shapes-sparql.ttl
 adapted: {'conforms': False, 'violations': 1, 'engine': 'adapted', 'results': [{'focus': 'http://example.org/bob', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:0_b0', 'message': None}]}
-native:  {'conforms': False, 'violations': 1, 'engine': 'native', 'results': [{'focus': 'http://example.org/bob', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:b7107bf080312f71b36d0c35fcf899ff', 'message': None}]}
+native:  {'conforms': False, 'violations': 1, 'engine': 'native', 'results': [{'focus': 'http://example.org/bob', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:aac71329dc62a18cc4b386e772ca2668', 'message': None}]}
 native, sh:sparql shapes: {'conforms': False, 'violations': 1, 'engine': 'native', 'results': [{'focus': 'http://example.org/bob', 'path': None, 'value': 'http://example.org/bob', 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#SPARQLConstraintComponent', 'shape': 'http://example.org/NamedShape', 'message': 'Person has no name'}]}
 [exit 0]
 
 $ holos validate --data data/shacl/data.ttl --shapes data/shacl/shapes-sparql.ttl --engine native
-shapes compiled   1 shapes in 0.000s
-validated         0.001s
+shapes compiled   1 shapes in 0.005s
+validated         0.002s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (2476 quads/s)
+loaded 3 quads in 0.00s (3037 quads/s)
 read 6 shape quads from data/shacl/shapes-sparql.ttl, and kept none of them
 [exit 1]
 
@@ -7984,12 +7978,12 @@ bridged+compiled  2 triples, 2 shapes in 0.000s
 validated         0.000s
 conforms          true
 results           0
-loaded 2 quads in 0.00s (2842 quads/s)
+loaded 2 quads in 0.00s (1780 quads/s)
 read 5 shape quads from data/shacl/shapes-violation.ttl, and kept none of them
 [exit 0]
 
 $ holos --version
-holos 0.34.1 (9dbdc4f)
+holos 0.35.0 (9e5d90a)
 [exit 0]
 ```
 
@@ -8010,7 +8004,7 @@ Annotated chapter: [manual/docs/12-release-and-change.md](manual/docs/12-release
 ### C12.01 — version-diff: the verdict comes from the axioms
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-01) · [plain edition](../docs/12-release-and-change.md#121-evidence-based-semver-version-diff)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Real output (IRIs shortened to `acme:` here for width):
 
@@ -8085,7 +8079,7 @@ Written to: work/C12_01/gate/diff.txt
 ### C12.02 — Reversed, the diff describes the inverse release
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-02) · [plain edition](../docs/12-release-and-change.md#121-evidence-based-semver-version-diff)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Note the argument order: **old first, then new**.
 
@@ -8131,7 +8125,7 @@ Written to: work/C12_02/rev/diff.txt
 ### C12.03 — Without FOAF resolved, consistency reports foaf:name and foaf:mbox
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-03) · [plain edition](../docs/12-release-and-change.md#121-evidence-based-semver-version-diff)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Note also `--exclude-imports` here, where §12.2 uses `--import-dir`.**
 
@@ -8188,7 +8182,7 @@ Wrote 2/2 suggested repair(s) as .patch files under work/C12_03/noimports/repair
 ### C12.04 — consistency: what breaks, and a 100% repair
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-04) · [plain edition](../docs/12-release-and-change.md#122-change-impact-consistency)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `consistency` runs the version diff *and* checks every transformation query
 
@@ -8247,7 +8241,7 @@ $ python scripts/list_files.py work/C12_04/consistency
 ### C12.05 — The tombstone is read in both directions; isReplacedBy in one
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-05) · [plain edition](../docs/12-release-and-change.md#123-the-migration-annotation-and-a-correction-about-its-direction)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | `acme:SoftwareEngineer dcterms:isReplacedBy acme:Engineer` | **57%**, below a 0.7 apply threshold |
 
@@ -8423,8 +8417,8 @@ Wrote 1/1 suggested repair(s) as .patch files under work/C12_05/replaced-by-reve
 
 **Sources:**
 
-- [suite commit 67513c4, 12 August 2026](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/67513c4ebd1cba9d2a67d204b363606bbb942650): “symmetric-direction rename-migration annotations” (quote found, checked 2026-12-09)
-- [suite versioning/rename_detection.py](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/ontology_suite/versioning/rename_detection.py#L25-L30): “``dcterms:isReplacedBy`` is directional by definition and only recognized old -> new” (quote found, checked 2026-12-09)
+- [suite commit 67513c4, 12 August 2026](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/67513c4ebd1cba9d2a67d204b363606bbb942650): “symmetric-direction rename-migration annotations” (quote found, checked 2026-12-16)
+- [suite versioning/rename_detection.py](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/ontology_suite/versioning/rename_detection.py#L25-L30): “``dcterms:isReplacedBy`` is directional by definition and only recognized old -> new” (quote found, checked 2026-12-16)
 
 ---
 
@@ -8432,7 +8426,7 @@ Wrote 1/1 suggested repair(s) as .patch files under work/C12_05/replaced-by-reve
 ### C12.07 — The reversed equivalentClass at 100%
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-07) · [plain edition](../docs/12-release-and-change.md#123-the-migration-annotation-and-a-correction-about-its-direction)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > from. Verified again for this edition on the acme fixture, with the triple
 
@@ -8444,7 +8438,7 @@ Wrote 1/1 suggested repair(s) as .patch files under work/C12_05/replaced-by-reve
 ### C12.08 — --apply-repairs changes the one code line on line 14
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-08) · [plain edition](../docs/12-release-and-change.md#it-used-to-mangle-comments-and-the-fix-is-instructive)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > outside comments only**: re-verified for this edition, the diff of the repaired
 
@@ -8516,7 +8510,7 @@ $ python scripts/diff_files.py fixtures/acme_robotics/employees.rq work/C12_08/a
 
 **Sources:**
 
-- [suite commit 64e300a (first released in v0.14.1)](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/64e300a1c42f4822ab17018438c7cda327b938cf): “`--apply-repairs` rewrote comments as well as code.” (quote found, checked 2026-12-09)
+- [suite commit 64e300a (first released in v0.14.1)](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/64e300a1c42f4822ab17018438c7cda327b938cf): “`--apply-repairs` rewrote comments as well as code.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -8524,7 +8518,7 @@ $ python scripts/diff_files.py fixtures/acme_robotics/employees.rq work/C12_08/a
 ### C12.10 — String literals are still rewritten, deliberately
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-10) · [plain edition](../docs/12-release-and-change.md#it-used-to-mangle-comments-and-the-fix-is-instructive)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The judgement underneath is worth borrowing. String **literals** are still
 
@@ -8610,7 +8604,7 @@ $ python scripts/diff_files.py data/rename-literal/employees.rq work/C12_10/q/em
 
 **Sources:**
 
-- [suite commit 64e300a](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/64e300a1c42f4822ab17018438c7cda327b938cf): “String literals are deliberately still rewritten: a TARQL IRI template is built out of literals” (quote found, checked 2026-12-09)
+- [suite commit 64e300a](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/64e300a1c42f4822ab17018438c7cda327b938cf): “String literals are deliberately still rewritten: a TARQL IRI template is built out of literals” (quote found, checked 2026-12-16)
 
 ---
 
@@ -8630,7 +8624,7 @@ $ python scripts/diff_files.py data/rename-literal/employees.rq work/C12_10/q/em
 ### C12.12 — pattern-consistency catches MKT only from the output data
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-12) · [plain edition](../docs/12-release-and-change.md#125-the-taxonomy-layer-pattern-consistency)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Caught**, from tarka's output just as from `oxi-gen`'s.
 
@@ -8695,7 +8689,7 @@ https://acme.example.org/data/department/SALES
 ### C12.13 — Omit --output-data and it reports clean
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-13) · [plain edition](../docs/12-release-and-change.md#125-the-taxonomy-layer-pattern-consistency)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Omit `--output-data` and this run reports clean: correctly, and uselessly.
 
@@ -8707,7 +8701,7 @@ https://acme.example.org/data/department/SALES
 ### C12.14 — Both consistency commands are report-only by default
 
 **In the manual:** [Chapter 12, at the claim](manual/docs/12-release-and-change.md#ev-c12-14) · [plain edition](../docs/12-release-and-change.md#126-governance-what-the-tooling-does-and-does-not-do)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Look at the flags before you copy the commands into a pipeline.
 
@@ -8823,7 +8817,7 @@ A statement about scope. The evidence the table lists is reproduced in C09.04, C
 
 **Sources:**
 
-- [suite docs/UPDATING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/docs/UPDATING.md#L1): “Updating the semantic specification ecosystem: a playbook” (quote found, checked 2026-12-09)
+- [suite docs/UPDATING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/docs/UPDATING.md#L1): “Updating the semantic specification ecosystem: a playbook” (quote found, checked 2026-12-16)
 
 ---
 
@@ -8836,7 +8830,7 @@ Annotated chapter: [manual/docs/13-operate-and-consume.md](manual/docs/13-operat
 ### C13.01 — consistency-remote against holos-server; the imports rule applies in the store
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-01) · [plain edition](../docs/13-operate-and-consume.md#the-manifest-is-the-interesting-part)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > will be reported as undeclared. Load the imports into a graph the manifest lists.
 
@@ -8937,7 +8931,7 @@ Reports written to: ./work/C13_01/with-imports
 ### C13.02 — The manifest, as JSON or built in Python; the flags
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-02) · [plain edition](../docs/13-operate-and-consume.md#the-manifest-is-the-interesting-part)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Or build it in Python, which is worth doing if the URIs come from somewhere
 
@@ -9048,7 +9042,7 @@ options:
 ### C13.03 — The store a version behind: --fail-on-anything exits 1
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-03) · [plain edition](../docs/13-operate-and-consume.md#the-manifest-is-the-interesting-part)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > That structure enables a genuine **three-way check**: the live data graph, the
 
@@ -9098,7 +9092,7 @@ ontology-quality-suite consistency-remote --query-endpoint http://127.0.0.1:7899
 
 **What is checked:** the repaired query agrees with the v2 ontology, the live data does not (Engineer only in the store, SoftwareEngineer only in the template), and the run exits 1. With the role misspelt: up to 0.23.0 the same run compared nothing and exited 0; 0.24.0 refuses it, naming the unknown role, but as a traceback and exit 1; from 0.24.1 as one line with no traceback and exit 2
 
-**Recorded result:** PASS — step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.32.0: step 6 exits 2; suite 0.32.0: the refusal is one line on stderr, with no traceback
+**Recorded result:** PASS — step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.32.2: step 6 exits 2; suite 0.32.2: the refusal is one line on stderr, with no traceback
 
 <details><summary>Output, as recorded</summary>
 
@@ -9166,11 +9160,11 @@ error: data/remote/graphs-role-typo.json: unknown graph role(s) ['triplified-dat
 ### C13.04 — A mistyped role is refused at load, from 0.24.0
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-04) · [plain edition](../docs/13-operate-and-consume.md#finding-out-what-your-graph-uris-actually-are)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > > **`role` was not validated, and a typo cost you the whole check.**
 
-**Evidence:** the same as [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03), which reproduces it: step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.32.0: step 6 exits 2; suite 0.32.0: the refusal is one line on stderr, with no traceback
+**Evidence:** the same as [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03), which reproduces it: step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.32.2: step 6 exits 2; suite 0.32.2: the refusal is one line on stderr, with no traceback
 
 ---
 
@@ -9178,7 +9172,7 @@ error: data/remote/graphs-role-typo.json: unknown graph role(s) ['triplified-dat
 ### C13.05 — SHACL validation flattens named graphs
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-05) · [plain edition](../docs/13-operate-and-consume.md#named-graphs-are-a-decision-you-make-once)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > > **But SHACL validation itself does not see them.**
 
@@ -9190,7 +9184,7 @@ error: data/remote/graphs-role-typo.json: unknown graph role(s) ['triplified-dat
 ### C13.06 — Policy at the scan: rows without the column, unless you are in HR
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-06) · [plain edition](../docs/13-operate-and-consume.md#132-access-policy-at-the-scan)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Here it is through the `holosdb` package from PyPI, on HOLOS's small HR example,
 
@@ -9343,7 +9337,7 @@ $ python scripts/holosdb_policy.py data/policy/hr.trig
 ### C13.07 — The fluent API mistake
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-07) · [plain edition](../docs/13-operate-and-consume.md#132-access-policy-at-the-scan)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > fluent API: each `Policy` method returns a new policy. Calling them as statements
 
@@ -9355,7 +9349,7 @@ $ python scripts/holosdb_policy.py data/policy/hr.trig
 ### C13.08 — The holos command gives the same answers
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-08) · [plain edition](../docs/13-operate-and-consume.md#132-access-policy-at-the-scan)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The `holos query` command from the release takes the same
 
@@ -9413,17 +9407,17 @@ holos query --data data/policy/hr.trig --query "SELECT DISTINCT ?g WHERE { GRAPH
 ```text
 $ holos query --data data/policy/hr.trig --query "PREFIX ex: <http://example.com/> SELECT ?name ?salary WHERE { GRAPH ?g { ?e ex:name ?name OPTIONAL { ?e ex:salary ?salary } } } ORDER BY ?name" --deny-predicate http://example.com/salary --except-role hr
 {"head":{"vars":["name","salary"]},"results":{"bindings":[{"name":{"type":"literal","value":"Alice"}},{"name":{"type":"literal","value":"Bob"}},{"name":{"type":"literal","value":"Carol"}}]}}
-loaded 21 quads in 0.00s (24610 quads/s)
+loaded 21 quads in 0.00s (4201 quads/s)
 note: 3 quads withheld by policy
 [exit 0]
 
 $ holos query --data data/policy/hr.trig --query "PREFIX ex: <http://example.com/> SELECT ?name ?salary WHERE { GRAPH ?g { ?e ex:name ?name OPTIONAL { ?e ex:salary ?salary } } } ORDER BY ?name" --deny-predicate http://example.com/salary --except-role hr --role hr
 {"head":{"vars":["name","salary"]},"results":{"bindings":[{"name":{"type":"literal","value":"Alice"},"salary":{"type":"literal","value":"95000","datatype":"http://www.w3.org/2001/XMLSchema#integer"}},{"name":{"type":"literal","value":"Bob"},"salary":{"type":"literal","value":"88000","datatype":"http://www.w3.org/2001/XMLSchema#integer"}},{"name":{"type":"literal","value":"Carol"},"salary":{"type":"literal","value":"102000","datatype":"http://www.w3.org/2001/XMLSchema#integer"}}]}}
-loaded 21 quads in 0.00s (21118 quads/s)
+loaded 21 quads in 0.00s (21212 quads/s)
 [exit 0]
 
 $ holos query --data data/policy/hr.trig --query "PREFIX ex: <http://example.com/> SELECT ?name ?salary WHERE { GRAPH ?g { ?e ex:name ?name OPTIONAL { ?e ex:salary ?salary } } } ORDER BY ?name" --deny-predicate http://example.com/salary --fail-closed
-loaded 21 quads in 0.00s (14880 quads/s)
+loaded 21 quads in 0.00s (23471 quads/s)
 Error: query evaluation failed: access denied by policy
 Caused by:
     access denied by policy
@@ -9431,13 +9425,13 @@ Caused by:
 
 $ holos query --data data/policy/hr.trig --query "SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } ORDER BY ?g" --label-graph http://example.com/reviews=3
 {"head":{"vars":["g"]},"results":{"bindings":[{"g":{"type":"uri","value":"http://example.com/provenance"}},{"g":{"type":"uri","value":"http://example.com/public"}}]}}
-loaded 21 quads in 0.00s (24758 quads/s)
+loaded 21 quads in 0.00s (29791 quads/s)
 note: 3 quads withheld by policy
 [exit 0]
 
 $ holos query --data data/policy/hr.trig --query "SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } ORDER BY ?g" --label-graph http://example.com/reviews=3 --clearance 3
 {"head":{"vars":["g"]},"results":{"bindings":[{"g":{"type":"uri","value":"http://example.com/provenance"}},{"g":{"type":"uri","value":"http://example.com/public"}},{"g":{"type":"uri","value":"http://example.com/reviews"}}]}}
-loaded 21 quads in 0.00s (23390 quads/s)
+loaded 21 quads in 0.00s (26772 quads/s)
 [exit 0]
 ```
 
@@ -9451,11 +9445,11 @@ loaded 21 quads in 0.00s (23390 quads/s)
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-09) · [plain edition](../docs/13-operate-and-consume.md#132-access-policy-at-the-scan)  
 **Kind:** Cited from upstream · **Result:** Cited from upstream
 
-> All verified at 0.34.1. HOLOS measures the cost at 8 ns per quad, about 1% of
+> All verified at 0.35.0. HOLOS measures the cost at 8 ns per quad, about 1% of
 
 **Sources:**
 
-- [HOLOS ACCESS-CONTROL.md](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/holos/ACCESS-CONTROL.md#L44): “It costs **8 ns per quad** — measured, and about 1% of what decoding the quad costs.” (quote found, checked 2026-12-09)
+- [HOLOS ACCESS-CONTROL.md](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/holos/ACCESS-CONTROL.md#L44): “It costs **8 ns per quad** — measured, and about 1% of what decoding the quad costs.” (quote found, checked 2026-12-16)
 
 ---
 
@@ -9463,7 +9457,7 @@ loaded 21 quads in 0.00s (23390 quads/s)
 ### C13.10 — Validation and the store: written into it up to 0.21.0, untouched from 0.21.1
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-10) · [plain edition](../docs/13-operate-and-consume.md#132-access-policy-at-the-scan)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Two things to know before you validate a store you care about.
 
@@ -9638,19 +9632,19 @@ if len(sys.argv) > 3:
 
 **What is checked:** on a fresh store both engines report the 2 true violations; native refuses sh:sparql up to 0.27.0 and validates it from 0.31.0. The CLI's default engine is native. Then, by version. At 0.21.0: three calls on one store report 2, 4 and 6; one validate() leaves a 5-quad shapes graph, which survives reopening a persistent store; the CLI with --store does the same. From 0.21.1: 2, 2 and 2; no graph left, on disk or in memory; a leftover shapes graph is reported with the DROP GRAPH that removes it, by Python and by the CLI
 
-**Recorded result:** PASS — holosdb 0.34.1, holos 0.34.1: step 1 output contains "adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [", "native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [", "'focus': 'http://example.org/a'", "'focus': 'http://example.org/b'", "native, sh:sparql shapes: {'conforms': False"; step 10 output contains '--engine <NAME>          adapted (default) or native'; step 2 output contains 'adapted, three calls on one store: violations [2, 2, 2]', 'native, three calls on one store: violations [2, 2, 2]', 'named graphs after one validate(): []', 'named graphs in the persistent store after reopening: []', 'store.update("DROP GRAPH <urn:holos:python:shapes>") removes them'; step 5 output contains 'results           2'; step 6 output contains 'results           2'; step 7 output has none of 'urn:holos:shapes'; step 9 output contains 'note: <urn:holos:shapes> holds 1 quads', 'DROP GRAPH <urn:holos:shapes>'
+**Recorded result:** PASS — holosdb 0.35.0, holos 0.35.0: step 1 output contains "adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [", "native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [", "'focus': 'http://example.org/a'", "'focus': 'http://example.org/b'", "native, sh:sparql shapes: {'conforms': False"; step 10 output contains '--engine <NAME>          adapted (default) or native'; step 2 output contains 'adapted, three calls on one store: violations [2, 2, 2]', 'native, three calls on one store: violations [2, 2, 2]', 'named graphs after one validate(): []', 'named graphs in the persistent store after reopening: []', 'store.update("DROP GRAPH <urn:holos:python:shapes>") removes them'; step 5 output contains 'results           2'; step 6 output contains 'results           2'; step 7 output has none of 'urn:holos:shapes'; step 9 output contains 'note: <urn:holos:shapes> holds 1 quads', 'DROP GRAPH <urn:holos:shapes>'
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ python scripts/holosdb_validate.py data/shacl/two-unnamed.ttl data/shacl/shapes-violation.ttl data/shacl/shapes-sparql.ttl
 adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [{'focus': 'http://example.org/a', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:0_b0', 'message': None}, {'focus': 'http://example.org/b', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:0_b0', 'message': None}]}
-native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [{'focus': 'http://example.org/a', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:d9e34901cc198f9e7f55cc408c1d4207', 'message': None}, {'focus': 'http://example.org/b', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:d9e34901cc198f9e7f55cc408c1d4207', 'message': None}]}
+native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [{'focus': 'http://example.org/a', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:f79e77bfa541ada8044c5282a15364c', 'message': None}, {'focus': 'http://example.org/b', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:f79e77bfa541ada8044c5282a15364c', 'message': None}]}
 native, sh:sparql shapes: {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [{'focus': 'http://example.org/a', 'path': None, 'value': 'http://example.org/a', 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#SPARQLConstraintComponent', 'shape': 'http://example.org/NamedShape', 'message': 'Person has no name'}, {'focus': 'http://example.org/b', 'path': None, 'value': 'http://example.org/b', 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#SPARQLConstraintComponent', 'shape': 'http://example.org/NamedShape', 'message': 'Person has no name'}]}
 [exit 0]
 
 $ python scripts/holosdb_validate_repeat.py data/shacl/two-unnamed.ttl data/shacl/shapes-violation.ttl work/C13_10/store
-holosdb 0.34.1
+holosdb 0.35.0
 1. adapted, three calls on one store: violations [2, 2, 2]
 1. native, three calls on one store: violations [2, 2, 2]
 2. named graphs after one validate(): []
@@ -9660,7 +9654,7 @@ holosdb 0.34.1
 [exit 0]
 
 $ holos --version
-holos 0.34.1 (9dbdc4f)
+holos 0.35.0 (9e5d90a)
 [exit 0]
 
 $ holos stats --data data/shacl/two-unnamed.ttl --store work/C13_10/cli-store
@@ -9668,16 +9662,16 @@ quads            4
 dictionary terms 5
 named graphs     0
 on disk          140.9 KiB
-free here        27.2 GiB
+free here        47.5 GiB
 room to compact  yes (needs up to 140.9 KiB)
 predicates by frequency
            3  <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
            1  <http://example.org/name>
-loaded 4 quads in 0.21s (19 quads/s)
+loaded 4 quads in 0.29s (13 quads/s)
 [exit 0]
 
 $ holos validate --store work/C13_10/cli-store --shapes data/shacl/shapes-violation.ttl
-bridged+compiled  4 triples, 2 shapes in 0.000s
+bridged+compiled  4 triples, 2 shapes in 0.001s
 validated         0.000s
 conforms          false
 results           2
@@ -9697,11 +9691,11 @@ $ holos query --store work/C13_10/cli-store --query "SELECT ?g (COUNT(*) AS ?n) 
 [exit 0]
 
 $ holos update --store work/C13_10/cli-store --update "INSERT DATA { GRAPH <urn:holos:shapes> { <urn:x:s> <urn:x:p> <urn:x:o> } }"
-inserted 1 deleted 0 graphs +0 -0 in 0.141s
+inserted 1 deleted 0 graphs +0 -0 in 0.182s
 [exit 0]
 
 $ holos validate --store work/C13_10/cli-store --shapes data/shacl/shapes-violation.ttl
-bridged+compiled  4 triples, 2 shapes in 0.001s
+bridged+compiled  4 triples, 2 shapes in 0.000s
 validated         0.000s
 conforms          false
 results           2
@@ -9759,7 +9753,7 @@ OPTIONS
 - [HOLOS commit cd5af4b](https://github.com/pwin/triplestore/commit/cd5af4b32082458ee087d92948020a1b77cd3e9d): “Engine::with_transient_graph loads input inside a commit scope that is always rolled back” (quote found, checked 2026-11-20)
 - [HOLOS commit 82e4d66, 'Cut 0.21.1'](https://github.com/pwin/triplestore/commit/82e4d6686b3563db502ea68098a6f3fc9ce75d6b): “validation leaves nothing in the store it validates” (quote found, checked 2026-11-20)
 
-The recorded run uses 0.34.1, so it shows the fix made in 0.21.1, and the results the dictionary carries from 0.23.0. The same steps against the published 0.21.0 gave: `violations [2, 4, 6]` for both engines; a 5-quad `urn:holos:python:shapes` graph after one call, still there after reopening a persistent store; no warning for a planted leftover; and from the CLI `results 2`, then `results 4`, with a `urn:holos:shapes` graph left behind. The Python method's default engine, adapted, is in its signature: [holos-python lib.rs](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/holos/crates/holos-python/src/lib.rs#L647-L674).
+The recorded run uses 0.35.0, so it shows the fix made in 0.21.1, and the results the dictionary carries from 0.23.0. The same steps against the published 0.21.0 gave: `violations [2, 4, 6]` for both engines; a 5-quad `urn:holos:python:shapes` graph after one call, still there after reopening a persistent store; no warning for a planted leftover; and from the CLI `results 2`, then `results 4`, with a `urn:holos:shapes` graph left behind. The Python method's default engine, adapted, is in its signature: [holos-python lib.rs](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/holos/crates/holos-python/src/lib.rs#L647-L674).
 
 ---
 
@@ -9767,7 +9761,7 @@ The recorded run uses 0.34.1, so it shows the fix made in 0.21.1, and the result
 ### C13.11 — docgen: 4 classes, 5 external terms, 3 resolved
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-11) · [plain edition](../docs/13-operate-and-consume.md#133-documentation-as-a-product-docgen)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > 2 object properties, 3 datatype properties, 1 sections,
 
@@ -9826,7 +9820,7 @@ $ python scripts/list_files.py work/C13_11/docs
 ### C13.12 — Three runs, three pages; pinned, one
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-12) · [plain edition](../docs/13-operate-and-consume.md#still-open-the-page-is-reshuffled-on-every-run)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Re-checked at 0.24.1: three identical runs, three different files.
 
@@ -9899,9 +9893,9 @@ NOTE: 2 external term(s) referenced with no --ref file resolving a definition:
 [exit 0]
 
 $ python scripts/sha256.py work/C13_12/run1/ontology-documentation.html work/C13_12/run2/ontology-documentation.html work/C13_12/run3/ontology-documentation.html work/C13_12/seed0-a/ontology-documentation.html work/C13_12/seed0-b/ontology-documentation.html
-1974d88940be25ec work/C13_12/run1/ontology-documentation.html
-f62020935fff4f28 work/C13_12/run2/ontology-documentation.html
-a0e908d2ee81d019 work/C13_12/run3/ontology-documentation.html
+c7a1cb9b126e9df8 work/C13_12/run1/ontology-documentation.html
+f0cbaf81073938b1 work/C13_12/run2/ontology-documentation.html
+75021b5fad8cdffa work/C13_12/run3/ontology-documentation.html
 4b065806e5fca839 work/C13_12/seed0-a/ontology-documentation.html
 4b065806e5fca839 work/C13_12/seed0-b/ontology-documentation.html
 [exit 0]
@@ -9919,7 +9913,7 @@ a0e908d2ee81d019 work/C13_12/run3/ontology-documentation.html
 ### C13.13 — Every row carries source_file and line
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-13) · [plain edition](../docs/13-operate-and-consume.md#134-observability-not-covered)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > > **Every check run writes `full_results.csv`. Retain them, timestamped.**
 
@@ -9931,7 +9925,7 @@ a0e908d2ee81d019 work/C13_12/run3/ontology-documentation.html
 ### C13.14 — HOLOS: embeddable, RDF 1.2, GeoSPARQL
 
 **In the manual:** [Chapter 13, at the claim](manual/docs/13-operate-and-consume.md#ev-c13-14) · [plain edition](../docs/13-operate-and-consume.md#135-knowledge-products-and-apis-not-covered)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | Python · JS | HOLOS (`holosdb`, `holos-wasm`) | Policy at the scan, RDF 1.2, GeoSPARQL; early |
 
@@ -9965,15 +9959,15 @@ print(f"persistence (RocksDB) in this wheel: {holosdb.has_rocksdb()}")
 
 </details>
 
-**What is checked:** the holosdb wheel registers 77 GeoSPARQL functions
+**What is checked:** the holosdb wheel registers 78 GeoSPARQL functions
 
-**Recorded result:** PASS — step 1 output contains 'GeoSPARQL functions registered: 77', 'includes geof:buffer and geof:boundary: True / True'
+**Recorded result:** PASS — step 1 output contains 'GeoSPARQL functions registered: 78', 'includes geof:buffer and geof:boundary: True / True'
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ python scripts/holos_facts.py
-GeoSPARQL functions registered: 77
+GeoSPARQL functions registered: 78
 includes geof:buffer and geof:boundary: True / True
 persistence (RocksDB) in this wheel: True
 [exit 0]
@@ -9981,7 +9975,7 @@ persistence (RocksDB) in this wheel: True
 
 </details>
 
-49 at HOLOS 0.27.0. SemOps System 0.34.0 added the 18 GeoSPARQL 1.1 functions spargeo lacks, taking HOLOS from 45 of the specification's 74 geof: functions to 63, plus spatial aggregates.
+49 at HOLOS 0.27.0, and 77 at SemOps System 0.34.1. SemOps System 0.34.0 added the 18 GeoSPARQL 1.1 functions spargeo lacks, taking HOLOS from 45 of the specification's 74 geof: functions to 63, plus spatial aggregates. At 0.35.0 all 74 are registered, geof:asDGGS the last, beside four transform functions: Jena's three and HOLOS's own.
 
 ---
 
@@ -10018,7 +10012,7 @@ Annotated chapter: [manual/docs/14-coverage-and-gaps.md](manual/docs/14-coverage
 ### C14.01 — A scoped run could not see that the reasoner did not run (fixed in 0.24.0)
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-01) · [plain edition](../docs/14-coverage-and-gaps.md#a-scoped-run-could-not-see-that-the-reasoner-did-not-run-fixed-in-0240)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > ### A scoped run could not see that the reasoner did not run (fixed in 0.24.0)
 
@@ -10030,11 +10024,11 @@ Annotated chapter: [manual/docs/14-coverage-and-gaps.md](manual/docs/14-coverage
 ### C14.02 — The shacl CLI reported conformance when it checked nothing, up to 0.3.3
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-02) · [plain edition](../docs/14-coverage-and-gaps.md#the-shacl-cli-reported-conformance-when-it-checked-nothing-fixed-in-034)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > The one-shot Python and JavaScript calls have refused a shapes graph that declares
 
-**Evidence:** the same as [C11.07 — The CLI and an empty shapes graph: conforms up to 0.3.3, refused from 0.3.4](#c11-07), which reproduces it: shacl 0.34.1: step 1 exits 2; step 1 output contains 'the shapes graph declares no shapes'; step 2 exits 2; step 2 output contains 'no --shapes was given'; step 3: conforms: true; step 3 exits 0
+**Evidence:** the same as [C11.07 — The CLI and an empty shapes graph: conforms up to 0.3.3, refused from 0.3.4](#c11-07), which reproduces it: shacl 0.35.0: step 1 exits 2; step 1 output contains 'the shapes graph declares no shapes'; step 2 exits 2; step 2 output contains 'no --shapes was given'; step 3: conforms: true; step 3 exits 0
 
 ---
 
@@ -10042,11 +10036,11 @@ Annotated chapter: [manual/docs/14-coverage-and-gaps.md](manual/docs/14-coverage
 ### C14.03 — holos validate exited 0 on a non-conforming graph, up to 0.21.1
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-03) · [plain edition](../docs/14-coverage-and-gaps.md#holos-validate-exited-0-on-a-non-conforming-graph-fixed-in-0220)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Up to 0.21.1 both of its validators printed `conforms false` and returned exit
 
-**Evidence:** the same as [C11.29 — holos validate: exit 0 whatever it found up to 0.21.1, a gate from 0.22.0](#c11-29), which reproduces it: step 1 output contains 'conforms          false'; step 2 output contains 'conforms          false'; holos 0.34.1: step 5 output contains "'conforms': False", "native, sh:sparql shapes: {'conforms': False", 'SPARQLConstraintComponent'; step 1 exits 1; step 2 exits 1; step 3 exits 1; step 3 output contains 'conforms          false'; step 4 exits 1; step 6 exits 1; step 6 output contains 'conforms          false'; step 7 exits 0
+**Evidence:** the same as [C11.29 — holos validate: exit 0 whatever it found up to 0.21.1, a gate from 0.22.0](#c11-29), which reproduces it: step 1 output contains 'conforms          false'; step 2 output contains 'conforms          false'; holos 0.35.0: step 5 output contains "'conforms': False", "native, sh:sparql shapes: {'conforms': False", 'SPARQLConstraintComponent'; step 1 exits 1; step 2 exits 1; step 3 exits 1; step 3 output contains 'conforms          false'; step 4 exits 1; step 6 exits 1; step 6 output contains 'conforms          false'; step 7 exits 0
 
 ---
 
@@ -10054,7 +10048,7 @@ Annotated chapter: [manual/docs/14-coverage-and-gaps.md](manual/docs/14-coverage
 ### C14.43 — A mandatory OTTR parameter with no column stops the run, from tarka 0.3.1
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-43) · [plain edition](../docs/14-coverage-and-gaps.md#tarka-dropped-instances-it-could-not-build-silently-fixed-in-020-and-031)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The other way to lose every instance went in 0.3.1.**
 
@@ -10108,7 +10102,7 @@ tarka --version
 
 **What is checked:** from 0.3.1: exit 1, the message names the parameter and lists the columns, and no output file is written. Before 0.3.1 there is no such message
 
-**Recorded result:** PASS — tarka 0.34.1: step 1 exits 1; step 1 output contains 'no column for the mandatory parameter id, so every instance would be left out', '(the columns: employee, name, mbox, employee_id, dept, role, skill)'; step 2 output has none of 'renamed.nt'
+**Recorded result:** PASS — tarka 0.35.0: step 1 exits 1; step 1 output contains 'no column for the mandatory parameter id, so every instance would be left out', '(the columns: employee, name, mbox, employee_id, dept, role, skill)'; step 2 output has none of 'renamed.nt'
 
 <details><summary>Output, as recorded</summary>
 
@@ -10122,7 +10116,7 @@ $ python scripts/list_files.py work/C14_43
 [exit 0]
 
 $ tarka --version
-tarka 0.34.1
+tarka 0.35.0
 [exit 0]
 ```
 
@@ -10130,7 +10124,7 @@ tarka 0.34.1
 
 **Sources:**
 
-- [tarka CHANGELOG, 0.3.1](https://github.com/pwin/SemopsSystem/blob/9dbdc4f2223512c57d093033ccbf729349dcd24e/tarka/CHANGELOG.md#L5-L9): “Before, the run went” (quote found, checked 2026-12-09)
+- [tarka CHANGELOG, 0.3.1](https://github.com/pwin/SemopsSystem/blob/9e5d90a929162281ff3679f7185c1867afb83304/tarka/CHANGELOG.md#L5-L9): “Before, the run went” (quote found, checked 2026-12-16)
 
 The CSV is the acme employees file with its `id` column renamed `employee_id`. The CHANGELOG adds that the message names the nearest column when there is one (`floor_area` for `?floorArea`); `employee_id` is not near enough to `id` for that, so the message lists them all.
 
@@ -10140,7 +10134,7 @@ The CSV is the acme employees file with its `id` column renamed `employee_id`. T
 ### C14.04 — tarka dropped instances it could not build, silently, up to 0.1.1
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-04) · [plain edition](../docs/14-coverage-and-gaps.md#tarka-dropped-instances-it-could-not-build-silently-fixed-in-020-and-031)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Up to 0.1.1, an OTTR template whose `ottr:IRI` parameter received a cell tarka
 
@@ -10154,7 +10148,7 @@ The Python half is in C10.12: since 0.2.0 `Mapping.ottr(...).run_csv(...)` reads
 ### C14.05 — docgen reshuffles the page on every run
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-05) · [plain edition](../docs/14-coverage-and-gaps.md#docgen-reshuffles-the-page-on-every-run)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Still open at 0.24.1, re-checked rather than carried forward: three identical runs
 
@@ -10166,7 +10160,7 @@ The Python half is in C10.12: since 0.2.0 `Mapping.ottr(...).run_csv(...)` reads
 ### C14.06 — The reasoner's outcome follows the hash seed
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-06) · [plain edition](../docs/14-coverage-and-gaps.md#the-dl-reasoner-fails-on-some-hash-seeds-not-at-random)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > It is not random, and it is not HermiT.
 
@@ -10303,16 +10297,16 @@ with tempfile.TemporaryDirectory() as tmp:
 
 **What is checked:** ten runs per seed through the suite: seed 5 runs HermiT in at least 9, seed 0 fails in at least 7. The thresholds sit below the recorded tallies on purpose: C14.08 shows the one thing the seed does not control, and where the failure happens
 
-**Recorded result:** PASS — seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 0 of 10, did not run 10; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
+**Recorded result:** PASS — seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 1 of 10, did not run 9; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ python scripts/reasoner_seeds.py work/C14_06 10 0 5
-PYTHONHASHSEED=0: HermiT ran 0 of 10, did not run 10 of 10
+PYTHONHASHSEED=0: HermiT ran 1 of 10, did not run 9 of 10
 PYTHONHASHSEED=5: HermiT ran 10 of 10, did not run 0 of 10
 REA-022 messages seen:
-  10 x  The external DL reasoner ('hermit') could not be run: cannot access local variable 'entity' where it is not associated with a value
+  9 x  The external DL reasoner ('hermit') could not be run: cannot access local variable 'entity' where it is not associated with a value
 [exit 0]
 ```
 
@@ -10324,7 +10318,7 @@ REA-022 messages seen:
 ### C14.07 — SHACL validates the union of the named graphs
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-07) · [plain edition](../docs/14-coverage-and-gaps.md#the-shacl-engine-cannot-scope-validation-to-a-named-graph)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Quad syntaxes parse, and then every named graph and the default graph are merged
 
@@ -10437,7 +10431,7 @@ Options:
 ### C14.08 — Almost: the seed decides most of owlready2's load, and not all of it
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-08) · [plain edition](../docs/14-coverage-and-gaps.md#the-dl-reasoner-fails-on-some-hash-seeds-not-at-random)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > *Almost*, because I had first written "every time", and the evidence for this
 
@@ -10591,10 +10585,10 @@ with tempfile.TemporaryDirectory() as tmp:
 
 ```text
 $ python scripts/load_repeat.py work/C14_08 15
-1. PYTHONHASHSEED=0, fresh temporary directory: loaded 1 of 15, failed 14 of 15
+1. PYTHONHASHSEED=0, fresh temporary directory: loaded 0 of 15, failed 15 of 15
 2. PYTHONHASHSEED=0, fixed path and blank-node labels: loaded 1 of 15, failed 14 of 15
 3. PYTHONHASHSEED=5, fixed path and blank-node labels: loaded 15 of 15, failed 0 of 15
-failures were while building: <http://xmlns.com/foaf/0.1/primaryTopic> (28)
+failures were while building: <http://xmlns.com/foaf/0.1/primaryTopic> (29)
 [exit 0]
 ```
 
@@ -10602,7 +10596,7 @@ failures were while building: <http://xmlns.com/foaf/0.1/primaryTopic> (28)
 
 **Sources:**
 
-- [suite reasoning/backends/external_backend.py: a fresh TemporaryDirectory, loaded by path](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/ontology_suite/reasoning/backends/external_backend.py#L140-L155): “onto = world.get_ontology(str(owl_path)).load()” (quote found, checked 2026-12-09)
+- [suite reasoning/backends/external_backend.py: a fresh TemporaryDirectory, loaded by path](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/ontology_suite/reasoning/backends/external_backend.py#L140-L155): “onto = world.get_ontology(str(owl_path)).load()” (quote found, checked 2026-12-16)
 
 HermiT is never called here: the failure, when it comes, is in loading.
 
@@ -10612,7 +10606,7 @@ HermiT is never called here: the failure, when it comes, is in loading.
 ### C14.09 — Without Java the message is the operating system's
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-09) · [plain edition](../docs/14-coverage-and-gaps.md#the-dl-reasoner-fails-on-some-hash-seeds-not-at-random)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > "cannot find the file specified", so a genuinely missing Java *is*
 
@@ -10666,7 +10660,7 @@ Findings: 2 total (1 Violation, 0 Warning, 1 Info)
 Reports written to: ./work/C14_09/out
   - work/C14_09/out/findings.txt (start here -- what, where, and the source line)
   - work/C14_09/out/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpmdzkzysf -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpp6r65m08 -Y
 [exit 1]
 
 $ python scripts/summarise_findings.py work/C14_09/out/full_results.csv --by focus --check REA-022
@@ -10683,7 +10677,7 @@ total 1: 0 Violation, 0 Warning, 1 Info
 ### C14.39 — REA-020 said inconsistent when only a class was unsatisfiable; fixed in 0.23.0
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-39) · [plain edition](../docs/14-coverage-and-gaps.md#rea-020-said-inconsistent-when-one-class-was-unsatisfiable-fixed-in-0230)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > When HermiT does run on the fixture, suite 0.22.0 reports `REA-020`
 
@@ -10760,7 +10754,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
 **What is checked:** on the fixture HermiT finds the ontology consistent, with Contractor and owl:Nothing unsatisfiable; suite 0.22.0 reports REA-020 as well as REA-021, and 0.23.0 REA-021 alone. On a clean ontology HermiT finds nothing and the suite reports neither
 
-**Recorded result:** PASS — step 1 output contains 'HermiT: consistent', 'owl:Nothing among them: True', 'https://acme.example.org/ns/Contractor'; suite 0.32.0: step 3 output contains 'REA-021'; step 3 output has none of 'REA-020'; step 4 output contains 'HermiT: consistent', 'unsatisfiable classes: none'; step 6 output has none of 'REA-020', 'REA-021', 'REA-022'
+**Recorded result:** PASS — step 1 output contains 'HermiT: consistent', 'owl:Nothing among them: True', 'https://acme.example.org/ns/Contractor'; suite 0.32.2: step 3 output contains 'REA-021'; step 3 output has none of 'REA-020'; step 4 output contains 'HermiT: consistent', 'unsatisfiable classes: none'; step 6 output has none of 'REA-020', 'REA-021', 'REA-022'
 
 <details><summary>Output, as recorded</summary>
 
@@ -10769,7 +10763,7 @@ $ python scripts/hermit_verdict.py fixtures/acme_robotics/acme-org-v1.ttl fixtur
 HermiT: consistent (no OwlReadyInconsistentOntologyError)
 unsatisfiable classes: ['http://www.w3.org/2002/07/owl#Nothing', 'https://acme.example.org/ns/Contractor']
 owl:Nothing among them: True
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmptqj8ieq8 -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpgho89bka -Y
 [exit 0]
 
 $ ontology-quality-suite ontology --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --out-dir work/C14_39/acme --reports minimal
@@ -10777,7 +10771,7 @@ Findings: 2 total (2 Violation, 0 Warning, 0 Info)
 Reports written to: ./work/C14_39/acme
   - work/C14_39/acme/findings.txt (start here -- what, where, and the source line)
   - work/C14_39/acme/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp3u36fjdd -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp7znfs2nh -Y
 [exit 1]
 
 $ python scripts/summarise_findings.py work/C14_39/acme/full_results.csv
@@ -10790,7 +10784,7 @@ $ python scripts/hermit_verdict.py data/reasoner/clean.ttl
 HermiT: consistent (no OwlReadyInconsistentOntologyError)
 unsatisfiable classes: none
 owl:Nothing among them: False
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpbjvmn75_ -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpxjl71ela -Y
 [exit 0]
 
 $ ontology-quality-suite ontology --ontology data/reasoner/clean.ttl --out-dir work/C14_39/clean --reports minimal
@@ -10798,7 +10792,7 @@ Findings: 0 total (0 Violation, 0 Warning, 0 Info)
 Reports written to: ./work/C14_39/clean
   - work/C14_39/clean/findings.txt (start here -- what, where, and the source line)
   - work/C14_39/clean/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpww5fce_e -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp0mtj_6wv -Y
 [exit 0]
 
 $ python scripts/summarise_findings.py work/C14_39/clean/full_results.csv
@@ -10810,10 +10804,10 @@ total 0: 0 Violation, 0 Warning, 0 Info
 
 **Sources:**
 
-- [suite external_backend.py at 0.22.0, the belt-and-braces rule](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/749af3e1be749ace3aab3ea4b492d72b3b21dbde/ontology_suite/reasoning/backends/external_backend.py#L128-L133): “thing_or_nothing = {owlready2.Thing, owlready2.owl.Nothing}” (quote found, checked 2026-12-09)
-- [testing repo detect.py, 03b-unsatisfiable-class, at 6d078a1](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d078a118959760409e13076650c2d62a4f6dc90/detect.py#L115-L128): “forbidden=("REA-001", "CNF-001", "CNF-002"),” (quote found, checked 2026-12-09)
-- [suite commit d7d7a98, the fix](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/d7d7a987cb754221b6c57a5997445628e219851b): “REA-020 said "inconsistent" for a merely unsatisfiable class” (quote found, checked 2026-12-09)
-- [testing repo commit 6cdfb14: 03b now forbids REA-020](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/6cdfb14a3c2857b61dcb32f49f56a4829b0d0664): “Forbid REA-020 where the class is unsatisfiable but the ontology is not” (quote found, checked 2026-12-09)
+- [suite external_backend.py at 0.22.0, the belt-and-braces rule](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/749af3e1be749ace3aab3ea4b492d72b3b21dbde/ontology_suite/reasoning/backends/external_backend.py#L128-L133): “thing_or_nothing = {owlready2.Thing, owlready2.owl.Nothing}” (quote found, checked 2026-12-16)
+- [testing repo detect.py, 03b-unsatisfiable-class, at 6d078a1](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d078a118959760409e13076650c2d62a4f6dc90/detect.py#L115-L128): “forbidden=("REA-001", "CNF-001", "CNF-002"),” (quote found, checked 2026-12-16)
+- [suite commit d7d7a98, the fix](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/d7d7a987cb754221b6c57a5997445628e219851b): “REA-020 said "inconsistent" for a merely unsatisfiable class” (quote found, checked 2026-12-16)
+- [testing repo commit 6cdfb14: 03b now forbids REA-020](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/6cdfb14a3c2857b61dcb32f49f56a4829b0d0664): “Forbid REA-020 where the class is unsatisfiable but the ontology is not” (quote found, checked 2026-12-16)
 
 Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 
@@ -10823,11 +10817,11 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.10 — A mistyped manifest role compared nothing, successfully (fixed in 0.24.0)
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-10) · [plain edition](../docs/14-coverage-and-gaps.md#a-mistyped-manifest-role-compared-nothing-successfully-fixed-in-0240)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > `consistency-remote` accepted any string as a graph's `role` and ignored all but
 
-**Evidence:** the same as [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03), which reproduces it: step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.32.0: step 6 exits 2; suite 0.32.0: the refusal is one line on stderr, with no traceback
+**Evidence:** the same as [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03), which reproduces it: step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.32.2: step 6 exits 2; suite 0.32.2: the refusal is one line on stderr, with no traceback
 
 ---
 
@@ -10835,11 +10829,11 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.11 — --help offers owlrl; asking for it gives a traceback
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-11) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | At 0.22.0, `--help` offers `--inference owlrl` and `both`, and asking for one gives a Python traceback
 
-**Evidence:** the same as [C07.26 — --inference owlrl is refused: a traceback at 0.22.0, a usage error from 0.23.0](#c07-26), which reproduces it: step 1 exits non-zero (2); suite 0.32.0: step 1 output contains "argument --inference: invalid choice: 'owlrl'"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'
+**Evidence:** the same as [C07.26 — --inference owlrl is refused: a traceback at 0.22.0, a usage error from 0.23.0](#c07-26), which reproduces it: step 1 exits non-zero (2); suite 0.32.2: step 1 output contains "argument --inference: invalid choice: 'owlrl'"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'
 
 ---
 
@@ -10847,11 +10841,11 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.12 — --inference is ignored under --engine sparql
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-12) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | At 0.22.0, `--inference` reaches the shapes only
 
-**Evidence:** the same as [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27), which reproduces it: suite 0.32.0: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
+**Evidence:** the same as [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27), which reproduces it: suite 0.32.2: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
 
 ---
 
@@ -10859,7 +10853,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.13 — The near-miss warning listed blank-node identifiers, until 0.24.0
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-13) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | Up to 0.23.0, the `--own-namespace` near-miss warning lists two blank-node identifiers
 
@@ -10871,7 +10865,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.14 — --registry replaces, so @builtin with a house registry is UNMAPPED
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-14) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | `--sparql` composes but `--registry` replaces
 
@@ -10883,7 +10877,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.15 — One contradiction, two LOG-001s, until 0.24.0
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-15) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | Up to 0.23.0, `data` and `run` report one contradiction as two `LOG-001`s
 
@@ -10895,7 +10889,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.16 — The DSL's TypeError and Quad type, up to 0.16.0
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-16) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | Up to 0.16.0, the DSL gives unchecked code an internal `TypeError`
 
@@ -10907,7 +10901,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.17 — triplify drove oxi-gen only, up to 0.28.0; tarka from 0.29.0
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-17) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | Up to 0.28.0, the suite's `triplify` and the extension's *Run Full Triplify* drive `oxi-gen` only
 
@@ -10919,7 +10913,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.18 — consistency and pattern-consistency are report-only by default
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-18) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | `consistency` and `pattern-consistency` exit 0 whatever they find
 
@@ -10931,11 +10925,11 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.19 — The holos CLI and holosdb defaulted to different validators, up to 0.21.1
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-19) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | Up to 0.21.1, the `holos validate` command defaults to the `native` engine and `holosdb`'s
 
-**Evidence:** the same as [C13.10 — Validation and the store: written into it up to 0.21.0, untouched from 0.21.1](#c13-10), which reproduces it: holosdb 0.34.1, holos 0.34.1: step 1 output contains "adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [", "native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [", "'focus': 'http://example.org/a'", "'focus': 'http://example.org/b'", "native, sh:sparql shapes: {'conforms': False"; step 10 output contains '--engine <NAME>          adapted (default) or native'; step 2 output contains 'adapted, three calls on one store: violations [2, 2, 2]', 'native, three calls on one store: violations [2, 2, 2]', 'named graphs after one validate(): []', 'named graphs in the persistent store after reopening: []', 'store.update("DROP GRAPH <urn:holos:python:shapes>") removes them'; step 5 output contains 'results           2'; step 6 output contains 'results           2'; step 7 output has none of 'urn:holos:shapes'; step 9 output contains 'note: <urn:holos:shapes> holds 1 quads', 'DROP GRAPH <urn:holos:shapes>'
+**Evidence:** the same as [C13.10 — Validation and the store: written into it up to 0.21.0, untouched from 0.21.1](#c13-10), which reproduces it: holosdb 0.35.0, holos 0.35.0: step 1 output contains "adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [", "native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [", "'focus': 'http://example.org/a'", "'focus': 'http://example.org/b'", "native, sh:sparql shapes: {'conforms': False"; step 10 output contains '--engine <NAME>          adapted (default) or native'; step 2 output contains 'adapted, three calls on one store: violations [2, 2, 2]', 'native, three calls on one store: violations [2, 2, 2]', 'named graphs after one validate(): []', 'named graphs in the persistent store after reopening: []', 'store.update("DROP GRAPH <urn:holos:python:shapes>") removes them'; step 5 output contains 'results           2'; step 6 output contains 'results           2'; step 7 output has none of 'urn:holos:shapes'; step 9 output contains 'note: <urn:holos:shapes> holds 1 quads', 'DROP GRAPH <urn:holos:shapes>'
 
 ---
 
@@ -10943,11 +10937,11 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.20 — sketch reads every file with the first file's prefixes
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-20) · [plain edition](../docs/14-coverage-and-gaps.md#smaller-ones-all-worth-a-line)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > | At 0.22.0, when two query files bind one prefix differently, `sketch` reads every file
 
-**Evidence:** the same as [C10.29 — The merged sketch and one prefix bound two ways: odd file first](#c10-29), which reproduces it: suite 0.32.0: the warning says each file is read with its own definition; step 2 output contains 'focus=https://acme.example.org/ns#Department'; step 2 output has none of 'ns#Employee'; step 3 output has none of 'ns#hasSkill', 'ns#hasEmployeeId'; three/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee; two/full_results.csv: {'CNF-005': 36, 'TQL-003': 1}; two/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee
+**Evidence:** the same as [C10.29 — The merged sketch and one prefix bound two ways: odd file first](#c10-29), which reproduces it: suite 0.32.2: the warning says each file is read with its own definition; step 2 output contains 'focus=https://acme.example.org/ns#Department'; step 2 output has none of 'ns#Employee'; step 3 output has none of 'ns#hasSkill', 'ns#hasEmployeeId'; three/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee; two/full_results.csv: {'CNF-005': 36, 'TQL-003': 1}; two/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee
 
 ---
 
@@ -10955,7 +10949,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 ### C14.21 — Documentation drift, upstream
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-21) · [plain edition](../docs/14-coverage-and-gaps.md#documentation-drift-upstream)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > None of these changes what a tool does. All of them change what a careful reader
 
@@ -10967,7 +10961,7 @@ ontology-quality-suite checks --help
 
 **What is checked:** at 0.22.0 the suite's --engine help still says 'both' runs pyshacl and 'native' is not a default dependency; from 0.23.0 it says neither
 
-**Recorded result:** PASS — suite 0.32.0: step 1 output has none of 'runs pyshacl', 'not a default dependency'
+**Recorded result:** PASS — suite 0.32.2: step 1 output has none of 'runs pyshacl', 'not a default dependency'
 
 <details><summary>Output, as recorded</summary>
 
@@ -11019,15 +11013,15 @@ options:
 
 **Sources:**
 
-- [suite docs/REPORTS.md says 0.15.0 (see C09.11 for 0.17.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/docs/REPORTS.md#L18): “## What changed in 0.15.0” (quote found, checked 2026-12-09)
-- [suite docs/REASONING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/85799176a68994cf15bdd26cd5aab64dcd68da26/docs/REASONING.md#L121): “Uses `owlready2` (the `reasoner` extra: `uv sync --extra reasoner`)” (quote found, checked 2026-12-09)
-- [suite pyproject.toml at its first commit: owlready2 a base dependency](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/d0ba3679644360c31118295f9ba8738c85111e95/pyproject.toml#L14): “"owlready2>=0.51",” (quote found, checked 2026-12-09)
-- [extension README up to 0.17.4 names Oxigraph](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/d6deaa6cba957f895563066dbc40709297a2cb5f/README.md#L86): “Oxigraph, `shacl-wasm`, and `eyereasoner` are all” (quote found, checked 2026-12-09)
-- [extension README from 0.17.5 to 0.18.0 names HOLOS](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/0c1be110af1175ddc98a354c2010814d39b57902/README.md#L86): “HOLOS (`holos-wasm-node`), `shacl-wasm-node`, and `eyereasoner` are all” (quote found, checked 2026-12-09)
-- [extension README from 0.19.0 names one module](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/a870414cd1ee004dac9e04ac18164fee6680aea4/README.md#L86-L87): “HOLOS, the SHACL engine and the OWL 2 RL closure all come from `semops-wasm-node`” (quote found, checked 2026-12-09)
-- [testing repo README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/README.md#L22): “18 Turtle files in 10 folders” (quote found, checked 2026-12-09)
-- [testing repo README at 7deaf86, before 79c53a2 corrected it](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/7deaf86a523fb313ccf47572df4e7276c779e28e/README.md#L31): “All 16 fixtures pass” (quote found, checked 2026-12-09)
-- [suite commit 5d59713, 'Bump to 0.18.0': main's head until it was fast-forwarded to 0.23.0, as recorded while drafting](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/5d597132779a19dbfb7ccf8891723ca19d49ced3): “Bump to 0.18.0” (quote found, checked 2026-12-09)
+- [suite docs/REPORTS.md says 0.15.0 (see C09.11 for 0.17.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/docs/REPORTS.md#L18): “## What changed in 0.15.0” (quote found, checked 2026-12-16)
+- [suite docs/REASONING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/cad9a81d77a758b33d81c259a2f98b7e0a8a7119/docs/REASONING.md#L121): “Uses `owlready2` (the `reasoner` extra: `uv sync --extra reasoner`)” (quote found, checked 2026-12-16)
+- [suite pyproject.toml at its first commit: owlready2 a base dependency](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/d0ba3679644360c31118295f9ba8738c85111e95/pyproject.toml#L14): “"owlready2>=0.51",” (quote found, checked 2026-12-16)
+- [extension README up to 0.17.4 names Oxigraph](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/d6deaa6cba957f895563066dbc40709297a2cb5f/README.md#L86): “Oxigraph, `shacl-wasm`, and `eyereasoner` are all” (quote found, checked 2026-12-16)
+- [extension README from 0.17.5 to 0.18.0 names HOLOS](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/0c1be110af1175ddc98a354c2010814d39b57902/README.md#L86): “HOLOS (`holos-wasm-node`), `shacl-wasm-node`, and `eyereasoner` are all” (quote found, checked 2026-12-16)
+- [extension README from 0.19.0 names one module](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/3aae6818bb7358bafce8da28c63359e402050ecc/README.md#L86-L87): “HOLOS, the SHACL engine and the OWL 2 RL closure all come from `semops-wasm-node`” (quote found, checked 2026-12-16)
+- [testing repo README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/README.md#L22): “18 Turtle files in 10 folders” (quote found, checked 2026-12-16)
+- [testing repo README at 7deaf86, before 79c53a2 corrected it](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/7deaf86a523fb313ccf47572df4e7276c779e28e/README.md#L31): “All 16 fixtures pass” (quote found, checked 2026-12-16)
+- [suite commit 5d59713, 'Bump to 0.18.0': main's head until it was fast-forwarded to 0.23.0, as recorded while drafting](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/5d597132779a19dbfb7ccf8891723ca19d49ced3): “Bump to 0.18.0” (quote found, checked 2026-12-16)
 
 The testing repository's `ontologies/` holds 14 folders and 25 Turtle files at 6cdfb14; its detect.py declares 17 fixtures (C09.19); both counts are the same at 31bda0d. The suite retired `develop` on 23 October, and `main` is its default branch again.
 
@@ -11054,7 +11048,7 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 ### C14.23 — Closed: the engines are the toolchain's own
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-23) · [plain edition](../docs/14-coverage-and-gaps.md#gaps-and-rough-edges-that-have-closed)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The engines are the toolchain's own.**
 
@@ -11066,7 +11060,7 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 ### C14.24 — Closed: messages on blank nodes
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-24) · [plain edition](../docs/14-coverage-and-gaps.md#gaps-and-rough-edges-that-have-closed)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Messages on blank nodes.**
 
@@ -11078,7 +11072,7 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 ### C14.25 — Closed: findings say where they are
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-25) · [plain edition](../docs/14-coverage-and-gaps.md#gaps-and-rough-edges-that-have-closed)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Findings say where they are.**
 
@@ -11090,7 +11084,7 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 ### C14.26 — Closed: house rules compose with the built-ins
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-26) · [plain edition](../docs/14-coverage-and-gaps.md#gaps-and-rough-edges-that-have-closed)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **House rules compose with the built-ins.**
 
@@ -11108,11 +11102,11 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 
 **Sources:**
 
-- [suite commit cd72df1: language-tagged literals, and per-row entities](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cd72df19132e76cb91d3f775943c054d3a1e617a): “Both found by the sibling fixture repo” (quote found, checked 2026-12-09)
-- [suite commit 9defc24: the namespace legend](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/9defc24d331866420b6532f407612ed35089d834) (exists, checked 2026-12-09)
-- [testing repo CT-01 README: the legend's false finding, until suite 0.20.0](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/CT-01-iri-template-drift/README.md#L50-L52): “It held one entry until suite 0.20.0.” (quote found, checked 2026-12-09)
-- [suite commit def9038: the default namespace](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/def9038a8d43cfcf421c0c04b90ee0e400cd8df1): “Found while building an isolated fixture for CT-3” (quote found, checked 2026-12-09)
-- [suite commit cae9ef2: --sparql replacing the built-ins](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cae9ef21cf33ceb8eba33ef94da66b32bf810ded): “Found in exactly that state: the separate testing repo's CI gate config” (quote found, checked 2026-12-09)
+- [suite commit cd72df1: language-tagged literals, and per-row entities](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cd72df19132e76cb91d3f775943c054d3a1e617a): “Both found by the sibling fixture repo” (quote found, checked 2026-12-16)
+- [suite commit 9defc24: the namespace legend](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/9defc24d331866420b6532f407612ed35089d834) (exists, checked 2026-12-16)
+- [testing repo CT-01 README: the legend's false finding, until suite 0.20.0](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/05ec27d13c2018c8427eb8cfe5a98474ee522789/experiments/SpecificTests/CT-01-iri-template-drift/README.md#L50-L52): “It held one entry until suite 0.20.0.” (quote found, checked 2026-12-16)
+- [suite commit def9038: the default namespace](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/def9038a8d43cfcf421c0c04b90ee0e400cd8df1): “Found while building an isolated fixture for CT-3” (quote found, checked 2026-12-16)
+- [suite commit cae9ef2: --sparql replacing the built-ins](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cae9ef21cf33ceb8eba33ef94da66b32bf810ded): “Found in exactly that state: the separate testing repo's CI gate config” (quote found, checked 2026-12-16)
 
 ---
 
@@ -11120,7 +11114,7 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 ### C14.28 — Closed: sh:conforms follows the specification
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-28) · [plain edition](../docs/14-coverage-and-gaps.md#gaps-and-rough-edges-that-have-closed)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **`sh:conforms` means what the specification says**, from engine 0.3.0, and the
 
@@ -11144,11 +11138,11 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 ### C14.40 — Closed: HOLOS validation leaves the store as it found it, from 0.21.1
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-40) · [plain edition](../docs/14-coverage-and-gaps.md#gaps-and-rough-edges-that-have-closed)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **HOLOS validation leaves the store as it found it**, from 0.21.1.
 
-**Evidence:** the same as [C13.10 — Validation and the store: written into it up to 0.21.0, untouched from 0.21.1](#c13-10), which reproduces it: holosdb 0.34.1, holos 0.34.1: step 1 output contains "adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [", "native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [", "'focus': 'http://example.org/a'", "'focus': 'http://example.org/b'", "native, sh:sparql shapes: {'conforms': False"; step 10 output contains '--engine <NAME>          adapted (default) or native'; step 2 output contains 'adapted, three calls on one store: violations [2, 2, 2]', 'native, three calls on one store: violations [2, 2, 2]', 'named graphs after one validate(): []', 'named graphs in the persistent store after reopening: []', 'store.update("DROP GRAPH <urn:holos:python:shapes>") removes them'; step 5 output contains 'results           2'; step 6 output contains 'results           2'; step 7 output has none of 'urn:holos:shapes'; step 9 output contains 'note: <urn:holos:shapes> holds 1 quads', 'DROP GRAPH <urn:holos:shapes>'
+**Evidence:** the same as [C13.10 — Validation and the store: written into it up to 0.21.0, untouched from 0.21.1](#c13-10), which reproduces it: holosdb 0.35.0, holos 0.35.0: step 1 output contains "adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [", "native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [", "'focus': 'http://example.org/a'", "'focus': 'http://example.org/b'", "native, sh:sparql shapes: {'conforms': False"; step 10 output contains '--engine <NAME>          adapted (default) or native'; step 2 output contains 'adapted, three calls on one store: violations [2, 2, 2]', 'native, three calls on one store: violations [2, 2, 2]', 'named graphs after one validate(): []', 'named graphs in the persistent store after reopening: []', 'store.update("DROP GRAPH <urn:holos:python:shapes>") removes them'; step 5 output contains 'results           2'; step 6 output contains 'results           2'; step 7 output has none of 'urn:holos:shapes'; step 9 output contains 'note: <urn:holos:shapes> holds 1 quads', 'DROP GRAPH <urn:holos:shapes>'
 
 ---
 
@@ -11156,11 +11150,11 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 ### C14.41 — Closed: three suite defects this edition found, fixed in 0.23.0
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-41) · [plain edition](../docs/14-coverage-and-gaps.md#gaps-and-rough-edges-that-have-closed)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Three suite defects this edition found are fixed in 0.23.0**
 
-**Evidence:** the same as [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27), which reproduces it: suite 0.32.0: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
+**Evidence:** the same as [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27), which reproduces it: suite 0.32.2: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
 
 The other two are C14.39 (REA-020) and C10.29 and C10.30 (sketch).
 
@@ -11170,11 +11164,11 @@ The other two are C14.39 (REA-020) and C10.29 and C10.30 (sketch).
 ### C14.42 — Closed: gates that could not fail, and the DSL's two rough edges
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-42) · [plain edition](../docs/14-coverage-and-gaps.md#gaps-and-rough-edges-that-have-closed)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Gates that could not fail, now can**: the `shacl` CLI refuses to validate
 
-**Evidence:** the same as [C11.29 — holos validate: exit 0 whatever it found up to 0.21.1, a gate from 0.22.0](#c11-29), which reproduces it: step 1 output contains 'conforms          false'; step 2 output contains 'conforms          false'; holos 0.34.1: step 5 output contains "'conforms': False", "native, sh:sparql shapes: {'conforms': False", 'SPARQLConstraintComponent'; step 1 exits 1; step 2 exits 1; step 3 exits 1; step 3 output contains 'conforms          false'; step 4 exits 1; step 6 exits 1; step 6 output contains 'conforms          false'; step 7 exits 0
+**Evidence:** the same as [C11.29 — holos validate: exit 0 whatever it found up to 0.21.1, a gate from 0.22.0](#c11-29), which reproduces it: step 1 output contains 'conforms          false'; step 2 output contains 'conforms          false'; holos 0.35.0: step 5 output contains "'conforms': False", "native, sh:sparql shapes: {'conforms': False", 'SPARQLConstraintComponent'; step 1 exits 1; step 2 exits 1; step 3 exits 1; step 3 output contains 'conforms          false'; step 4 exits 1; step 6 exits 1; step 6 output contains 'conforms          false'; step 7 exits 0
 
 The shacl CLI's refusal is C11.07; the DSL's two fixes are C08.15 and C08.16.
 
@@ -11184,7 +11178,7 @@ The shacl CLI's refusal is C11.07; the DSL's two fixes are C08.15 and C08.16.
 ### C14.30 — Early, but real: policy, rules, a triplifier
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-30) · [plain edition](../docs/14-coverage-and-gaps.md#gaps-and-rough-edges-that-have-closed)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Early, but real:** read access policy at the index scan, with classification,
 
@@ -11196,7 +11190,7 @@ The shacl CLI's refusal is C11.07; the DSL's two fixes are C08.15 and C08.16.
 ### C14.31 — Wrong: the migration annotation's direction
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-31) · [plain edition](../docs/14-coverage-and-gaps.md#things-this-manual-had-wrong)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The migration annotation's direction.** Every earlier edition said rename
 
@@ -11208,7 +11202,7 @@ The shacl CLI's refusal is C11.07; the DSL's two fixes are C08.15 and C08.16.
 ### C14.32 — Wrong: REA-022 as the tell in a scoped run
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-32) · [plain edition](../docs/14-coverage-and-gaps.md#things-this-manual-had-wrong)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **`REA-022` as the reasoner's tell in a scoped run.**
 
@@ -11220,11 +11214,11 @@ The shacl CLI's refusal is C11.07; the DSL's two fixes are C08.15 and C08.16.
 ### C14.33 — Wrong: the reasoner as flaky
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-33) · [plain edition](../docs/14-coverage-and-gaps.md#things-this-manual-had-wrong)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The reasoner as "flaky".**
 
-**Evidence:** the same as [C14.06 — The reasoner's outcome follows the hash seed](#c14-06), which reproduces it: seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 0 of 10, did not run 10; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
+**Evidence:** the same as [C14.06 — The reasoner's outcome follows the hash seed](#c14-06), which reproduces it: seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 1 of 10, did not run 9; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
 
 ---
 
@@ -11232,11 +11226,11 @@ The shacl CLI's refusal is C11.07; the DSL's two fixes are C08.15 and C08.16.
 ### C14.34 — Wrong: the reasoner as an optional extra
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-34) · [plain edition](../docs/14-coverage-and-gaps.md#things-this-manual-had-wrong)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **The reasoner as an "optional extra".**
 
-**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.34.1/n    commands installed: semops', 'shacl 0.34.1/n    commands installed: none (library only)', 'tarka-rdf 0.34.1/n    commands installed: none (library only)', 'holosdb 0.34.1/n    commands installed: none (library only)'; suite 0.32.0: step 1 output contains 'semops-system<0.35,>=0.34.1'
+**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.35.0/n    commands installed: semops', 'shacl 0.35.0/n    commands installed: none (library only)', 'tarka-rdf 0.35.0/n    commands installed: none (library only)', 'holosdb 0.35.0/n    commands installed: none (library only)'; suite 0.32.2: step 1 output contains 'semops-system<0.36,>=0.35.0'
 
 ---
 
@@ -11250,7 +11244,7 @@ The shacl CLI's refusal is C11.07; the DSL's two fixes are C08.15 and C08.16.
 
 **Sources:**
 
-- [the previous edition's Chapter 8](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/08-model-and-validate.md#L326): “close to 300 findings” (quote found, checked 2026-12-09)
+- [the previous edition's Chapter 8](https://github.com/pwin/SemOpsManual/blob/fc6de6da90d54a57bbbd2163ebc5b5dfe246ec40/docs/08-model-and-validate.md#L326): “close to 300 findings” (quote found, checked 2026-12-16)
 
 Today's figures are reproduced in C09.02 (479), C09.04 (23) and C07.22 (22 or 23).
 
@@ -11260,7 +11254,7 @@ Today's figures are reproduced in C09.02 (479), C09.04 (23) and C07.22 (22 or 23
 ### C14.36 — Wrong: where a CONCAT-built IRI goes
 
 **In the manual:** [Chapter 14, at the claim](manual/docs/14-coverage-and-gaps.md#ev-c14-36) · [plain edition](../docs/14-coverage-and-gaps.md#things-this-manual-had-wrong)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Where a `CONCAT`-built IRI goes.**
 
@@ -11301,7 +11295,7 @@ Annotated chapter: [manual/docs/15-adoption-roadmap.md](manual/docs/15-adoption-
 ### C15.01 — 479 unscoped, 23 scoped, four false with --exclude-imports
 
 **In the manual:** [Chapter 15, at the claim](manual/docs/15-adoption-roadmap.md#ev-c15-01) · [plain edition](../docs/15-adoption-roadmap.md#week-2--scope-the-registry-then-add-it)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > **Do not skip `--own-namespace`.** Unscoped, the fixture in this manual produces 479
 
@@ -11315,7 +11309,7 @@ Annotated chapter: [manual/docs/15-adoption-roadmap.md](manual/docs/15-adoption-
 ### C15.02 — --output-data is not optional
 
 **In the manual:** [Chapter 15, at the claim](manual/docs/15-adoption-roadmap.md#ev-c15-02) · [plain edition](../docs/15-adoption-roadmap.md#week-3--the-pipeline-stages)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Two things are not optional in practice. `--output-data` is one: without it,
 
@@ -11327,7 +11321,7 @@ Annotated chapter: [manual/docs/15-adoption-roadmap.md](manual/docs/15-adoption-
 ### C15.03 — PYTHONHASHSEED for docgen
 
 **In the manual:** [Chapter 15, at the claim](manual/docs/15-adoption-roadmap.md#ev-c15-03) · [plain edition](../docs/15-adoption-roadmap.md#week-4--documentation-and-artefacts)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > Publish it. The `PYTHONHASHSEED` is a workaround, not decoration. Without it
 
@@ -11344,7 +11338,7 @@ Annotated chapter: [manual/docs/diagram-style.md](manual/docs/diagram-style.md) 
 ### CA.01 — All six fills clear 12:1 against the text colour
 
 **In the manual:** [Appendix A, at the claim](manual/docs/diagram-style.md#ev-ca-01) · [plain edition](../docs/diagram-style.md#a6-accessibility)  
-**Kind:** Reproduced here · **Result:** **PASS** (2026-12-09)
+**Kind:** Reproduced here · **Result:** **PASS** (2026-12-16)
 
 > - Palette contrast: all six fills carry the `#14243A` text colour at a contrast
 

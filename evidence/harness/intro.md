@@ -54,8 +54,8 @@ are recorded but never asserted.
 
 **Which versions.** The packages are installed as a reader would install them,
 from PyPI and npm, not from any repository's lock file. Here that comes to the
-same thing: semops-system resolves to 0.34.1, which the suite's own 0.32.0
-release locks and whose WebAssembly build the 0.19.1 extension bundles (C07.04,
+same thing: semops-system resolves to 0.35.0, which the suite's own 0.32.2
+release locks and whose WebAssembly build the 0.19.2 extension bundles (C07.04,
 C07.33).
 The lock held holosdb 0.15.0 at 0.22.0 (C07.17), which is why it is not what this
 reads. Where a release changed what a claim should see, the claim checks the
@@ -84,12 +84,12 @@ free on 127.0.0.1, where the live-store claims start `holos-server`.
   seed 5, which ran in every recorded attempt.
 - `EVIDENCE_TESTING_REPO`, set to a checkout of the
   [testing repository](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing)
-  at `31bda0d`, lets C09.15 and C09.16 run its test suite and competency board.
+  at `2733ea9`, lets C09.15 and C09.16 run its test suite and competency board.
   Use a clone you do not mind it writing into: both rewrite generated files. That
   repository installs the suite from a sibling checkout,
-  `../consolidated_ontology_suite_python` (at `v0.25.0` for the recorded run), and
-  its competency tests triplify with oxi-gen, which the suite finds through
-  `ONTOLOGY_SUITE_OXI_GEN_BIN`. If the clone lives in a temporary folder, make it
+  `../consolidated_ontology_suite_python` (at `v0.32.2` for the recorded run). Its
+  competency tests used to triplify with oxi-gen; since the suite's 0.29.0
+  `triplify` runs tarka, and they need nothing more. If the clone lives in a temporary folder, make it
   with `git clone --no-local`: a local clone hardlinks the object files, which
   keep their old dates, and a temp-folder cleaner will take them.
 - `EVIDENCE_REPOS`, the folder holding local clones of the six repositories
