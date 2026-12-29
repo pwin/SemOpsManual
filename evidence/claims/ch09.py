@@ -233,8 +233,8 @@ CLAIMS = [
           needs=["testing-repo"],
           notes="Set EVIDENCE_TESTING_REPO to a clone of the testing repository at "
                 f"[5f5ec42]({commit('testing', '5f5ec42fc6403eada33b898596b7ffd8347956ac')}). It installs the suite "
-                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.32.3 here), and the run "
-                "resolved semops-system 0.36.0 from the testing repository's own lock. The competency tests no "
+                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.33.0 here), and the run "
+                "resolved semops-system 0.37.2 from the testing repository's own lock. The competency tests no "
                 "longer need oxi-gen: the suite's `triplify` has run tarka since 0.29.0, and this run had no oxi-gen "
                 "installed. On 16 December, at 2733ea9 with suite 0.32.2 and semops-system 0.35.0, it was 166 passed, "
                 "10 skipped too. On 18 November, at 05ec27d with suite 0.28.0, holosdb 0.26.4 and shacl 0.3.8, it was "

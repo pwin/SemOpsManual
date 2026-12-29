@@ -19,16 +19,16 @@ HOLOS_URL = f"http://127.0.0.1:{HOLOS_PORT}"
 
 _GH = "https://github.com/pwin"
 REPOS = {
-    "suite": (f"{_GH}/consolidated-ontology-quality-suite-python", "36b6bee00227b40a5093a43050da41f847ae44a3"),   # v0.32.3
-    "webapp": (f"{_GH}/consolidated-ontology-quality-suite-webapp", "2b6c10a3fb027c892d9393cd3e527394dcc215ba"),   # v0.19.3
+    "suite": (f"{_GH}/consolidated-ontology-quality-suite-python", "6b46f366e4f7e2083e0c3e04834cad5da67d3c3a"),   # v0.33.0
+    "webapp": (f"{_GH}/consolidated-ontology-quality-suite-webapp", "565abb39c29a3f13c8fcacca3ade8421103bf269"),   # v0.19.5
     "shacl": (f"{_GH}/SHACL_Engine", "75cdb434220305a19ba922776768de04fb8ed13d"),   # v0.3.9
     "holos": (f"{_GH}/triplestore", "1034260144088cac1b96678f37679a44b1f50f9d"),   # v0.27.0
     "tarka": (f"{_GH}/tarka", "0cecf53b06d2c95a840b8aa6f4087f44e81a06da"),   # v0.3.1
-    "testing": (f"{_GH}/consolidated-ontology-quality-suite-python-testing", "05ec27d13c2018c8427eb8cfe5a98474ee522789"),
+    "testing": (f"{_GH}/consolidated-ontology-quality-suite-python-testing", "31eeadb4475cef7be36879d7fb3572d211ff5056"),
     # The engines' code now lives in one workspace, each under its own folder. Their old
     # repositories are archived, so commit() links into them still resolve, but a file
     # quoted as the engine's current documentation is quoted from here.
-    "semops": (f"{_GH}/SemopsSystem", "713b649a077bff4b8591a77ef197ae8b2a8e2a5c"),   # v0.36.0
+    "semops": (f"{_GH}/SemopsSystem", "be223fa1bcd933e75d0fc013a94d5782e1ac20d2"),   # v0.37.2
     "manual": (f"{_GH}/SemOpsManual", ""),
 }
 

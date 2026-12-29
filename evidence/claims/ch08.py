@@ -28,7 +28,8 @@ def _log001_message(csv_rel):
 
 
 def _semops_reasoning(csv_rel):
-    """semops check's reasoning findings on the fixture: the Violations HermiT gives, REA-022, no REA-020."""
+    """semops check's reasoning findings on the fixture: the Violations HermiT gives, and no REA-020 or
+    REA-022: on the fixture alone semops's own reasoning leaves nothing undecided (from 0.37.2)."""
     def check(r):
         rs = rows(r.file(csv_rel))
         violations = sorted(x["check_id"] for x in rs if x["severity"] == "Violation")
@@ -41,8 +42,7 @@ def _semops_reasoning(csv_rel):
                and "Found by OWL 2 EL classification" in rea021[0]["message"],
                "REA-021 is on acme:Contractor, found by OWL 2 EL classification",
                f"REA-021 rows: {[(x['focus_node'], x['message'][:100]) for x in rea021]}"),
-            ok(len(rea022) == 1 and "semops has no full OWL 2 DL reasoner" in rea022[0]["message"],
-               "REA-022 says semops has no full OWL 2 DL reasoner",
+            ok(not rea022, "no REA-022: nothing is left undecided",
                f"REA-022 rows: {[x['message'][:120] for x in rea022]}"),
             ok(not any(x["check_id"] == "REA-020" for x in rs), "no REA-020", "REA-020 is reported"))
     return check
@@ -106,8 +106,8 @@ CLAIMS = [
     Claim("C08.01", "Outline prompts resolve restriction names since 0.14.0", "08",
           (F, "Since 0.14.0 a restriction typed into those prompts resolves its names"), "source",
           sources=[src("extension CHANGELOG, 0.16.0: MAL-003, and Local Checks no longer fails on one",
-                       file("webapp", "CHANGELOG.md", "645-646"), "The statements that use a relative IRI are now reported"),
-                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "783"),
+                       file("webapp", "CHANGELOG.md", "671-672"), "The statements that use a relative IRI are now reported"),
+                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "809"),
                        "search it for the regular expression `<[^:>]+>`"),
                    src("extension commit d480ace (first released in v0.14.0)",
                        commit("webapp", "d480ace5adc99616ca36ca563af8feb3cb2fb99d"))]),
@@ -122,7 +122,7 @@ CLAIMS = [
                        "MDL-002: ex:Veterinarian owl:equivalentClass ex:AnimalDoctor"),
                    src("extension src/checks/malformed.ts (0.16.0)", file("webapp", "src/checks/malformed.ts", "10-15"),
                        "MAL-001: a qualified cardinality written with owl:cardinality (or min/max) beside owl:onClass."),
-                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "652"),
+                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "678"),
                        "this extension's own rather than the registry's")],
           notes="Neither family is in the shared registry.json, which is why the CLI cannot produce them."),
 
@@ -167,13 +167,13 @@ CLAIMS = [
 
     Claim("C08.08", "Blank nodes cross the repair boundary as skolem IRIs", "08",
           (F, "**It nearly renamed every blank node in the file.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "911"),
+          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "937"),
                        "Blank nodes now cross the boundary as IRIs and come back as blank nodes"),
                    src("extension commit e4583b9", commit("webapp", "e4583b9a9d47f678bba2e5efaba7b7d0b21ca504"))]),
 
     Claim("C08.09", "A literal's base direction survives a repair since 0.13.12", "08",
           (F, "**It dropped a literal's base direction.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "867"),
+          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "893"),
                        "datatype from `rdf:dirLangString` to `rdf:langString` in the user's own file"),
                    src("extension commit e3364fc (first released in v0.13.12)",
                        commit("webapp", "e3364fc5bf6b7a7c5028d5e868b5b3c12164ae2c"))]),
@@ -183,11 +183,11 @@ CLAIMS = [
           sources=[src("extension commit 71981b4 (first released in v0.13.5)",
                        commit("webapp", "71981b41283528abbd6fa509a2ffa8c3bd231270"),
                        "Stop reading CURIEs out of comments"),
-                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1036"), "a line whose *first* non-space character was `#`")]),
+                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1062"), "a line whose *first* non-space character was `#`")]),
 
     Claim("C08.11", "The unresolved-import warning names where it looked", "08",
           (F, "It now names the directory it searched and how"), "source",
-          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1086"),
+          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1112"),
                        "It now names the directory it searched and how many ontology files it found")]),
 
     Claim("C08.12", "The DSL script type-checks and builds against the npm package", "08",
@@ -294,16 +294,20 @@ CLAIMS = [
           (F, "**Or reason without Java.**"), "run",
           claim="From SemOps System 0.36.0, `semops check` reports the two Violations the suite gives with HermiT "
                 "running, LOG-001 and REA-021 on acme:Contractor, under the hash seed that stops HermiT and with no "
-                "Java at all; REA-022 says what its own reasoning left undecided.",
+                "Java at all. From 0.37.2 its own reasoning leaves nothing undecided on the fixture alone, so there "
+                "is no REA-022.",
           scripts=["scripts/without_java.py"],
           steps=[Step(f"python scripts/without_java.py semops check {V1} --format csv --fail-on never "
                       f"--out {{work}}/semops.csv", env={"PYTHONHASHSEED": "0"}),
                  Step("python scripts/summarise_findings.py {work}/semops.csv")],
           check=checks(has(0, "java on PATH now: none"), _semops_reasoning("semops.csv")),
           checks="with Java hidden, the Violations are LOG-001 and REA-021, REA-021 on acme:Contractor and found by "
-                 "OWL 2 EL classification; REA-022 says semops has no full OWL 2 DL reasoner; there is no REA-020",
+                 "OWL 2 EL classification; there is no REA-020, and no REA-022",
           notes="semops is a Rust binary, so PYTHONHASHSEED cannot reach it. Seed 0 is set to match C08.17, the "
-                "suite's run without HermiT; C08.19 is the suite's run with it, which gives the same two Violations."),
+                "suite's run without HermiT; C08.19 is the suite's run with it, which gives the same two Violations. "
+                "0.36.0 also reported REA-022 here, for the fixture's data ranges, which no class restricts and which "
+                "cannot hide an unsatisfiable class (SemopsSystem#159). With the two imported vocabularies, 43 "
+                "axioms are outside OWL 2 EL (C08.36), and semops check reports REA-022 for them."),
 
     Claim("C08.36", "semops classify: acme:Contractor unsatisfiable, the ontology consistent, and possibly incomplete", "08",
           (F, "`REA-021` comes from OWL 2 EL classification"), "run",
@@ -438,7 +442,7 @@ CLAIMS = [
           checks="the script type-checks and builds; CarPart's restriction is on an anonymous [ owl:inverseOf "
                  "car:hasPart ], with Car as the filler, and no named inverse property is minted",
           needs=["node"],
-          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "666"),
+          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "692"),
                        "Manchester's `inverse p some C`, written as OWL 2 does with `[ owl:inverseOf p ]`")]),
 
     Claim("C08.33", "How the editor behaviour was established", "08",

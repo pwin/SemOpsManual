@@ -160,29 +160,6 @@ would be left out (the columns: employee, name, mbox, employee_id, dept, role, s
 
 A missing column for an optional parameter is a warning.
 
-### `docgen` reshuffles the page on every run
-
-Still open at 0.24.1, re-checked rather than carried forward: three identical runs
-produce three different files. The *content* is canonical; the **order** of every
-top-level list varies per run.
-
-**The cause is one level below `docgen`.** The parser is an adapter over rdflib;
-rdflib's in-memory store holds triples in a **`set`**, set iteration follows
-element hashes, rdflib's terms subclass `str`, and Python randomises string
-hashing per process. Everything downstream faithfully preserves that arbitrary
-order. The suite's move to holosdb changed who *evaluates* and left rdflib
-*parsing*, so it did not touch this.
-
-It reaches the rendered page, not just the JSON, so **two readers of the same
-ontology on the same commit are handed the terms in a different sequence.** For
-the artefact [Chapter 2](02-people-and-cognition.md) nominates as the answer to the
-priesthood problem, a random reading order is a poor property.
-
-*Workaround:* `PYTHONHASHSEED=0`, re-verified: two runs, one hash. *Suggested
-improvement:* sort on the way out, by each subject's offset in the source, which
-the extractor already computes, giving **document order**. Reported upstream as
-[issue #3](https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/3),
-still open, with no comments yet ([Ch. 13](13-operate-and-consume.md)).
 
 ### The DL reasoner fails on some hash seeds, not at random
 
@@ -204,7 +181,7 @@ message starts with "metaclass conflict", and otherwise drops it, leaving a vari
 unassigned. Hence `'entity'`.
 
 The order comes from iterating a `set`, which follows Python's per-process string
-hashing: the same cause as `docgen`'s reshuffled pages, one entry down. So the
+hashing: the same cause `docgen`'s reshuffled pages had until suite 0.33.0. So the
 outcome is set, almost entirely, by `PYTHONHASHSEED`. On this fixture seed 5 ran
 HermiT in ten runs out of ten, and seed 0 failed in eighteen of twenty.
 
@@ -222,7 +199,7 @@ specified", so a genuinely missing Java *is* distinguishable from this.
 
 *Mitigation:* set `PYTHONHASHSEED` for the whole CI job. That doesn't make HermiT
 work, but it turns a coin someone tosses for you on every push into one that lands
-the same way nine times in ten, and it pins `docgen` completely. Have the job
+the same way nine times in ten. Have the job
 record which verdict it got, `REA-021` or `REA-022`, rather than assume one.
 *Suggested improvements:* in owlready2, handle or re-raise the `TypeError` rather
 than drop it, which is the real fix, since a load that cannot fail cannot fail at
@@ -328,8 +305,10 @@ believes, which is how I came to carry one false claim for two months
   retired `develop` on 23 October, and its links in this manual now go to `main`.
 - SemOps System's `shacl --help` says `--inference owl-rl` is in the `semops`
   binary "and not in the standalone `shacl` one, which does not link HOLOS". The
-  `shacl` command from the 0.36.0 release takes it all the same, and computes
-  the closure ([Ch. 11](11-rules-and-inference.md) §11.7).
+  `shacl` command from the 0.36.0 release took it all the same, because it was
+  built with `semops` and shared its features. Corrected in 0.37.0, which builds
+  `shacl` on its own: it takes `none` or `rdfs`, as the help says
+  ([Ch. 11](11-rules-and-inference.md) §11.7).
 
 ---
 
@@ -372,6 +351,16 @@ reports the same findings as the old rdflib-and-pyshacl baseline, and on this
 manual's fixture every count in [Chapter 9](09-continuous-integration.md) came out
 unchanged. Third-party engines stay as test-time witnesses
 ([Ch. 7](07-the-toolchain.md) §7.1).
+
+**`docgen`'s page order.** Up to suite 0.32, three identical runs gave three
+different files. The *content* was canonical, but the order of every top-level list
+varied per run, because the parser was an adapter over rdflib, whose in-memory
+store holds triples in a `set`, and Python randomises string hashing per process.
+Two readers of the same ontology on the same commit were handed the terms in a
+different sequence. Reported as
+[issue #3](https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/3),
+it is fixed in suite 0.33.0, which reads through SemOps System's parser in document
+order: three runs, one page ([Ch. 13](13-operate-and-consume.md)).
 
 **Messages on blank nodes.** `STY-003` and `EFF-001` built messages out of blank-node
 labels, which rdflib rendered as gibberish and conformant engines dropped

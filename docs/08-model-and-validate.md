@@ -449,7 +449,8 @@ The locator declines rather than guessing. Hold on to that; it matters again in
 OWL 2 itself, and SemOps System's `semops check` runs the registry's reasoning
 checks from that rather than from HermiT. Run on the fixture under seed 0, with
 Java hidden as well, it gives the two Violations the suite gives when HermiT
-runs, and no `REA-020`:
+runs, no `REA-020`, and, from 0.37.2, no `REA-022`: on the fixture alone its own
+reasoning leaves nothing undecided.
 
 ```bash
 semops check fixtures/acme_robotics/acme-org-v1.ttl --format csv --out semops.csv
@@ -459,7 +460,6 @@ semops check fixtures/acme_robotics/acme-org-v1.ttl --format csv --out semops.cs
 |---|---|---|
 | `LOG-001` | **Violation** | `acme:Contractor` is disjoint with its own superclass, as above |
 | `REA-021` | **Violation** | `acme:Contractor` is unsatisfiable, found by OWL 2 EL classification |
-| `REA-022` | Info | semops has no full OWL 2 DL reasoner, and its own reasoning left undecided whether any other class is unsatisfiable |
 
 `REA-021` comes from OWL 2 EL classification, which `semops classify` gives on
 its own. `semops` reads the files it is given and follows no `owl:imports`, so
@@ -475,7 +475,10 @@ unsatisfiable: <https://acme.example.org/ns/Contractor>
 
 "Possibly incomplete" is the line to read. What `classify` reports always
 follows from the axioms, but outside OWL 2 EL it can miss things, and it says so
-rather than passing silence off as a clean result. That is why `REA-022` stays.
+rather than passing silence off as a clean result. That is why `semops check`
+reports `REA-022` when the two vocabularies are checked with the fixture, and not
+on the fixture alone. (0.36.0 reported one on the fixture too, for data ranges
+that no class restricts, which cannot hide an unsatisfiable class.)
 `--fail-on-unsatisfiable` makes `classify` a gate.
 
 `semops bounds` answers the other question, whether the ontology is consistent

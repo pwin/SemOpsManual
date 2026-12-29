@@ -39,19 +39,11 @@ GRAPHS = "SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } ORDER BY ?g"
 DOCGEN = f"{SUITE} docgen --ontology {V1} --ref {ORG} --ref {FOAF}"
 
 
-def _distinct_hashes(at_least):
-    """The first three lines of the hash listing are the unpinned runs."""
-    def check(r):
-        hashes = {line.split()[0] for line in r[-1].stdout.splitlines()[:3]}
-        return ok(len(hashes) >= at_least, f"three unpinned runs gave {len(hashes)} different pages",
-                  f"three unpinned runs gave only {len(hashes)} distinct page(s)")
-    return check
-
-
-def _pinned_equal(r):
-    lines = r[-1].stdout.splitlines()
-    a, b = lines[3].split()[0], lines[4].split()[0]
-    return ok(a == b, "two runs with PYTHONHASHSEED=0 gave the same page", f"pinned runs differ: {a} vs {b}")
+def _one_page(r):
+    """Every run, pinned or not, gave the same page."""
+    hashes = {line.split()[0] for line in r[-1].stdout.splitlines()[:5]}
+    return ok(len(hashes) == 1, "five runs, three of them unpinned, gave one page",
+              f"five runs gave {len(hashes)} different pages")
 
 
 CLAIMS = [
@@ -174,7 +166,7 @@ CLAIMS = [
           checks="the same five answers as the Python API", needs=["holos-cli"]),
 
     Claim("C13.09", "8 ns per quad, by HOLOS's own measurement", "13",
-          (F, "All verified at 0.36.0. HOLOS measures the cost at 8 ns per quad, about 1% of"), "source",
+          (F, "All verified at 0.37.2. HOLOS measures the cost at 8 ns per quad, about 1% of"), "source",
           sources=[src("HOLOS ACCESS-CONTROL.md", file("holos", "ACCESS-CONTROL.md", "44"),
                        "It costs **8 ns per quad** — measured, and about 1% of what decoding the quad costs.")]),
 
@@ -207,7 +199,7 @@ CLAIMS = [
                        "Engine::with_transient_graph loads input inside a commit scope that is always rolled back"),
                    src("HOLOS commit 82e4d66, 'Cut 0.21.1'", commit("holos", "82e4d6686b3563db502ea68098a6f3fc9ce75d6b"),
                        "validation leaves nothing in the store it validates")],
-          notes="The recorded run uses 0.36.0, so it shows the fix made in 0.21.1, and the results "
+          notes="The recorded run uses 0.37.2, so it shows the fix made in 0.21.1, and the results "
                 "the dictionary carries from 0.23.0. The same steps against the published 0.21.0 "
                 "gave: `violations [2, 4, 6]` for both engines; a 5-quad `urn:holos:python:shapes` graph after one "
                 "call, still there after reopening a persistent store; no warning for a planted leftover; and from "
@@ -224,8 +216,8 @@ CLAIMS = [
                        has(1, "ontology-documentation.html", "ontology_doc_data.json", "class-diagrams/")),
           checks="the summary line as quoted; the HTML page, the JSON and the per-class diagrams are written"),
 
-    Claim("C13.12", "Three runs, three pages; pinned, one", "13",
-          (F, "Re-checked at 0.24.1: three identical runs, three different files."), "run",
+    Claim("C13.12", "Three runs, one page: docgen in document order", "13",
+          (F, "Fixed in suite 0.33.0: three runs, one page, in the order the file is written."), "run",
           steps=[Step(f"{DOCGEN} --out-dir {{work}}/run1"),
                  Step(f"{DOCGEN} --out-dir {{work}}/run2"),
                  Step(f"{DOCGEN} --out-dir {{work}}/run3"),
@@ -234,10 +226,19 @@ CLAIMS = [
                  Step("python scripts/sha256.py {work}/run1/ontology-documentation.html "
                       "{work}/run2/ontology-documentation.html {work}/run3/ontology-documentation.html "
                       "{work}/seed0-a/ontology-documentation.html {work}/seed0-b/ontology-documentation.html")],
-          check=checks(_distinct_hashes(2), _pinned_equal),
-          checks="the three unpinned runs give at least two different pages (each run draws its own hash seed, "
-                 "so three matching by chance is possible but unlikely); the two pinned runs give the same page",
-          sources=[src("suite issue #3", "https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/3")]),
+          check=checks(_one_page),
+          checks="the three unpinned runs, each with its own hash seed, and the two with PYTHONHASHSEED=0 give "
+                 "one page",
+          sources=[src("suite issue #3", "https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/3"),
+                   src("suite commit 7e2d0e4 (0.33.0)", commit("suite", "7e2d0e499c6977f1ccac484718679e1a5629482a"),
+                       "in the order the document writes them")],
+          notes="Up to suite 0.32 the three unpinned runs gave different pages and the two pinned runs the same "
+                "one: rdflib's set-backed store and per-process string hashing decided the order."),
+
+    Claim("C13.17", "docgen --diagrams graphviz renders the overview diagrams left to right", "13",
+          (F, "`docgen --diagrams graphviz` renders them to SVG when the page is built, laid out"), "source",
+          sources=[src("suite commit 6b46f36 (0.33.0)", commit("suite", "6b46f366e4f7e2083e0c3e04834cad5da67d3c3a"),
+                       "rendered to SVG when the page is built, laid out left to right")]),
 
     Claim("C13.13", "Every row carries source_file and line", "13",
           (F, "> **Every check run writes `full_results.csv`. Retain them, timestamped.**"), "run", same_as="C09.10"),
