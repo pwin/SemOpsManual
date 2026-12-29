@@ -267,7 +267,7 @@ query-rewriting design leaks do not leak:
 | The same, with `Principal(..., clearance=3)` | All three graphs |
 | The salary query with `.fail_closed()` on the policy | A `HolosError` saying *access denied by policy*, instead of a silent filter |
 
-All verified at 0.36.0. HOLOS measures the cost at 8 ns per quad, about 1% of
+All verified at 0.37.2. HOLOS measures the cost at 8 ns per quad, about 1% of
 decoding the quad. The `holos query` command from the release takes the same
 policy as flags (`--deny-predicate … --except-role hr`, `--label-graph`,
 `--fail-closed`) and gives the same answers.
@@ -356,29 +356,34 @@ mean ([Chapter 5](05-genai-and-agents.md)). The `--ref` vocabularies are read, s
 the page; terms with no `--ref` are listed as external and unresolved, which is
 the honest outcome.
 
-### Still open: the page is reshuffled on every run
+### Fixed: the page is in document order
 
-Re-checked at 0.24.1: three identical runs, three different files. The *content*
-is canonical; the **order** of the class, property, import and section lists is
-not. The cause is below `docgen`. rdflib holds triples in a `set`, and Python
-randomises string hashing per process, so the parser hands the extractor its
-triples in a different order each time ([Chapter 14](14-coverage-and-gaps.md)
-§14.4 traces it). rdflib still does the parsing even though it no longer
-evaluates anything, which is why the engine move left this alone.
+Fixed in suite 0.33.0: three runs, one page, in the order the file is written.
+Up to 0.32, three identical runs gave three different files. The *content* was
+canonical, but the **order** of the class, property, import and section lists was
+not, because rdflib held the parsed triples in a `set` and Python randomises
+string hashing per process ([Chapter 14](14-coverage-and-gaps.md) §14.4). From
+0.33.0, `docgen` reads the ontology through SemOps System's parser, which returns
+the triples in the order the document writes them. The page now lists the
+vocabulary as its author wrote it, which is also the only order that keeps the
+sections together, and it is the same on every run whatever the hash seed.
 
-<a id="ev-c13-12"></a>*Evidence:* [C13.12 — Three runs, three pages; pinned, one](../../EVIDENCE.md#c13-12) (reproduced: PASS)
+<a id="ev-c13-12"></a>*Evidence:* [C13.12 — Three runs, one page: docgen in document order](../../EVIDENCE.md#c13-12) (reproduced: PASS)
 
 That matters more for documentation than it would elsewhere. A reference page
-exists partly to answer *"what changed this release?"*, which is unanswerable when
-every run reshuffles it. And two colleagues generating the page from the same
-commit are handed the vocabulary in a different reading order.
+exists partly to answer *"what changed this release?"*, and two colleagues
+generating the page from the same commit now get the same page to compare.
 
-**If you generate the page in CI, set `PYTHONHASHSEED=0`.** Re-verified: two
-runs, one hash. It is a workaround, not the fix (the fix is to sort on the way
-out, ideally into document order), but it costs one environment variable. The same
-variable turns out to decide whether the DL reasoner can load FOAF
-([Chapter 14](14-coverage-and-gaps.md) §14.4), so set it for the whole job rather
-than for this step alone.
+**Diagrams a large ontology can show.** The page's overview diagrams, the class
+hierarchy, the alignment with external terms and the object properties, are drawn
+in the reader's browser by Mermaid. For a large ontology they were unreadable at
+any size that fits a page, and blurred when zoomed. Since 0.33.0,
+`docgen --diagrams graphviz` renders them to SVG when the page is built, laid out
+left to right, so a hierarchy of a hundred classes reads at page width, and each
+class links to its card. It needs Graphviz's `dot`; without it the page falls back
+to Mermaid, which stays the default.
+
+<a id="ev-c13-17"></a>*Evidence:* [C13.17 — docgen --diagrams graphviz renders the overview diagrams left to right](../../EVIDENCE.md#c13-17) (cited)
 
 ### Make it automatic
 
@@ -387,8 +392,6 @@ Level 3. That is one CI step:
 
 ```yaml
 - name: Reference documentation
-  env:
-    PYTHONHASHSEED: "0"        # until docgen sorts its own output
   run: |
     uv run ontology-quality-suite docgen \
       --ontology ontology/acme-org.ttl --out-dir docs/reference

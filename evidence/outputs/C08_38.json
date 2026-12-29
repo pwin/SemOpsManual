@@ -7,21 +7,21 @@
   {
    "cmd": "semops profile --data fixtures/acme_robotics/acme-org-v1.ttl",
    "rc": 0,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "stdout": "OWL 2 DL: not in profile: 2 violations\n  undeclared: <http://www.w3.org/ns/org#OrganizationalUnit> is used as a class but not declared as one [SubClassOf(<https://acme.example.org/ns/Department> <http://www.w3.org/ns/org#OrganizationalUnit>)]\n  undeclared: <http://xmlns.com/foaf/0.1/Person> is used as a class but not declared as one [SubClassOf(<https://acme.example.org/ns/Employee> <http://xmlns.com/foaf/0.1/Person>)]\nOWL 2 EL: not in profile: it is not in OWL 2 DL\nOWL 2 QL: not in profile: 1 violation of its own, and it is not in OWL 2 DL\n  axiom: FunctionalDataProperty is not allowed in OWL 2 QL [FunctionalDataProperty(<https://acme.example.org/ns/hasEmployeeId>)]\nOWL 2 RL: not in profile: it is not in OWL 2 DL\nexpressivity: ALF(D)\n",
    "stderr": ""
   },
   {
    "cmd": "semops profile --data fixtures/acme_robotics/acme-org-v1.ttl --require DL",
    "rc": 1,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "stdout": "OWL 2 DL: not in profile: 2 violations\n  undeclared: <http://www.w3.org/ns/org#OrganizationalUnit> is used as a class but not declared as one [SubClassOf(<https://acme.example.org/ns/Department> <http://www.w3.org/ns/org#OrganizationalUnit>)]\n  undeclared: <http://xmlns.com/foaf/0.1/Person> is used as a class but not declared as one [SubClassOf(<https://acme.example.org/ns/Employee> <http://xmlns.com/foaf/0.1/Person>)]\nOWL 2 EL: not in profile: it is not in OWL 2 DL\nOWL 2 QL: not in profile: 1 violation of its own, and it is not in OWL 2 DL\n  axiom: FunctionalDataProperty is not allowed in OWL 2 QL [FunctionalDataProperty(<https://acme.example.org/ns/hasEmployeeId>)]\nOWL 2 RL: not in profile: it is not in OWL 2 DL\nexpressivity: ALF(D)\n",
    "stderr": "not in the required profile: DL\n"
   },
   {
    "cmd": "python scripts/owl_profile_breakdown.py fixtures/acme_robotics",
    "rc": 0,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "stdout": "the fixture alone (acme-org-v1.ttl):\n  OWL 2 DL: not in, 2 violations of its own\n  OWL 2 EL: not in, 0 violations of its own\n  OWL 2 QL: not in, 1 violation of its own\n  OWL 2 RL: not in, 0 violations of its own\n  OWL 2 DL violations by rule: undeclared 2\n  OWL 2 DL violations naming a term in https://acme.example.org/ns/: 2\nwith its imports (acme-org-v1.ttl, org.ttl, foaf.rdf):\n  OWL 2 DL: not in, 93 violations of its own\n  OWL 2 EL: not in, 62 violations of its own\n  OWL 2 QL: not in, 45 violations of its own\n  OWL 2 RL: not in, 26 violations of its own\n  OWL 2 DL violations by rule: datatype 11, reserved 2, undeclared 61, unparsed 19\n  OWL 2 DL violations naming a term in https://acme.example.org/ns/: 0\n",
    "stderr": ""
   }

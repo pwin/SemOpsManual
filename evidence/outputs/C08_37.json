@@ -7,7 +7,7 @@
   {
    "cmd": "semops bounds --data fixtures/acme_robotics/acme-org-v1.ttl --data fixtures/acme_robotics/reference_vocab/org.ttl --data fixtures/acme_robotics/reference_vocab/foaf.rdf",
    "rc": 0,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "stdout": "OWL 2 bounds: consistent: the upper bound built a model\n  lower bound, what follows:    4 class and 15 property assertions (54 facts from 264 rules)\n  upper bound, what may follow: 4 class and 15 property assertions (54 facts from 268 rules)\n  undecided: none, so the lower bound is everything that follows\n",
    "stderr": ""
   }

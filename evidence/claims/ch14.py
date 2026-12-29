@@ -61,8 +61,8 @@ CLAIMS = [
           notes="The Python half is in C10.12: since 0.2.0 `Mapping.ottr(...).run_csv(...)` reads the mailboxes "
                 "without the prefix, and raises a ValueError naming a row it leaves out."),
 
-    Claim("C14.05", "docgen reshuffles the page on every run", "14",
-          (F, "Still open at 0.24.1, re-checked rather than carried forward: three identical runs"), "run",
+    Claim("C14.05", "Closed in suite 0.33.0: docgen's page order", "14",
+          (F, "**`docgen`'s page order.** Up to suite 0.32, three identical runs gave three"), "run",
           same_as="C13.12"),
 
     Claim("C14.06", "The reasoner's outcome follows the hash seed", "14",
@@ -262,7 +262,7 @@ CLAIMS = [
           (F, "**Reasoning without Java, in part.**"), "run", same_as="C08.35",
           notes="C08.36 is the classification, C08.37 the bounds and C08.38 the profile report; C08.17 and C08.19 "
                 "the suite's runs without and with HermiT."),
-    Claim("C14.45", "Documentation drift: shacl --help on --inference owl-rl", "14",
+    Claim("C14.45", "Documentation drift, corrected in 0.37.0: shacl --help on --inference owl-rl", "14",
           (F, "SemOps System's `shacl --help` says `--inference owl-rl`"), "run", same_as="C11.31"),
     Claim("C14.30", "Early, but real: policy, rules, a triplifier", "14",
           (F, "**Early, but real:** read access policy at the index scan, with classification,"), "run",

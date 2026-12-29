@@ -21,7 +21,7 @@
   {
    "cmd": "python scripts/compare_ntriples.py work/C10_08/two.nt work/C10_08/two.nt",
    "rc": 0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "stdout": "work/C10_08/two.nt: 16 triples\nwork/C10_08/two.nt: 16 triples\nisomorphic: True\n",
    "stderr": ""
   }
