@@ -469,8 +469,7 @@ give it the two vocabularies the fixture imports as well:
 $ semops classify --data acme-org-v1.ttl --data org.ttl --data foaf.rdf
 OWL 2 EL classification: consistent, 37 classes, possibly incomplete
   possibly incomplete: 43 axioms outside OWL 2 EL were left out
-  possibly incomplete: data ranges, functional data properties and datatype definitions are not reasoned about
-  possibly incomplete: keys, different individuals and negative property assertions are not reasoned about
+  ...
 unsatisfiable: <https://acme.example.org/ns/Contractor>
 ```
 
