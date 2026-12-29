@@ -6,6 +6,9 @@ from ._common import (ACME, OWN, SUITE, TSC, TSX, V1, Claim, Step, all_of, by_ch
 
 F = "docs/08-model-and-validate.md"
 CUSTOM = f"--registry {ACME}/custom_checks/registry.json --sparql {ACME}/custom_checks/sparql"
+# semops follows no owl:imports: the fixture and the local copies of the two vocabularies it imports,
+# the ones the suite's --import-dir resolves to, given as files.
+CLOSURE = f"--data {V1} --data {ACME}/reference_vocab/org.ttl --data {ACME}/reference_vocab/foaf.rdf"
 TRIPLIFY = f"tarka run -q {ACME}/employees.rq -i {ACME}/employees.csv -o {{work}}/employees.ttl"
 
 
@@ -21,6 +24,27 @@ def _log001_message(csv_rel):
                          f"LOG-001 message: {row['message']!r}"),
                       ok(row["remediation"].strip() == want_rem, "and its remediation too",
                          f"LOG-001 remediation: {row['remediation']!r}"))
+    return check
+
+
+def _semops_reasoning(csv_rel):
+    """semops check's reasoning findings on the fixture: the Violations HermiT gives, REA-022, no REA-020."""
+    def check(r):
+        rs = rows(r.file(csv_rel))
+        violations = sorted(x["check_id"] for x in rs if x["severity"] == "Violation")
+        rea021 = [x for x in rs if x["check_id"] == "REA-021"]
+        rea022 = [x for x in rs if x["check_id"] == "REA-022"]
+        return all_of(
+            ok(violations == ["LOG-001", "REA-021"], "the Violations are LOG-001 and REA-021",
+               f"Violations: {violations}"),
+            ok(len(rea021) == 1 and rea021[0]["focus_node"] == f"{OWN}Contractor"
+               and "Found by OWL 2 EL classification" in rea021[0]["message"],
+               "REA-021 is on acme:Contractor, found by OWL 2 EL classification",
+               f"REA-021 rows: {[(x['focus_node'], x['message'][:100]) for x in rea021]}"),
+            ok(len(rea022) == 1 and "semops has no full OWL 2 DL reasoner" in rea022[0]["message"],
+               "REA-022 says semops has no full OWL 2 DL reasoner",
+               f"REA-022 rows: {[x['message'][:120] for x in rea022]}"),
+            ok(not any(x["check_id"] == "REA-020" for x in rs), "no REA-020", "REA-020 is reported"))
     return check
 
 
@@ -82,8 +106,8 @@ CLAIMS = [
     Claim("C08.01", "Outline prompts resolve restriction names since 0.14.0", "08",
           (F, "Since 0.14.0 a restriction typed into those prompts resolves its names"), "source",
           sources=[src("extension CHANGELOG, 0.16.0: MAL-003, and Local Checks no longer fails on one",
-                       file("webapp", "CHANGELOG.md", "627-628"), "The statements that use a relative IRI are now reported"),
-                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "765"),
+                       file("webapp", "CHANGELOG.md", "645-646"), "The statements that use a relative IRI are now reported"),
+                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "783"),
                        "search it for the regular expression `<[^:>]+>`"),
                    src("extension commit d480ace (first released in v0.14.0)",
                        commit("webapp", "d480ace5adc99616ca36ca563af8feb3cb2fb99d"))]),
@@ -98,7 +122,7 @@ CLAIMS = [
                        "MDL-002: ex:Veterinarian owl:equivalentClass ex:AnimalDoctor"),
                    src("extension src/checks/malformed.ts (0.16.0)", file("webapp", "src/checks/malformed.ts", "10-15"),
                        "MAL-001: a qualified cardinality written with owl:cardinality (or min/max) beside owl:onClass."),
-                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "634"),
+                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "652"),
                        "this extension's own rather than the registry's")],
           notes="Neither family is in the shared registry.json, which is why the CLI cannot produce them."),
 
@@ -143,13 +167,13 @@ CLAIMS = [
 
     Claim("C08.08", "Blank nodes cross the repair boundary as skolem IRIs", "08",
           (F, "**It nearly renamed every blank node in the file.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "893"),
+          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "911"),
                        "Blank nodes now cross the boundary as IRIs and come back as blank nodes"),
                    src("extension commit e4583b9", commit("webapp", "e4583b9a9d47f678bba2e5efaba7b7d0b21ca504"))]),
 
     Claim("C08.09", "A literal's base direction survives a repair since 0.13.12", "08",
           (F, "**It dropped a literal's base direction.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "849"),
+          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "867"),
                        "datatype from `rdf:dirLangString` to `rdf:langString` in the user's own file"),
                    src("extension commit e3364fc (first released in v0.13.12)",
                        commit("webapp", "e3364fc5bf6b7a7c5028d5e868b5b3c12164ae2c"))]),
@@ -159,11 +183,11 @@ CLAIMS = [
           sources=[src("extension commit 71981b4 (first released in v0.13.5)",
                        commit("webapp", "71981b41283528abbd6fa509a2ffa8c3bd231270"),
                        "Stop reading CURIEs out of comments"),
-                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1018"), "a line whose *first* non-space character was `#`")]),
+                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1036"), "a line whose *first* non-space character was `#`")]),
 
     Claim("C08.11", "The unresolved-import warning names where it looked", "08",
           (F, "It now names the directory it searched and how"), "source",
-          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1068"),
+          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1086"),
                        "It now names the directory it searched and how many ontology files it found")]),
 
     Claim("C08.12", "The DSL script type-checks and builds against the npm package", "08",
@@ -266,6 +290,62 @@ CLAIMS = [
           steps=[Step(f"{SUITE} ontology --help")],
           check=has(0, "--profile"), checks="`ontology --help` lists --profile"),
 
+    Claim("C08.35", "semops check, under seed 0 and with no Java: LOG-001 and REA-021, as HermiT gives", "08",
+          (F, "**Or reason without Java.**"), "run",
+          claim="From SemOps System 0.36.0, `semops check` reports the two Violations the suite gives with HermiT "
+                "running, LOG-001 and REA-021 on acme:Contractor, under the hash seed that stops HermiT and with no "
+                "Java at all; REA-022 says what its own reasoning left undecided.",
+          scripts=["scripts/without_java.py"],
+          steps=[Step(f"python scripts/without_java.py semops check {V1} --format csv --fail-on never "
+                      f"--out {{work}}/semops.csv", env={"PYTHONHASHSEED": "0"}),
+                 Step("python scripts/summarise_findings.py {work}/semops.csv")],
+          check=checks(has(0, "java on PATH now: none"), _semops_reasoning("semops.csv")),
+          checks="with Java hidden, the Violations are LOG-001 and REA-021, REA-021 on acme:Contractor and found by "
+                 "OWL 2 EL classification; REA-022 says semops has no full OWL 2 DL reasoner; there is no REA-020",
+          notes="semops is a Rust binary, so PYTHONHASHSEED cannot reach it. Seed 0 is set to match C08.17, the "
+                "suite's run without HermiT; C08.19 is the suite's run with it, which gives the same two Violations."),
+
+    Claim("C08.36", "semops classify: acme:Contractor unsatisfiable, the ontology consistent, and possibly incomplete", "08",
+          (F, "`REA-021` comes from OWL 2 EL classification"), "run",
+          steps=[Step(f"semops classify {CLOSURE}"),
+                 Step(f"semops classify {CLOSURE} --fail-on-unsatisfiable")],
+          check=checks(exit_code(0, 0),
+                       has(0, "OWL 2 EL classification: consistent, 37 classes, possibly incomplete",
+                           "possibly incomplete: 43 axioms outside OWL 2 EL were left out",
+                           "unsatisfiable: <https://acme.example.org/ns/Contractor>"),
+                       exit_code(1, 1)),
+          checks="over the fixture and its two imports: consistent, acme:Contractor unsatisfiable, 43 axioms outside "
+                 "OWL 2 EL left out and said to be; exit 0, and 1 with --fail-on-unsatisfiable",
+          notes="semops follows no owl:imports, so the two vocabularies the fixture imports are given as files: the "
+                "local copies the suite's --import-dir resolves to."),
+
+    Claim("C08.37", "semops bounds: the ontology is consistent, and nothing is undecided", "08",
+          (F, "`semops bounds` answers the other question"), "run",
+          steps=[Step(f"semops bounds {CLOSURE}")],
+          check=checks(exit_code(0, 0),
+                       has(0, "OWL 2 bounds: consistent: the upper bound built a model", "undecided: none")),
+          checks="the upper bound builds a model, so the fixture with its imports is consistent; nothing is undecided",
+          notes="C14.39 has HermiT, asked directly through owlready2, finding the same ontology consistent."),
+
+    Claim("C08.38", "semops profile: two OWL 2 DL violations in the fixture, 93 with its imports, none naming its terms", "08",
+          (F, "`semops profile` gives all four verdicts at once"), "run",
+          scripts=["scripts/owl_profile_breakdown.py"],
+          steps=[Step(f"semops profile --data {V1}"),
+                 Step(f"semops profile --data {V1} --require DL"),
+                 Step(f"python scripts/owl_profile_breakdown.py {ACME}")],
+          check=checks(exit_code(0, 0),
+                       has(0, "OWL 2 DL: not in profile: 2 violations",
+                           "<http://www.w3.org/ns/org#OrganizationalUnit> is used as a class but not declared as one",
+                           "<http://xmlns.com/foaf/0.1/Person> is used as a class but not declared as one"),
+                       exit_code(1, 1),
+                       has(2, "OWL 2 DL: not in, 93 violations of its own",
+                           "OWL 2 DL violations by rule: datatype 11, reserved 2, undeclared 61, unparsed 19",
+                           "OWL 2 DL violations naming a term in https://acme.example.org/ns/: 0")),
+          checks="alone, two violations, the imported classes undeclared; exit 1 with --require DL; with the imports, "
+                 "93 violations (61 undeclared, 19 unparsed, 11 datatype, 2 reserved), none naming a fixture term",
+          notes="The script calls owl_profile, the function behind `semops profile`, from semops-system's Python "
+                "package, to count the violations by rule rather than by reading 93 lines."),
+
     Claim("C08.21", "checks reports 479 findings against the fixture", "08",
           (F, "this reports **479 findings** (55 Violations, 340 Warnings, 84 Infos),"), "run", same_as="C09.02"),
 
@@ -358,7 +438,7 @@ CLAIMS = [
           checks="the script type-checks and builds; CarPart's restriction is on an anonymous [ owl:inverseOf "
                  "car:hasPart ], with Car as the filler, and no named inverse property is minted",
           needs=["node"],
-          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "648"),
+          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "666"),
                        "Manchester's `inverse p some C`, written as OWL 2 does with `[ owl:inverseOf p ]`")]),
 
     Claim("C08.33", "How the editor behaviour was established", "08",

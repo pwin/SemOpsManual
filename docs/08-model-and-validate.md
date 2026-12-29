@@ -445,9 +445,65 @@ The locator declines rather than guessing. Hold on to that; it matters again in
 > the mechanism, and what is known about the tenth). Unpinned, each run draws a seed,
 > which is why it looked random for so long.
 
+**Or reason without Java.** From SemOps System 0.36.0, HOLOS reasons about
+OWL 2 itself, and SemOps System's `semops check` runs the registry's reasoning
+checks from that rather than from HermiT. Run on the fixture under seed 0, with
+Java hidden as well, it gives the two Violations the suite gives when HermiT
+runs, and no `REA-020`:
+
+```bash
+semops check fixtures/acme_robotics/acme-org-v1.ttl --format csv --out semops.csv
+```
+
+| ID | Severity | What it found |
+|---|---|---|
+| `LOG-001` | **Violation** | `acme:Contractor` is disjoint with its own superclass, as above |
+| `REA-021` | **Violation** | `acme:Contractor` is unsatisfiable, found by OWL 2 EL classification |
+| `REA-022` | Info | semops has no full OWL 2 DL reasoner, and its own reasoning left undecided whether any other class is unsatisfiable |
+
+`REA-021` comes from OWL 2 EL classification, which `semops classify` gives on
+its own. `semops` reads the files it is given and follows no `owl:imports`, so
+give it the two vocabularies the fixture imports as well:
+
+```text
+$ semops classify --data acme-org-v1.ttl --data org.ttl --data foaf.rdf
+OWL 2 EL classification: consistent, 37 classes, possibly incomplete
+  possibly incomplete: 43 axioms outside OWL 2 EL were left out
+  possibly incomplete: data ranges, functional data properties and datatype definitions are not reasoned about
+  possibly incomplete: keys, different individuals and negative property assertions are not reasoned about
+unsatisfiable: <https://acme.example.org/ns/Contractor>
+```
+
+"Possibly incomplete" is the line to read. What `classify` reports always
+follows from the axioms, but outside OWL 2 EL it can miss things, and it says so
+rather than passing silence off as a clean result. That is why `REA-022` stays.
+`--fail-on-unsatisfiable` makes `classify` a gate.
+
+`semops bounds` answers the other question, whether the ontology is consistent
+at all. Its upper bound builds a model, so it is, which is HermiT's answer too
+([Chapter 14](14-coverage-and-gaps.md) §14.4).
+
+These are SemOps System's commands. The suite's `ontology` still reasons with
+HermiT, and everything above about the hash seed still applies to it.
+
 **Want a specific OWL2 profile checked?** `--profile EL` (repeatable). It is off
 by default; ask for it explicitly when a downstream consumer needs a lighter
 profile.
+
+`semops profile` gives all four verdicts at once, for OWL 2 DL, EL, QL and RL,
+and for each profile a file is not in, every violation with the rule it breaks
+and the axiom it is in, as ROBOT's `validate-profile` reports them.
+`--require DL` exits 1 when the profile is not met, which makes it a gate. On
+the fixture alone it finds two violations, both the same thing:
+`acme:Department` subclasses `org:OrganizationalUnit` and `acme:Employee`
+subclasses `foaf:Person`, and the fixture declares neither, because declaring
+them is its imports' job. With the imports given too, the closure is still
+outside OWL 2 DL, by 93 violations, and none of them names a term of the
+fixture's. They are FOAF's and org's as published: 61 terms used without a
+declaration, 19 triples that belong to no OWL 2 axiom, 11 values typed
+`xsd:date`, which is not in OWL 2's datatype map, and `rdfs:Class`, which is
+reserved vocabulary, used and declared as a class. HermiT and `classify` both
+reason over the closure regardless.
 
 ---
 

@@ -1,0 +1,9 @@
+# ex:knows is symmetric, so under OWL 2 RL bob knows alice too (prp-symp).
+# RDFS has no rule for that: without the OWL 2 RL closure bob knows nobody.
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+ex:knows a owl:ObjectProperty, owl:SymmetricProperty .
+
+ex:alice a ex:Person ; ex:knows ex:bob .
+ex:bob a ex:Person .

@@ -69,8 +69,8 @@ CLAIMS = [
           (F, "**The surfaces disagreed for two releases.**"), "run",
           scripts=["scripts/wasm_conforms.mjs"],
           steps=[Step(f"node scripts/wasm_conforms.mjs {S}")],
-          check=has(0, "shacl-wasm-node 0.35.0  shapes-warning.ttl     conforms=false"),
-          checks="shacl-wasm-node 0.35.0 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)",
+          check=has(0, "shacl-wasm-node 0.36.0  shapes-warning.ttl     conforms=false"),
+          checks="shacl-wasm-node 0.36.0 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)",
           needs=["node"],
           sources=[src("engine commit 2eea15d", commit("shacl", "2eea15d58b6a9bf277c13a9dfbef93d47f1d5aa3"))]),
 
@@ -152,6 +152,25 @@ CLAIMS = [
                  "that would type a literal; and types nothing as rdfs:Resource",
           sources=[src("engine commit 66eb9f9", commit("shacl", "66eb9f9e065615ea338723ef16e095aa7bd3cd79"),
                        "Entailments RDF cannot express are dropped rather than refused.")]),
+
+    Claim("C11.31", "OWL 2 RL before validating: in semops and the release's shacl, not in the suite", "11",
+          (F, "**OWL-RL pre-inference in the suite**"), "run",
+          data=[f"{S}/owl-rl/data.ttl", f"{S}/owl-rl/shapes.ttl"],
+          steps=[Step(f"shacl --data {S}/owl-rl/data.ttl --shapes {S}/owl-rl/shapes.ttl --inference rdfs"),
+                 Step(f"shacl --data {S}/owl-rl/data.ttl --shapes {S}/owl-rl/shapes.ttl --inference owl-rl"),
+                 Step(f"semops validate --data {S}/owl-rl/data.ttl --shapes {S}/owl-rl/shapes.ttl --inference owl-rl"),
+                 Step("shacl --help"),
+                 Step(f"semops check {ACME}/acme-org-v1.ttl --inference owl-rl --fail-on never")],
+          check=checks(exit_code(0, 1), has(0, "conforms: false"),
+                       exit_code(1, 0), has(1, "conforms: true"),
+                       exit_code(2, 0), has(2, "conforms: true"),
+                       has(3, "not in the standalone `shacl` one, which does not link HOLOS"),
+                       exit_code(4, 0), has(4, "findings:")),
+          checks="under RDFS bob knows nobody and the graph does not conform; under OWL 2 RL, in the release's shacl "
+                 "and in semops validate alike, ex:knows is symmetric, bob knows alice, and it conforms. shacl --help "
+                 "still says the standalone binary lacks owl-rl. semops check runs with --inference owl-rl",
+          needs=["shacl-cli"],
+          notes="The suite's side is C07.26: its --inference takes none or rdfs."),
 
     Claim("C11.11", "Triple rules are off by default and fire with -a", "11",
           (F, "Rules are **off by default** and enabled with `-a`:"), "run",

@@ -501,7 +501,7 @@ live.
 | **SHACL functions** (`sh:SPARQLFunction`) | A rule calling one errors (exit 2) rather than returning empty. Verified at 0.3.4 |
 | **Result annotations** (`sh:resultAnnotation`) | Extra properties from a SPARQL constraint's solution are not copied onto results |
 | **SHACL 1.2 Rules** (`RULE { } WHERE { }`) | A different design from SHACL-AF; its test corpus ships with the engine but is not wired into the conformance harness. (HOLOS's `holos rules` takes plain `CONSTRUCT` files, which is a third format again) |
-| **OWL-RL pre-inference** | RDFS is available and opt-in; nothing beyond it. This is why the suite's `--inference owlrl` went when pyshacl did ([Chapter 7](07-the-toolchain.md) §7.4) |
+| **OWL-RL pre-inference in the suite** | The suite's `--inference` goes no further than RDFS, which is why its `owlrl` went when pyshacl did ([Chapter 7](07-the-toolchain.md) §7.4). The engine has it: `--inference owl-rl` validates over HOLOS's OWL 2 RL closure, in `semops validate` and in the `shacl` command from the release, and `semops check --inference owl-rl` runs the checks over it, from SemOps System 0.36.0 |
 | **Rules in the VS Code extension** | The engine supports them; the extension does not ask for them. See below |
 
 ### Rules in the browser: the engine can, the editor does not
