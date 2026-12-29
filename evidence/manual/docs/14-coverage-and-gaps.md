@@ -599,7 +599,6 @@ given.
 | Approval workflows, RBAC | Branch protection rules and your existing identity platform; read policy in the store where you embed one. The tools supply the evidence; the platform enforces the policy |
 | Incremental and streaming ingestion | Your pipeline's responsibility. These commands are batch |
 | Provenance capture | Named graphs at load time (`tarka --graph`). Decide before your first production load |
-| The suite's `triplify` needs `oxi-gen` | Triplify with tarka and point `data` at its output |
 
 Earlier editions ended this chapter with a tidy sentence: **the parts of SemOps that
 need specialist tooling are covered, and the parts that are not covered do not need
