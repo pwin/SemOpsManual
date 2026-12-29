@@ -1,0 +1,7 @@
+# Every person knows somebody.
+@prefix ex: <http://example.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:PersonShape a sh:NodeShape ;
+    sh:targetClass ex:Person ;
+    sh:property [ sh:path ex:knows ; sh:minCount 1 ] .

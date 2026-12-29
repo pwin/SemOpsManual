@@ -68,7 +68,7 @@ every query anyone could write. The decision stays human, and should.
 | 1 | Knowledge Lifecycle Management | **Yes** | [Ch. 12](12-release-and-change.md) |
 | 2 | Automated Deployment & Packaging | **No** | — |
 | 3 | Data Integration & ETL Orchestration | **Partial** | [Ch. 10](10-ingest-and-transform.md): no orchestration |
-| 4 | Reasoning & Inference Operations | **Partial** | [Ch. 11](11-rules-and-inference.md): rules, RDFS closure, rule versioning and tests, materialisation into a droppable graph (`holos rules`); **incremental** reasoning and performance monitoring no |
+| 4 | Reasoning & Inference Operations | **Partial** | [Ch. 11](11-rules-and-inference.md): rules, RDFS closure, rule versioning and tests, materialisation into a droppable graph (`holos rules`); OWL 2 profiles, EL classification and DL bounds without Java ([Ch. 8](08-model-and-validate.md) §8.3); **incremental** reasoning, a full OWL 2 DL reasoner without Java, and performance monitoring no |
 | 5 | Knowledge Graph Observability | **No** | See [§14.5](#145-the-cheapest-thing-you-are-not-doing) |
 | 6 | Semantic Governance & Access Control | **Partial** | Evidence yes; read policy at the scan and classification (**early**, [Ch. 13](13-operate-and-consume.md)); workflow no |
 | 7 | Semantic CI/CD Pipelines | **Partial** | Linting, SHACL, docs yes; packaging and deployment no |
@@ -326,6 +326,10 @@ believes, which is how I came to carry one false claim for two months
 - The suite's `main` branch stopped at 0.18.0 while releases were tagged on
   `develop`, then the default branch, until it caught up with 0.23.0. The suite
   retired `develop` on 23 October, and its links in this manual now go to `main`.
+- SemOps System's `shacl --help` says `--inference owl-rl` is in the `semops`
+  binary "and not in the standalone `shacl` one, which does not link HOLOS". The
+  `shacl` command from the 0.36.0 release takes it all the same, and computes
+  the closure ([Ch. 11](11-rules-and-inference.md) §11.7).
 
 ---
 
@@ -439,6 +443,16 @@ note naming the `DROP GRAPH` for anything an earlier version left
 
 **The repair engine** keeps blank nodes and base directions intact when it writes
 back into your file ([Ch. 8](08-model-and-validate.md) §8.1).
+
+**Reasoning without Java, in part.** From SemOps System 0.36.0, HOLOS checks
+OWL 2 profiles, classifies OWL 2 EL and bounds what OWL 2 DL entails, and
+`semops check` runs `REA-020`/`021`/`022` from that. On the fixture it finds
+`acme:Contractor` unsatisfiable under seed 0, which stops HermiT nine runs in
+ten, and with no Java at all ([Ch. 8](08-model-and-validate.md) §8.3). It is
+not a full DL reasoner, and says so: outside OWL 2 EL its answers are sound but
+possibly incomplete, and `REA-022` reports what it left undecided. The suite
+still reasons with HermiT, so the hash seed (§14.4) is still the suite's
+problem.
 
 **Early, but real:** read access policy at the index scan, with classification,
 in an embeddable store (`holosdb`); rule materialisation into a droppable graph

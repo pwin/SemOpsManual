@@ -258,6 +258,12 @@ CLAIMS = [
     Claim("C14.42", "Closed: gates that could not fail, and the DSL's two rough edges", "14",
           (F, "**Gates that could not fail, now can**: the `shacl` CLI refuses to validate"), "run", same_as="C11.29",
           notes="The shacl CLI's refusal is C11.07; the DSL's two fixes are C08.15 and C08.16."),
+    Claim("C14.44", "Closed, in part: reasoning without Java", "14",
+          (F, "**Reasoning without Java, in part.**"), "run", same_as="C08.35",
+          notes="C08.36 is the classification, C08.37 the bounds and C08.38 the profile report; C08.17 and C08.19 "
+                "the suite's runs without and with HermiT."),
+    Claim("C14.45", "Documentation drift: shacl --help on --inference owl-rl", "14",
+          (F, "SemOps System's `shacl --help` says `--inference owl-rl`"), "run", same_as="C11.31"),
     Claim("C14.30", "Early, but real: policy, rules, a triplifier", "14",
           (F, "**Early, but real:** read access policy at the index scan, with classification,"), "run",
           same_as="C13.06"),
