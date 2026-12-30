@@ -1,14 +1,14 @@
 {
  "id": "C08.12",
  "status": "PASS",
- "detail": "step 1 output contains '0.19.1'; step 2 exits 0; step 3 exits 0; step 4 exits 0",
- "ran": "2026-12-29",
+ "detail": "step 1 output contains '0.20.0'; step 2 exits 0; step 3 exits 0; step 4 exits 0",
+ "ran": "2026-12-30",
  "steps": [
   {
    "cmd": "node -p \"require('./node_modules/ontology-suite/package.json').version\"",
    "rc": 0,
    "seconds": 0.0,
-   "stdout": "0.19.1\n",
+   "stdout": "0.20.0\n",
    "stderr": ""
   },
   {
@@ -28,7 +28,7 @@
   {
    "cmd": "python scripts/query_file.py work/C08_12/acme.ttl \"SELECT (COUNT(*) AS ?triples) WHERE { ?s ?p ?o }\"",
    "rc": 0,
-   "seconds": 0.5,
+   "seconds": 0.1,
    "stdout": "triples\n17\n",
    "stderr": ""
   }

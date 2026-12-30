@@ -2,7 +2,7 @@
  "id": "C00.03",
  "status": "PASS",
  "detail": "step 1 output contains '19 diagrams in the chapters; README has 1 more'",
- "ran": "2026-12-29",
+ "ran": "2026-12-30",
  "steps": [
   {
    "cmd": "python scripts/count_mermaid.py ..",

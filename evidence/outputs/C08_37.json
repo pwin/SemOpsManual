@@ -2,7 +2,7 @@
  "id": "C08.37",
  "status": "PASS",
  "detail": "step 1 exits 0; step 1 output contains 'OWL 2 bounds: consistent: the upper bound built a model', 'undecided: none'",
- "ran": "2026-12-29",
+ "ran": "2026-12-30",
  "steps": [
   {
    "cmd": "semops bounds --data fixtures/acme_robotics/acme-org-v1.ttl --data fixtures/acme_robotics/reference_vocab/org.ttl --data fixtures/acme_robotics/reference_vocab/foaf.rdf",
