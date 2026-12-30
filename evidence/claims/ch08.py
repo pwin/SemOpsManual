@@ -200,8 +200,9 @@ CLAIMS = [
           check=checks(has(0, "0.19.1"), exit_code(1, 0), exit_code(2, 0), exit_code(3, 0)),
           checks="the installed package is 0.19.1; tsc reports no errors; the script runs and writes Turtle",
           needs=["node"],
-          notes="The script is the manual's listing plus four lines that write the Turtle to a file. Those lines "
-                "hand build().quads to n3's Writer without a cast, which compiles from 0.16.1 (C08.16)."),
+          notes="The script is the manual's listing plus the lines that write the Turtle to a file, with SemOps "
+                "System's engine: semops-wasm-node's serialize takes build().quads as they are, with no cast. "
+                "C08.16 checks the same for n3's Writer."),
 
     Claim("C08.13", "tsc refuses a bare string as a datatype range (TS2322)", "08",
           (F, "**The type checker catches a mistake of kind.**"), "run",

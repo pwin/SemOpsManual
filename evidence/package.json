@@ -5,6 +5,7 @@
   "license": "MIT",
   "dependencies": {
     "@types/n3": "1.26.6",
+    "@types/node": "26.6.5",
     "holos-wasm-node": "0.37.2",
     "n3": "2.13.12",
     "ontology-suite": "0.19.1",
