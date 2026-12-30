@@ -5,11 +5,12 @@
   "license": "MIT",
   "dependencies": {
     "@types/n3": "1.26.6",
-    "holos-wasm-node": "0.37.2",
+    "@types/node": "26.6.5",
+    "holos-wasm-node": "0.38.0",
     "n3": "2.13.12",
-    "ontology-suite": "0.19.1",
-    "semops-wasm-node": "0.37.2",
-    "shacl-wasm-node": "0.37.2",
+    "ontology-suite": "0.20.0",
+    "semops-wasm-node": "0.38.0",
+    "shacl-wasm-node": "0.38.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2"
   }

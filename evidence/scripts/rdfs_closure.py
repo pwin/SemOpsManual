@@ -11,28 +11,34 @@
 import sys
 
 import shacl
-from rdflib import RDF, RDFS, Graph, Literal
+from semops_system import holos
 
 sys.stdout.reconfigure(encoding="utf-8")
+RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+RDFS_RESOURCE = holos.IRI("http://www.w3.org/2000/01/rdf-schema#Resource")
 
 
 def graph(text):
-    g = Graph()
-    g.parse(data=text, format="turtle")
+    g = holos.Store()
+    g.load_text(text, format="turtle")
     return g
+
+
+def n3(term):
+    return term.n3()
 
 
 source = open(sys.argv[1], encoding="utf-8").read()
 before, after = graph(source), graph(shacl.rdfs_closure(source))
 print(f"1. {sys.argv[1]}: {len(before)} triples, {len(after)} after the closure; gained:")
-for s, p, o in sorted(set(after) - set(before)):
+for s, p, o in sorted(set(after.triples()) - set(before.triples()), key=lambda t: tuple(map(n3, t))):
     print(f"   {s.n3()} {p.n3()} {o.n3()}")
 
 ranged = """@prefix ex: <http://example.org/> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 ex:email rdfs:range ex:Address . ex:dave ex:email "dave@example.com" ."""
 closed = graph(shacl.rdfs_closure(ranged))
-typed_literal = any(isinstance(s, Literal) for s, _, _ in closed.triples((None, RDF.type, None)))
+typed_literal = any(isinstance(s, holos.Literal) for s, _, _ in closed.triples(None, RDF_TYPE))
 print(f"2. a ranged property with a literal value: {len(closed)} triples after the closure; "
       f"literal typed as the range: {typed_literal}")
-resource = len(list(after.triples((None, RDF.type, RDFS.Resource)))) + len(list(closed.triples((None, RDF.type, RDFS.Resource))))
+resource = len(after.triples(None, RDF_TYPE, RDFS_RESOURCE)) + len(closed.triples(None, RDF_TYPE, RDFS_RESOURCE))
 print(f"3. triples typing something rdfs:Resource: {resource}")

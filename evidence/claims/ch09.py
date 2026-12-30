@@ -81,8 +81,11 @@ CLAIMS = [
                 "so the ontology stage exits non-zero.",
           steps=[Step(f"{SUITE} ontology --ontology {V1} --import-dir {ACME} --out-dir {{work}}/gate "
                       f"--reports minimal --fail-on Violation", env={"PYTHONHASHSEED": "0"})],
-          check=checks(nonzero(0), has(0, "1 Violation")),
-          checks="the command exits non-zero, and reports one Violation"),
+          check=checks(nonzero(0), counts("gate/full_results.csv", {"LOG-001": 1}, exact=False)),
+          checks="the command exits non-zero, with the contradiction reported as LOG-001, a Violation",
+          notes="Not a count of Violations: whether HermiT also runs, and adds REA-021, follows the hash seed "
+                "and is not quite decided by it (C14.06, C14.08). Under PYTHONHASHSEED=0 it does in about one "
+                "run in ten, which made the count two where it is usually one."),
 
     Claim("C09.02", "The unscoped run reports 479 findings, every time", "09",
           (F, "479 every time, and 479 on a new engine."), "run",
