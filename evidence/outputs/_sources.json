@@ -113,154 +113,154 @@
   "detail": "docs/11-rules-and-inference.md L371",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/holos/ACCESS-CONTROL.md#L44": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/holos/ACCESS-CONTROL.md#L44": {
   "checked": "2026-12-31",
   "claim": "C13.09",
   "detail": "holos/ACCESS-CONTROL.md L44",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/holos/README.md#L106": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/holos/README.md#L106": {
   "checked": "2026-12-31",
   "claim": "C04.05",
   "detail": "holos/README.md L106",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/holos/README.md#L122": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/holos/README.md#L122": {
   "checked": "2026-12-31",
   "claim": "C04.05",
   "detail": "holos/README.md L122",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/holos/README.md#L155": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/holos/README.md#L155": {
   "checked": "2026-12-31",
   "claim": "C04.05",
   "detail": "holos/README.md L155",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/shacl/README.md#L101": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/shacl/README.md#L101": {
   "checked": "2026-12-31",
   "claim": "C11.22",
   "detail": "shacl/README.md L101",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/shacl/README.md#L117-L118": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/shacl/README.md#L117-L118": {
   "checked": "2026-12-31",
   "claim": "C11.22",
   "detail": "shacl/README.md L117-L118",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/shacl/README.md#L302-L305": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/shacl/README.md#L302-L305": {
   "checked": "2026-12-31",
   "claim": "C11.07",
   "detail": "shacl/README.md L302-L305",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/shacl/README.md#L315-L316": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/shacl/README.md#L315-L316": {
   "checked": "2026-12-31",
   "claim": "C11.08",
   "detail": "shacl/README.md L315-L316",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/shacl/README.md#L339-L346": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/shacl/README.md#L339-L346": {
   "checked": "2026-12-31",
   "claim": "C11.08",
   "detail": "shacl/README.md L339-L346",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/shacl/README.md#L389-L392": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/shacl/README.md#L389-L392": {
   "checked": "2026-12-31",
   "claim": "C11.08",
   "detail": "shacl/README.md L389-L392",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/shacl/README.md#L483-L492": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/shacl/README.md#L483-L492": {
   "checked": "2026-12-31",
   "claim": "C11.24",
   "detail": "shacl/README.md L483-L492",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/shacl/README.md#L68-L71": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/shacl/README.md#L68-L71": {
   "checked": "2026-12-31",
   "claim": "C11.21",
   "detail": "shacl/README.md L68-L71",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/tarka/CHANGELOG.md#L5-L9": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/tarka/CHANGELOG.md#L5-L9": {
   "checked": "2026-12-31",
   "claim": "C14.43",
   "detail": "tarka/CHANGELOG.md L5-L9",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/tarka/README.md#L44-L46": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/tarka/README.md#L44-L46": {
   "checked": "2026-12-31",
   "claim": "C10.09",
   "detail": "tarka/README.md L44-L46",
   "ok": true
  },
- "https://github.com/pwin/SemopsSystem/blob/bdf703fe24f7595175dc4185db14f5d557578d02/tarka/README.md#L48": {
+ "https://github.com/pwin/SemopsSystem/blob/6ac2a146808911be93a780cdeb2677b75992cf20/tarka/README.md#L48": {
   "checked": "2026-12-31",
   "claim": "C10.16",
   "detail": "tarka/README.md L48",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/08108d86a8c4fa0808f69baac57c72aff46f8c4b/README.md#L22": {
+  "checked": "2026-12-31",
+  "claim": "C14.21",
+  "detail": "README.md L22",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/08108d86a8c4fa0808f69baac57c72aff46f8c4b/README.md#L38-L40": {
+  "checked": "2026-12-31",
+  "claim": "C09.19",
+  "detail": "README.md L38-L40",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/08108d86a8c4fa0808f69baac57c72aff46f8c4b/detect.py": {
+  "checked": "2026-12-31",
+  "claim": "C09.19",
+  "detail": "detect.py",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/08108d86a8c4fa0808f69baac57c72aff46f8c4b/experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py#L1-L9": {
+  "checked": "2026-12-31",
+  "claim": "C10.26",
+  "detail": "experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py L1-L9",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/08108d86a8c4fa0808f69baac57c72aff46f8c4b/experiments/SpecificTests/CT-01-iri-template-drift/README.md#L50-L52": {
+  "checked": "2026-12-31",
+  "claim": "C14.27",
+  "detail": "experiments/SpecificTests/CT-01-iri-template-drift/README.md L50-L52",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/08108d86a8c4fa0808f69baac57c72aff46f8c4b/experiments/SpecificTests/CT-32-property-outside-its-domain/README.md": {
+  "checked": "2026-12-31",
+  "claim": "C10.27",
+  "detail": "experiments/SpecificTests/CT-32-property-outside-its-domain/README.md",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/08108d86a8c4fa0808f69baac57c72aff46f8c4b/experiments/SpecificTests/CT-39-finding-names-something-findable/README.md#L1": {
+  "checked": "2026-12-31",
+  "claim": "C08.30",
+  "detail": "experiments/SpecificTests/CT-39-finding-names-something-findable/README.md L1",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/08108d86a8c4fa0808f69baac57c72aff46f8c4b/experiments/SpecificTests/REVIEW.md#L32-L41": {
+  "checked": "2026-12-31",
+  "claim": "C09.17",
+  "detail": "experiments/SpecificTests/REVIEW.md L32-L41",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/08108d86a8c4fa0808f69baac57c72aff46f8c4b/ontology-suite.yml": {
+  "checked": "2026-12-31",
+  "claim": "C09.21",
+  "detail": "ontology-suite.yml",
   "ok": true
  },
  "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d078a118959760409e13076650c2d62a4f6dc90/detect.py#L115-L128": {
   "checked": "2026-12-31",
   "claim": "C14.39",
   "detail": "detect.py L115-L128",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/README.md#L22": {
-  "checked": "2026-12-31",
-  "claim": "C14.21",
-  "detail": "README.md L22",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/README.md#L38-L40": {
-  "checked": "2026-12-31",
-  "claim": "C09.19",
-  "detail": "README.md L38-L40",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/detect.py": {
-  "checked": "2026-12-31",
-  "claim": "C09.19",
-  "detail": "detect.py",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py#L1-L9": {
-  "checked": "2026-12-31",
-  "claim": "C10.26",
-  "detail": "experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py L1-L9",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/CT-01-iri-template-drift/README.md#L50-L52": {
-  "checked": "2026-12-31",
-  "claim": "C14.27",
-  "detail": "experiments/SpecificTests/CT-01-iri-template-drift/README.md L50-L52",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/CT-32-property-outside-its-domain/README.md": {
-  "checked": "2026-12-31",
-  "claim": "C10.27",
-  "detail": "experiments/SpecificTests/CT-32-property-outside-its-domain/README.md",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/CT-39-finding-names-something-findable/README.md#L1": {
-  "checked": "2026-12-31",
-  "claim": "C08.30",
-  "detail": "experiments/SpecificTests/CT-39-finding-names-something-findable/README.md L1",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/REVIEW.md#L32-L41": {
-  "checked": "2026-12-31",
-  "claim": "C09.17",
-  "detail": "experiments/SpecificTests/REVIEW.md L32-L41",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/ontology-suite.yml": {
-  "checked": "2026-12-31",
-  "claim": "C09.21",
-  "detail": "ontology-suite.yml",
   "ok": true
  },
  "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/7deaf86a523fb313ccf47572df4e7276c779e28e/README.md#L31": {
@@ -299,84 +299,6 @@
   "detail": "commit fb24a3d",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/ACME_ROBOTICS_WALKTHROUGH.md#L73": {
-  "checked": "2026-12-31",
-  "claim": "C10.24",
-  "detail": "docs/ACME_ROBOTICS_WALKTHROUGH.md L73",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/EXTENDING.md#L29": {
-  "checked": "2026-12-31",
-  "claim": "C07.13",
-  "detail": "docs/EXTENDING.md L29",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REASONING.md#L134": {
-  "checked": "2026-12-31",
-  "claim": "C14.21",
-  "detail": "docs/REASONING.md L134",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REPORTS.md#L18": {
-  "checked": "2026-12-31",
-  "claim": "C14.21",
-  "detail": "docs/REPORTS.md L18",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REPORTS.md#L8": {
-  "checked": "2026-12-31",
-  "claim": "C05.02",
-  "detail": "docs/REPORTS.md L8",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/UPDATING.md#L1": {
-  "checked": "2026-12-31",
-  "claim": "C12.16",
-  "detail": "docs/UPDATING.md L1",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/ontology_suite/cli.py#L248-L319": {
-  "checked": "2026-12-31",
-  "claim": "C09.08",
-  "detail": "ontology_suite/cli.py L248-L319",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/ontology_suite/reasoning/backends/external_backend.py#L140-L155": {
-  "checked": "2026-12-31",
-  "claim": "C14.08",
-  "detail": "ontology_suite/reasoning/backends/external_backend.py L140-L155",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/ontology_suite/versioning/rename_detection.py#L25-L30": {
-  "checked": "2026-12-31",
-  "claim": "C12.06",
-  "detail": "ontology_suite/versioning/rename_detection.py L25-L30",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/pyproject.toml#L93-L94": {
-  "checked": "2026-12-31",
-  "claim": "C07.16",
-  "detail": "pyproject.toml L93-L94",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/tests/test_check_coverage.py#L104-L106": {
-  "checked": "2026-12-31",
-  "claim": "C08.04",
-  "detail": "tests/test_check_coverage.py L104-L106",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/tests/test_check_coverage.py#L98-L101": {
-  "checked": "2026-12-31",
-  "claim": "C08.04",
-  "detail": "tests/test_check_coverage.py L98-L101",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/uv.lock#L861-L862": {
-  "checked": "2026-12-31",
-  "claim": "C07.04",
-  "detail": "uv.lock L861-L862",
-  "ok": true
- },
  "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/749af3e1be749ace3aab3ea4b492d72b3b21dbde/ontology_suite/pipeline.py#L141-L168": {
   "checked": "2026-12-31",
   "claim": "C07.27",
@@ -393,6 +315,84 @@
   "checked": "2026-12-31",
   "claim": "C07.17",
   "detail": "uv.lock L167-L168",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/docs/ACME_ROBOTICS_WALKTHROUGH.md#L73": {
+  "checked": "2026-12-31",
+  "claim": "C10.24",
+  "detail": "docs/ACME_ROBOTICS_WALKTHROUGH.md L73",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/docs/EXTENDING.md#L29": {
+  "checked": "2026-12-31",
+  "claim": "C07.13",
+  "detail": "docs/EXTENDING.md L29",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/docs/REASONING.md#L134": {
+  "checked": "2026-12-31",
+  "claim": "C14.21",
+  "detail": "docs/REASONING.md L134",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/docs/REPORTS.md#L18": {
+  "checked": "2026-12-31",
+  "claim": "C14.21",
+  "detail": "docs/REPORTS.md L18",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/docs/REPORTS.md#L8": {
+  "checked": "2026-12-31",
+  "claim": "C05.02",
+  "detail": "docs/REPORTS.md L8",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/docs/UPDATING.md#L1": {
+  "checked": "2026-12-31",
+  "claim": "C12.16",
+  "detail": "docs/UPDATING.md L1",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/ontology_suite/cli.py#L248-L319": {
+  "checked": "2026-12-31",
+  "claim": "C09.08",
+  "detail": "ontology_suite/cli.py L248-L319",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/ontology_suite/reasoning/backends/external_backend.py#L149-L164": {
+  "checked": "2026-12-31",
+  "claim": "C14.08",
+  "detail": "ontology_suite/reasoning/backends/external_backend.py L149-L164",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/ontology_suite/versioning/rename_detection.py#L25-L30": {
+  "checked": "2026-12-31",
+  "claim": "C12.06",
+  "detail": "ontology_suite/versioning/rename_detection.py L25-L30",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/pyproject.toml#L97-L98": {
+  "checked": "2026-12-31",
+  "claim": "C07.16",
+  "detail": "pyproject.toml L97-L98",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/tests/test_check_coverage.py#L104-L106": {
+  "checked": "2026-12-31",
+  "claim": "C08.04",
+  "detail": "tests/test_check_coverage.py L104-L106",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/tests/test_check_coverage.py#L98-L101": {
+  "checked": "2026-12-31",
+  "claim": "C08.04",
+  "detail": "tests/test_check_coverage.py L98-L101",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/8b57e0c5ea7e685fae6d3da5fc64fa62891d3057/uv.lock#L861-L862": {
+  "checked": "2026-12-31",
+  "claim": "C07.04",
+  "detail": "uv.lock L861-L862",
   "ok": true
  },
  "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/d0ba3679644360c31118295f9ba8738c85111e95/pyproject.toml#L14": {
@@ -515,103 +515,103 @@
   "detail": "README.md L86",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/CHANGELOG.md#L1110": {
-  "checked": "2026-12-31",
-  "claim": "C08.10",
-  "detail": "CHANGELOG.md L1110",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/CHANGELOG.md#L1160": {
-  "checked": "2026-12-31",
-  "claim": "C08.11",
-  "detail": "CHANGELOG.md L1160",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/CHANGELOG.md#L719-L720": {
-  "checked": "2026-12-31",
-  "claim": "C08.01",
-  "detail": "CHANGELOG.md L719-L720",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/CHANGELOG.md#L726": {
-  "checked": "2026-12-31",
-  "claim": "C08.03",
-  "detail": "CHANGELOG.md L726",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/CHANGELOG.md#L740": {
-  "checked": "2026-12-31",
-  "claim": "C08.34",
-  "detail": "CHANGELOG.md L740",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/CHANGELOG.md#L857": {
-  "checked": "2026-12-31",
-  "claim": "C08.01",
-  "detail": "CHANGELOG.md L857",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/CHANGELOG.md#L941": {
-  "checked": "2026-12-31",
-  "claim": "C08.09",
-  "detail": "CHANGELOG.md L941",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/CHANGELOG.md#L985": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/CHANGELOG.md#L1002": {
   "checked": "2026-12-31",
   "claim": "C08.08",
-  "detail": "CHANGELOG.md L985",
+  "detail": "CHANGELOG.md L1002",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/README.md#L86-L87": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/CHANGELOG.md#L1127": {
+  "checked": "2026-12-31",
+  "claim": "C08.10",
+  "detail": "CHANGELOG.md L1127",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/CHANGELOG.md#L1177": {
+  "checked": "2026-12-31",
+  "claim": "C08.11",
+  "detail": "CHANGELOG.md L1177",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/CHANGELOG.md#L736-L737": {
+  "checked": "2026-12-31",
+  "claim": "C08.01",
+  "detail": "CHANGELOG.md L736-L737",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/CHANGELOG.md#L743": {
+  "checked": "2026-12-31",
+  "claim": "C08.03",
+  "detail": "CHANGELOG.md L743",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/CHANGELOG.md#L757": {
+  "checked": "2026-12-31",
+  "claim": "C08.34",
+  "detail": "CHANGELOG.md L757",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/CHANGELOG.md#L874": {
+  "checked": "2026-12-31",
+  "claim": "C08.01",
+  "detail": "CHANGELOG.md L874",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/CHANGELOG.md#L958": {
+  "checked": "2026-12-31",
+  "claim": "C08.09",
+  "detail": "CHANGELOG.md L958",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/README.md#L86-L87": {
   "checked": "2026-12-31",
   "claim": "C14.21",
   "detail": "README.md L86-L87",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/package-lock.json#L6705-L6706": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/package-lock.json#L6705-L6706": {
   "checked": "2026-12-31",
   "claim": "C07.33",
   "detail": "package-lock.json L6705-L6706",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/package.json#L518": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/package.json#L518": {
   "checked": "2026-12-31",
   "claim": "C07.04",
   "detail": "package.json L518",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/resources/checks-registry/repairs/manifest.json": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/resources/checks-registry/repairs/manifest.json": {
   "checked": "2026-12-31",
   "claim": "C08.07",
   "detail": "resources/checks-registry/repairs/manifest.json",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/src/checks/malformed.ts#L10-L15": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/src/checks/malformed.ts#L10-L15": {
   "checked": "2026-12-31",
   "claim": "C08.03",
   "detail": "src/checks/malformed.ts L10-L15",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/src/checks/modellingGuidance.test.ts#L20-L24": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/src/checks/modellingGuidance.test.ts#L20-L24": {
   "checked": "2026-12-31",
   "claim": "C08.03",
   "detail": "src/checks/modellingGuidance.test.ts L20-L24",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/src/checks/registryCoverage.test.ts#L33-L61": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/src/checks/registryCoverage.test.ts#L101-L109": {
   "checked": "2026-12-31",
   "claim": "C08.05",
-  "detail": "src/checks/registryCoverage.test.ts L33-L61",
+  "detail": "src/checks/registryCoverage.test.ts L101-L109",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/src/checks/registryCoverage.test.ts#L99-L107": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/src/checks/registryCoverage.test.ts#L33-L65": {
   "checked": "2026-12-31",
   "claim": "C08.05",
-  "detail": "src/checks/registryCoverage.test.ts L99-L107",
+  "detail": "src/checks/registryCoverage.test.ts L33-L65",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/src/checks/shaclRunner.ts#L28-L34": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/45463b66037eb5f69eed87af415f28fae1a2c20a/src/checks/shaclRunner.ts#L28-L34": {
   "checked": "2026-12-31",
   "claim": "C11.26",
   "detail": "src/checks/shaclRunner.ts L28-L34",

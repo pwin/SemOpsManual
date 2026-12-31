@@ -106,11 +106,13 @@ folders, still ran them.
 a query the registry has no entry for, the suite names no checks, so every query
 runs and the unnamed ones come back `UNMAPPED`, 491 of them again
 ([issue #18](https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/18)).
-*On 0.34.0 or 0.35.0:* the merged registry of §8.4, which names every check you
-mean to run. A related edge in SemOps System is still open: when every finding
-is `UNMAPPED`, two checks' findings on the same focus, path and value merge into
-one row, and one message is lost
-([#187](https://github.com/pwin/SemopsSystem/issues/187)).
+A related edge went with it: once every finding was `UNMAPPED`, two checks'
+findings on the same focus, path and value merged into one row, keeping one
+message. SemOps System 0.39.1 and the suite's 0.35.2 keep them apart, by the
+query or shape each came from
+([#187](https://github.com/pwin/SemopsSystem/issues/187)), and the run reports
+512, the findings the embedded registry gives. *On 0.34.0 or 0.35.0:* the merged
+registry of §8.4, which names every check you mean to run.
 
 ### A scoped run could not see that the reasoner did not run (fixed in 0.24.0)
 

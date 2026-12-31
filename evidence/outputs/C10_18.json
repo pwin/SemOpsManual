@@ -1,7 +1,7 @@
 {
  "id": "C10.18",
  "status": "PASS",
- "detail": "suite 0.35.1: step 2: 549 findings (66 V, 363 W, 120 I); step 3: 55 findings (12 V, 40 W, 3 I); REA-021, REA-022 present; REA-020 absent",
+ "detail": "suite 0.35.2: step 2: 549 findings (66 V, 363 W, 120 I); step 3: 55 findings (12 V, 40 W, 3 I); REA-021, REA-022 present; REA-020 absent",
  "ran": "2026-12-31",
  "steps": [
   {
@@ -14,14 +14,14 @@
   {
    "cmd": "ontology-quality-suite data work/C10_18/employees.ttl --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --engine sparql --out-dir work/C10_18/all --fail-on never --reports minimal",
    "rc": 0,
-   "seconds": 2.2,
+   "seconds": 2.9,
    "stdout": "Findings: 549 total (66 Violation, 363 Warning, 120 Info)\nReports written to: ./work/C10_18/all\n  - work/C10_18/all/findings.txt (start here -- what, where, and the source line)\n  - work/C10_18/all/full_results.csv\n",
    "stderr": ""
   },
   {
    "cmd": "ontology-quality-suite data work/C10_18/employees.ttl --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --engine sparql --own-namespace https://acme.example.org/ --out-dir work/C10_18/own --fail-on never --reports minimal",
    "rc": 0,
-   "seconds": 1.7,
+   "seconds": 2.2,
    "stdout": "Findings: 55 total (12 Violation, 40 Warning, 3 Info)\nReports written to: ./work/C10_18/own\n  - work/C10_18/own/findings.txt (start here -- what, where, and the source line)\n  - work/C10_18/own/full_results.csv\n",
    "stderr": ""
   },
@@ -29,7 +29,7 @@
    "cmd": "python scripts/summarise_findings.py work/C10_18/own/full_results.csv",
    "rc": 0,
    "seconds": 0.1,
-   "stdout": "  2 x CNF-005  Info      Ontology class never populated\n 10 x DAT-002  Warning   Dangling IRI reference\n  1 x LOG-001  Violation Class disjoint with its own ancestor\n  1 x QUA-001  Warning   Class or property missing rdfs:label\n  9 x QUA-004  Warning   Resource missing skos:prefLabel\n  9 x QUA-009  Warning   Class or property without one skos:prefLabel per language\n  9 x QUA-010  Warning   Class or property without a skos:definition\n  1 x REA-021  Violation Class found unsatisfiable by an external DL reasoner\n  1 x REA-022  Info      External DL reasoner unavailable -- only the OWL2-RL closure checks ran\n  1 x STR-003  Warning   Property missing both domain and range\n 10 x STR-006  Violation Untyped object of a triple\n  1 x STY-002  Warning   Property name not lowerCamelCase\ntotal 55: 12 Violation, 40 Warning, 3 Info\n",
+   "stdout": "  2 x CNF-005  Info      Ontology class never populated\n 10 x DAT-002  Warning   Dangling IRI reference\n  1 x LOG-001  Violation Class disjoint with its own ancestor\n  1 x QUA-001  Warning   Class or property missing rdfs:label\n  9 x QUA-004  Warning   Resource missing skos:prefLabel\n  9 x QUA-009  Warning   Class or property without one skos:prefLabel per language\n  9 x QUA-010  Warning   Class or property without a skos:definition\n  1 x REA-021  Violation Class found unsatisfiable by OWL2 reasoning\n  1 x REA-022  Info      OWL2 DL reasoning incomplete -- some questions left undecided\n  1 x STR-003  Warning   Property missing both domain and range\n 10 x STR-006  Violation Untyped object of a triple\n  1 x STY-002  Warning   Property name not lowerCamelCase\ntotal 55: 12 Violation, 40 Warning, 3 Info\n",
    "stderr": ""
   }
  ]

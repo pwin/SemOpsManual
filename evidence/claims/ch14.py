@@ -117,7 +117,7 @@ CLAIMS = [
                  "building foaf:primaryTopic. The exact tallies, including any loads that go the other way, are "
                  "recorded rather than asserted",
           sources=[src("suite reasoning/backends/external_backend.py: a fresh TemporaryDirectory, loaded by path",
-                       file("suite", "ontology_suite/reasoning/backends/external_backend.py", "140-155"),
+                       file("suite", "ontology_suite/reasoning/backends/external_backend.py", "149-164"),
                        "onto = world.get_ontology(str(owl_path)).load()")],
           notes="HermiT is never called here: the failure, when it comes, is in loading."),
 

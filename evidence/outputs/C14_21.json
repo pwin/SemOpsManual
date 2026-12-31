@@ -1,7 +1,7 @@
 {
  "id": "C14.21",
  "status": "PASS",
- "detail": "suite 0.35.1: step 1 output has none of 'runs pyshacl', 'not a default dependency'",
+ "detail": "suite 0.35.2: step 1 output has none of 'runs pyshacl', 'not a default dependency'",
  "ran": "2026-12-31",
  "steps": [
   {

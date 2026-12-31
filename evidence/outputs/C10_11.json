@@ -42,7 +42,7 @@
   {
    "cmd": "python scripts/compare_ntriples.py work/C10_11/bad-mbox.nt work/C10_11/bad-mbox.nt",
    "rc": 0,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "stdout": "work/C10_11/bad-mbox.nt: 32 triples\nwork/C10_11/bad-mbox.nt: 32 triples\nisomorphic: True\n",
    "stderr": ""
   },
