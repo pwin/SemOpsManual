@@ -7,7 +7,7 @@
   {
    "cmd": "ontology-quality-suite triplify --csv-dir fixtures/acme_robotics --queries fixtures/acme_robotics --out-dir work/C10_17/out",
    "rc": 0,
-   "seconds": 1.5,
+   "seconds": 1.4,
    "stdout": "Triplified 1 file(s) into ./work/C10_17/out\n  - work/C10_17/out/employees.ttl\n",
    "stderr": ""
   }

@@ -1,7 +1,7 @@
 {
  "id": "C10.18",
  "status": "PASS",
- "detail": "suite 0.35.2: step 2: 549 findings (66 V, 363 W, 120 I); step 3: 55 findings (12 V, 40 W, 3 I); REA-021, REA-022 present; REA-020 absent",
+ "detail": "suite 0.35.3: step 2: 549 findings (66 V, 363 W, 120 I); step 3: 55 findings (12 V, 40 W, 3 I); REA-021, REA-022 present; REA-020 absent",
  "ran": "2026-12-31",
  "steps": [
   {
@@ -14,14 +14,14 @@
   {
    "cmd": "ontology-quality-suite data work/C10_18/employees.ttl --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --engine sparql --out-dir work/C10_18/all --fail-on never --reports minimal",
    "rc": 0,
-   "seconds": 2.9,
+   "seconds": 2.7,
    "stdout": "Findings: 549 total (66 Violation, 363 Warning, 120 Info)\nReports written to: ./work/C10_18/all\n  - work/C10_18/all/findings.txt (start here -- what, where, and the source line)\n  - work/C10_18/all/full_results.csv\n",
    "stderr": ""
   },
   {
    "cmd": "ontology-quality-suite data work/C10_18/employees.ttl --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --engine sparql --own-namespace https://acme.example.org/ --out-dir work/C10_18/own --fail-on never --reports minimal",
    "rc": 0,
-   "seconds": 2.2,
+   "seconds": 2.0,
    "stdout": "Findings: 55 total (12 Violation, 40 Warning, 3 Info)\nReports written to: ./work/C10_18/own\n  - work/C10_18/own/findings.txt (start here -- what, where, and the source line)\n  - work/C10_18/own/full_results.csv\n",
    "stderr": ""
   },

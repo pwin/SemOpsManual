@@ -6,11 +6,11 @@
   "dependencies": {
     "@types/n3": "1.26.6",
     "@types/node": "26.6.5",
-    "holos-wasm-node": "0.39.1",
+    "holos-wasm-node": "0.39.2",
     "n3": "2.13.12",
     "ontology-suite": "0.20.0",
-    "semops-wasm-node": "0.39.1",
-    "shacl-wasm-node": "0.39.1",
+    "semops-wasm-node": "0.39.2",
+    "shacl-wasm-node": "0.39.2",
     "tsx": "4.23.15",
     "typescript": "7.0.2"
   }
