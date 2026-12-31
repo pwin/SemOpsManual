@@ -14,7 +14,7 @@
   {
    "cmd": "ontology-quality-suite ontology --ontology work/C08_14/acme.ttl --out-dir work/C08_14/gate --fail-on Violation --reports minimal",
    "rc": 1,
-   "seconds": 1.4,
+   "seconds": 1.3,
    "stdout": "Findings: 2 total (2 Violation, 0 Warning, 0 Info)\nReports written to: ./work/C08_14/gate\n  - work/C08_14/gate/findings.txt (start here -- what, where, and the source line)\n  - work/C08_14/gate/full_results.csv\n",
    "stderr": ""
   }

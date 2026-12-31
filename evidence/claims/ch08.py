@@ -395,20 +395,21 @@ CLAIMS = [
                        "the separate testing repo's CI gate config named eight CMP-* queries, its merged registry "
                        "declared 61 checks, and the gate reported a clean run")]),
 
-    Claim("C08.24", "With @builtin and a one-entry registry: every built-in finding UNMAPPED, and from 0.34.0 none", "08",
+    Claim("C08.24", "With @builtin and a one-entry registry, every built-in finding is UNMAPPED (none at 0.34.0 and 0.35.0)", "08",
           (F, "**But the registry still replaces rather than composes.**"), "run",
           steps=[Step(TRIPLIFY),
                  Step(f"{SUITE} checks --ontology {V1} --data {{work}}/employees.ttl {CUSTOM} --sparql @builtin "
                       f"--engine sparql --out-dir {{work}}/out --reports minimal --fail-on never")],
-          check=by_version((0, 34, 0), checks(totals(1, 0, 0, 0, 0), lacks(1, "UNMAPPED")),
-                           checks(totals(1, 491), _unmapped("out/full_results.csv", 491))),
-          checks="up to 0.33.x, 491 findings, every one with check id UNMAPPED; each keeps its severity and (all "
-                 "but two) its message; none has a title or remediation. From 0.34.0, no findings at all, and "
-                 "nothing on the console says why: the built-in checks have no entry in the registry, so the "
-                 "suite does not ask SemOps System to run them",
-          notes="0.34.0 hands the checks to one so.check_text call, with checks= set to the registry's ids, which "
-                "here is ACM-001 alone. `semops check` with the same registry and both query folders still runs "
-                "the built-in queries and reports their findings as UNMAPPED.",
+          check=by_version((0, 35, 1), checks(totals(1, 491), _unmapped("out/full_results.csv", 491)),
+                           by_version((0, 34, 0), checks(totals(1, 0, 0, 0, 0), lacks(1, "UNMAPPED")),
+                                      checks(totals(1, 491), _unmapped("out/full_results.csv", 491)))),
+          checks="491 findings, every one with check id UNMAPPED; each keeps its severity and (all but two) its "
+                 "message; none has a title or remediation. So up to 0.33.x and from 0.35.1; at 0.34.0 and "
+                 "0.35.0, no findings at all, and nothing on the console said why",
+          notes="0.34.0 handed the checks to one so.check_text call, with checks= set to the registry's ids, "
+                "here ACM-001 alone, and SemOps System keeps only the checks named. Found while measuring this "
+                "edition and fixed in 0.35.1 (suite #18): when a query folder holds a query the registry has no "
+                "entry for, the suite names no checks, so every query runs, as `semops check` runs them.",
           needs=["tarka-cli"]),
 
     Claim("C08.25", "A merged registry names every finding, and ACM-001 fires on its fault only", "08",

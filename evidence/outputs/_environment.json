@@ -1,7 +1,7 @@
 {
  "python": "3.12.13",
  "platform": "Windows 11 (AMD64)",
- "PyPI ontology-quality-suite": "0.35.0",
+ "PyPI ontology-quality-suite": "0.35.1",
  "PyPI semops-system": "0.39.0",
  "PyPI shacl": "0.39.0",
  "PyPI holosdb": "0.39.0",

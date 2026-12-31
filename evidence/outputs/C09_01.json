@@ -1,7 +1,7 @@
 {
  "id": "C09.01",
  "status": "PASS",
- "detail": "step 1 exits non-zero (1); suite 0.35.0: gate/full_results.csv: {'LOG-001': 1, 'REA-021': 1, 'REA-022': 1}",
+ "detail": "step 1 exits non-zero (1); suite 0.35.1: gate/full_results.csv: {'LOG-001': 1, 'REA-021': 1, 'REA-022': 1}",
  "ran": "2026-12-31",
  "steps": [
   {

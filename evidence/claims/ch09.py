@@ -249,8 +249,8 @@ CLAIMS = [
           check=has(0, "167 passed, 10 skipped"), checks="pytest reports 167 passed, 10 skipped",
           needs=["testing-repo"],
           notes="Set EVIDENCE_TESTING_REPO to a clone of the testing repository at "
-                f"[01a4fa1]({commit('testing', '01a4fa12031100f8b274bbd9ec8ba77f094480e2')}). It installs the suite "
-                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.35.0 here), and the run "
+                f"[6d16be7]({commit('testing', '6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409')}). It installs the suite "
+                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.35.1 here), and the run "
                 "resolved semops-system 0.39.0 from the testing repository's own lock. The test more than 0.33.0's "
                 "166 pins what the default reasoner says of fixture 06's ill-typed literal from 0.35.0: an "
                 "inconsistency, REA-020; the test that HermiT refuses it now asks for HermiT by name. The competency tests no "

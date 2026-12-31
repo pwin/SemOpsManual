@@ -203,64 +203,64 @@
   "detail": "tarka/README.md L48",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/README.md#L22": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d078a118959760409e13076650c2d62a4f6dc90/detect.py#L115-L128": {
+  "checked": "2026-12-31",
+  "claim": "C14.39",
+  "detail": "detect.py L115-L128",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/README.md#L22": {
   "checked": "2026-12-31",
   "claim": "C14.21",
   "detail": "README.md L22",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/README.md#L38-L40": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/README.md#L38-L40": {
   "checked": "2026-12-31",
   "claim": "C09.19",
   "detail": "README.md L38-L40",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/detect.py": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/detect.py": {
   "checked": "2026-12-31",
   "claim": "C09.19",
   "detail": "detect.py",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py#L1-L9": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py#L1-L9": {
   "checked": "2026-12-31",
   "claim": "C10.26",
   "detail": "experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py L1-L9",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/CT-01-iri-template-drift/README.md#L50-L52": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/CT-01-iri-template-drift/README.md#L50-L52": {
   "checked": "2026-12-31",
   "claim": "C14.27",
   "detail": "experiments/SpecificTests/CT-01-iri-template-drift/README.md L50-L52",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/CT-32-property-outside-its-domain/README.md": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/CT-32-property-outside-its-domain/README.md": {
   "checked": "2026-12-31",
   "claim": "C10.27",
   "detail": "experiments/SpecificTests/CT-32-property-outside-its-domain/README.md",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/CT-39-finding-names-something-findable/README.md#L1": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/CT-39-finding-names-something-findable/README.md#L1": {
   "checked": "2026-12-31",
   "claim": "C08.30",
   "detail": "experiments/SpecificTests/CT-39-finding-names-something-findable/README.md L1",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/REVIEW.md#L32-L41": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/REVIEW.md#L32-L41": {
   "checked": "2026-12-31",
   "claim": "C09.17",
   "detail": "experiments/SpecificTests/REVIEW.md L32-L41",
   "ok": true
  },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/ontology-suite.yml": {
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/ontology-suite.yml": {
   "checked": "2026-12-31",
   "claim": "C09.21",
   "detail": "ontology-suite.yml",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d078a118959760409e13076650c2d62a4f6dc90/detect.py#L115-L128": {
-  "checked": "2026-12-31",
-  "claim": "C14.39",
-  "detail": "detect.py L115-L128",
   "ok": true
  },
  "https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/7deaf86a523fb313ccf47572df4e7276c779e28e/README.md#L31": {
@@ -299,6 +299,84 @@
   "detail": "commit fb24a3d",
   "ok": true
  },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/ACME_ROBOTICS_WALKTHROUGH.md#L73": {
+  "checked": "2026-12-31",
+  "claim": "C10.24",
+  "detail": "docs/ACME_ROBOTICS_WALKTHROUGH.md L73",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/EXTENDING.md#L29": {
+  "checked": "2026-12-31",
+  "claim": "C07.13",
+  "detail": "docs/EXTENDING.md L29",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REASONING.md#L134": {
+  "checked": "2026-12-31",
+  "claim": "C14.21",
+  "detail": "docs/REASONING.md L134",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REPORTS.md#L18": {
+  "checked": "2026-12-31",
+  "claim": "C14.21",
+  "detail": "docs/REPORTS.md L18",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REPORTS.md#L8": {
+  "checked": "2026-12-31",
+  "claim": "C05.02",
+  "detail": "docs/REPORTS.md L8",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/UPDATING.md#L1": {
+  "checked": "2026-12-31",
+  "claim": "C12.16",
+  "detail": "docs/UPDATING.md L1",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/ontology_suite/cli.py#L248-L319": {
+  "checked": "2026-12-31",
+  "claim": "C09.08",
+  "detail": "ontology_suite/cli.py L248-L319",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/ontology_suite/reasoning/backends/external_backend.py#L140-L155": {
+  "checked": "2026-12-31",
+  "claim": "C14.08",
+  "detail": "ontology_suite/reasoning/backends/external_backend.py L140-L155",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/ontology_suite/versioning/rename_detection.py#L25-L30": {
+  "checked": "2026-12-31",
+  "claim": "C12.06",
+  "detail": "ontology_suite/versioning/rename_detection.py L25-L30",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/pyproject.toml#L93-L94": {
+  "checked": "2026-12-31",
+  "claim": "C07.16",
+  "detail": "pyproject.toml L93-L94",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/tests/test_check_coverage.py#L104-L106": {
+  "checked": "2026-12-31",
+  "claim": "C08.04",
+  "detail": "tests/test_check_coverage.py L104-L106",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/tests/test_check_coverage.py#L98-L101": {
+  "checked": "2026-12-31",
+  "claim": "C08.04",
+  "detail": "tests/test_check_coverage.py L98-L101",
+  "ok": true
+ },
+ "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/uv.lock#L861-L862": {
+  "checked": "2026-12-31",
+  "claim": "C07.04",
+  "detail": "uv.lock L861-L862",
+  "ok": true
+ },
  "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/749af3e1be749ace3aab3ea4b492d72b3b21dbde/ontology_suite/pipeline.py#L141-L168": {
   "checked": "2026-12-31",
   "claim": "C07.27",
@@ -315,84 +393,6 @@
   "checked": "2026-12-31",
   "claim": "C07.17",
   "detail": "uv.lock L167-L168",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/ACME_ROBOTICS_WALKTHROUGH.md#L73": {
-  "checked": "2026-12-31",
-  "claim": "C10.24",
-  "detail": "docs/ACME_ROBOTICS_WALKTHROUGH.md L73",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/EXTENDING.md#L29": {
-  "checked": "2026-12-31",
-  "claim": "C07.13",
-  "detail": "docs/EXTENDING.md L29",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/REASONING.md#L134": {
-  "checked": "2026-12-31",
-  "claim": "C14.21",
-  "detail": "docs/REASONING.md L134",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/REPORTS.md#L18": {
-  "checked": "2026-12-31",
-  "claim": "C14.21",
-  "detail": "docs/REPORTS.md L18",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/REPORTS.md#L8": {
-  "checked": "2026-12-31",
-  "claim": "C05.02",
-  "detail": "docs/REPORTS.md L8",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/UPDATING.md#L1": {
-  "checked": "2026-12-31",
-  "claim": "C12.16",
-  "detail": "docs/UPDATING.md L1",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/ontology_suite/cli.py#L248-L319": {
-  "checked": "2026-12-31",
-  "claim": "C09.08",
-  "detail": "ontology_suite/cli.py L248-L319",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/ontology_suite/reasoning/backends/external_backend.py#L140-L155": {
-  "checked": "2026-12-31",
-  "claim": "C14.08",
-  "detail": "ontology_suite/reasoning/backends/external_backend.py L140-L155",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/ontology_suite/versioning/rename_detection.py#L25-L30": {
-  "checked": "2026-12-31",
-  "claim": "C12.06",
-  "detail": "ontology_suite/versioning/rename_detection.py L25-L30",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/pyproject.toml#L93-L94": {
-  "checked": "2026-12-31",
-  "claim": "C07.16",
-  "detail": "pyproject.toml L93-L94",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/tests/test_check_coverage.py#L104-L106": {
-  "checked": "2026-12-31",
-  "claim": "C08.04",
-  "detail": "tests/test_check_coverage.py L104-L106",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/tests/test_check_coverage.py#L98-L101": {
-  "checked": "2026-12-31",
-  "claim": "C08.04",
-  "detail": "tests/test_check_coverage.py L98-L101",
-  "ok": true
- },
- "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/uv.lock#L861-L862": {
-  "checked": "2026-12-31",
-  "claim": "C07.04",
-  "detail": "uv.lock L861-L862",
   "ok": true
  },
  "https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/d0ba3679644360c31118295f9ba8738c85111e95/pyproject.toml#L14": {

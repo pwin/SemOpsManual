@@ -4,7 +4,7 @@
 #   python -m venv .venv            (or: uv venv .venv)
 #   .venv/bin/pip install -r requirements.txt      (Windows: .venv\Scripts\pip)
 #
-ontology-quality-suite==0.35.0
+ontology-quality-suite==0.35.1
 # The engines, built from one SemOps System commit (https://github.com/pwin/SemopsSystem)
 # at the version its versions.toml names: semops-system carries all of them, and the
 # separate wheels the claims import are published from the same commit.
