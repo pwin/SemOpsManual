@@ -547,7 +547,7 @@ The scoped run also carries a second Violation on `acme:Contractor`:
 <a id="ev-c10-23"></a>*Evidence:* [C10.23 — REA-021 confirms LOG-001 by a different route](../../EVIDENCE.md#c10-23) (reproduced: PASS)
 
 ```
-REA-021 [Violation]  Class found unsatisfiable by an external DL reasoner
+REA-021 [Violation]  Class found unsatisfiable by OWL2 reasoning
    <https://acme.example.org/ns/Contractor> is unsatisfiable: no individual
    can be an instance of it. Found by OWL 2 EL classification.
 ```
@@ -556,9 +556,10 @@ SemOps System's OWL 2 reasoning has independently confirmed what the
 pattern-based `LOG-001` found by a completely different route: a rule-based
 closure and a classifier agreeing on the same contradiction. Two independent
 confirmations of one deliberate flaw is the ideal outcome, and it is why the
-suite runs both rather than choosing. (The title still says *an external DL
-reasoner*. The registry's wording predates 0.35.0, and changing it is
-[an open issue](https://github.com/pwin/SemopsSystem/issues/188).)
+suite runs both rather than choosing. (Up to SemOps System 0.39.0 the title said
+*an external DL reasoner*, written when HermiT was the default; 0.39.1 and the
+suite's 0.35.2 word it for both kinds of reasoning,
+[#188](https://github.com/pwin/SemopsSystem/issues/188).)
 
 Ask for HermiT, with `--reasoner hermit`, and when it starts the same finding
 arrives in HermiT's words, *"acme:Contractor is unsatisfiable (equivalent to

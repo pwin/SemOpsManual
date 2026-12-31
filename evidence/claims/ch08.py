@@ -106,8 +106,8 @@ CLAIMS = [
     Claim("C08.01", "Outline prompts resolve restriction names since 0.14.0", "08",
           (F, "Since 0.14.0 a restriction typed into those prompts resolves its names"), "source",
           sources=[src("extension CHANGELOG, 0.16.0: MAL-003, and Local Checks no longer fails on one",
-                       file("webapp", "CHANGELOG.md", "719-720"), "The statements that use a relative IRI are now reported"),
-                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "857"),
+                       file("webapp", "CHANGELOG.md", "736-737"), "The statements that use a relative IRI are now reported"),
+                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "874"),
                        "search it for the regular expression `<[^:>]+>`"),
                    src("extension commit d480ace (first released in v0.14.0)",
                        commit("webapp", "d480ace5adc99616ca36ca563af8feb3cb2fb99d"))]),
@@ -122,7 +122,7 @@ CLAIMS = [
                        "MDL-002: ex:Veterinarian owl:equivalentClass ex:AnimalDoctor"),
                    src("extension src/checks/malformed.ts (0.16.0)", file("webapp", "src/checks/malformed.ts", "10-15"),
                        "MAL-001: a qualified cardinality written with owl:cardinality (or min/max) beside owl:onClass."),
-                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "726"),
+                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "743"),
                        "this extension's own rather than the registry's")],
           notes="Neither family is in the shared registry.json, which is why the CLI cannot produce them."),
 
@@ -138,10 +138,10 @@ CLAIMS = [
 
     Claim("C08.05", "Eleven checks the editor cannot produce, two held back explicitly", "08",
           (F, "**Eleven go the other way.**"), "source",
-          sources=[src("extension registryCoverage.test.ts, CLI_ONLY", file("webapp", "src/checks/registryCoverage.test.ts", "33-61"),
+          sources=[src("extension registryCoverage.test.ts, CLI_ONLY", file("webapp", "src/checks/registryCoverage.test.ts", "33-65"),
                        "'TQL-004', 'TQL-005',"),
                    src("the same test: a query it cannot run is not counted",
-                       file("webapp", "src/checks/registryCoverage.test.ts", "99-107"),
+                       file("webapp", "src/checks/registryCoverage.test.ts", "101-109"),
                        "make the CLI_ONLY list above assert something false while still passing")],
           notes="CLI_ONLY lists REA-020, REA-021, REA-022, REA-010, REA-011, REA-012, CNF-001, CNF-002, CNF-005, "
                 "TQL-004 and TQL-005: eleven."),
@@ -167,13 +167,13 @@ CLAIMS = [
 
     Claim("C08.08", "Blank nodes cross the repair boundary as skolem IRIs", "08",
           (F, "**It nearly renamed every blank node in the file.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "985"),
+          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "1002"),
                        "Blank nodes now cross the boundary as IRIs and come back as blank nodes"),
                    src("extension commit e4583b9", commit("webapp", "e4583b9a9d47f678bba2e5efaba7b7d0b21ca504"))]),
 
     Claim("C08.09", "A literal's base direction survives a repair since 0.13.12", "08",
           (F, "**It dropped a literal's base direction.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "941"),
+          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "958"),
                        "datatype from `rdf:dirLangString` to `rdf:langString` in the user's own file"),
                    src("extension commit e3364fc (first released in v0.13.12)",
                        commit("webapp", "e3364fc5bf6b7a7c5028d5e868b5b3c12164ae2c"))]),
@@ -183,11 +183,11 @@ CLAIMS = [
           sources=[src("extension commit 71981b4 (first released in v0.13.5)",
                        commit("webapp", "71981b41283528abbd6fa509a2ffa8c3bd231270"),
                        "Stop reading CURIEs out of comments"),
-                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1110"), "a line whose *first* non-space character was `#`")]),
+                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1127"), "a line whose *first* non-space character was `#`")]),
 
     Claim("C08.11", "The unresolved-import warning names where it looked", "08",
           (F, "It now names the directory it searched and how"), "source",
-          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1160"),
+          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1177"),
                        "It now names the directory it searched and how many ontology files it found")]),
 
     Claim("C08.12", "The DSL script type-checks and builds against the npm package", "08",
@@ -395,21 +395,25 @@ CLAIMS = [
                        "the separate testing repo's CI gate config named eight CMP-* queries, its merged registry "
                        "declared 61 checks, and the gate reported a clean run")]),
 
-    Claim("C08.24", "With @builtin and a one-entry registry, every built-in finding is UNMAPPED (none at 0.34.0 and 0.35.0)", "08",
+    Claim("C08.24", "With @builtin and a one-entry registry, every built-in finding is UNMAPPED: 512 from 0.35.2", "08",
           (F, "**But the registry still replaces rather than composes.**"), "run",
           steps=[Step(TRIPLIFY),
                  Step(f"{SUITE} checks --ontology {V1} --data {{work}}/employees.ttl {CUSTOM} --sparql @builtin "
                       f"--engine sparql --out-dir {{work}}/out --reports minimal --fail-on never")],
-          check=by_version((0, 35, 1), checks(totals(1, 491), _unmapped("out/full_results.csv", 491)),
-                           by_version((0, 34, 0), checks(totals(1, 0, 0, 0, 0), lacks(1, "UNMAPPED")),
-                                      checks(totals(1, 491), _unmapped("out/full_results.csv", 491)))),
-          checks="491 findings, every one with check id UNMAPPED; each keeps its severity and (all but two) its "
-                 "message; none has a title or remediation. So up to 0.33.x and from 0.35.1; at 0.34.0 and "
-                 "0.35.0, no findings at all, and nothing on the console said why",
+          check=by_version((0, 35, 2), checks(totals(1, 512, 65, 363, 84), _unmapped("out/full_results.csv", 512)),
+                           by_version((0, 35, 1), checks(totals(1, 491), _unmapped("out/full_results.csv", 491)),
+                                      by_version((0, 34, 0), checks(totals(1, 0, 0, 0, 0), lacks(1, "UNMAPPED")),
+                                                 checks(totals(1, 491), _unmapped("out/full_results.csv", 491))))),
+          checks="from 0.35.2, 512 findings (65 V, 363 W, 84 I), every one with check id UNMAPPED; each keeps its "
+                 "severity and (all but two) its message; none has a title or remediation. 491 up to 0.33.x and "
+                 "at 0.35.1; at 0.34.0 and 0.35.0, no findings at all, and nothing on the console said why",
           notes="0.34.0 handed the checks to one so.check_text call, with checks= set to the registry's ids, "
                 "here ACM-001 alone, and SemOps System keeps only the checks named. Found while measuring this "
                 "edition and fixed in 0.35.1 (suite #18): when a query folder holds a query the registry has no "
-                "entry for, the suite names no checks, so every query runs, as `semops check` runs them.",
+                "entry for, the suite names no checks, so every query runs, as `semops check` runs them. 0.35.2, on "
+                "SemOps System 0.39.1, keeps two unlisted checks' findings on one triple apart (SemOps #187), where "
+                "their one id had merged them: 512, the count and severities the embedded registry gives on the same "
+                "files, and the same findings but for rdflib's blank-node labels.",
           needs=["tarka-cli"]),
 
     Claim("C08.25", "A merged registry names every finding, and ACM-001 fires on its fault only", "08",
@@ -470,7 +474,7 @@ CLAIMS = [
           checks="the script type-checks and builds; CarPart's restriction is on an anonymous [ owl:inverseOf "
                  "car:hasPart ], with Car as the filler, and no named inverse property is minted",
           needs=["node"],
-          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "740"),
+          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "757"),
                        "Manchester's `inverse p some C`, written as OWL 2 does with `[ owl:inverseOf p ]`")]),
 
     Claim("C08.33", "How the editor behaviour was established", "08",
@@ -478,7 +482,7 @@ CLAIMS = [
           notes="A statement of method. The extension's unit tests were run on a Windows checkout of "
                 f"[534ce51]({commit('webapp', '534ce517f9aabc0c27d33f1af5eb85f88296a16f')}) (the 0.16.1 release), "
                 "with core.autocrlf on: 56 files, 509 tests, all passing, which matches the release's own count "
-                f"([CHANGELOG]({file('webapp', 'CHANGELOG.md', '42')})). At 0.16.0 "
+                f"([CHANGELOG]({file('webapp', 'CHANGELOG.md', '59')})). At 0.16.0 "
                 f"([02ffaf6]({commit('webapp', '02ffaf6c35dae3e2b47fff9f723e501d24dc26cf')})) the same run gave 55 "
                 "files and 466 tests, all passing. The DSL claims (C08.12–C08.16, C08.34) are "
                 "reproduced here from the npm package."),
