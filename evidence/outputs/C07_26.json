@@ -1,13 +1,13 @@
 {
  "id": "C07.26",
  "status": "PASS",
- "detail": "step 1 exits non-zero (2); suite 0.33.1: step 1 output contains \"argument --inference: invalid choice: 'owlrl'\"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'",
- "ran": "2026-12-30",
+ "detail": "step 1 exits non-zero (2); suite 0.35.0: step 1 output contains \"argument --inference: invalid choice: 'owlrl'\"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'",
+ "ran": "2026-12-31",
  "steps": [
   {
    "cmd": "ontology-quality-suite checks --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --inference owlrl --out-dir work/C07_26/owlrl --fail-on never --reports minimal",
    "rc": 2,
-   "seconds": 1.1,
+   "seconds": 1.0,
    "stdout": "",
    "stderr": "usage: ontology-quality-suite checks [-h] [--ontology ONTOLOGY] [--data DATA]\n                                     [--import-dir IMPORT_DIR]\n                                     [--exclude-imports] [--allow-network]\n                                     [--shapes SHAPES] [--sparql SPARQL]\n                                     [--registry REGISTRY] [--themes THEMES]\n                                     [--inference {none,rdfs}]\n                                     [--engine {both,sparql,shacl,native,native+sparql}]\n                                     [--out-dir OUT_DIR]\n                                     [--reports {all,minimal}]\n                                     [--fail-on {Violation,Warning,Info,never}]\n                                     [--severity-policy SEVERITY_POLICY]\n                                     [--stringency STRINGENCY]\n                                     [--own-namespace OWN_NAMESPACE] [-v]\nontology-quality-suite checks: error: argument --inference: invalid choice: 'owlrl' (choose from none, rdfs)\n"
   },

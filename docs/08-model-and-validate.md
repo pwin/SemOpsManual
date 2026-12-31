@@ -373,7 +373,7 @@ python -m ontology_suite ontology \
 Real output against the fixture:
 
 ```
-Findings: 2 total (1 Violation, 0 Warning, 1 Info)
+Findings: 3 total (2 Violation, 0 Warning, 1 Info)
 Reports written to: out/ontology
   - out/ontology/findings.txt (start here -- what, where, and the source line)
   - out/ontology/report.html
@@ -384,11 +384,19 @@ That first report is new since the last edition, and it is the one I now read
 first. It says where the finding is, and quotes the line:
 
 ```
-2 finding(s): 1 Violation, 1 Info
+3 finding(s): 2 Violation, 1 Info
 
--- located: 1 finding(s) at 1 place(s) -------------------------------------
+-- located: 3 finding(s) at 2 place(s) -------------------------------------
 
 examples\acme_robotics\acme-org-v1.ttl
+
+  > 20 | <https://acme.example.org/ns/1.0.0>
+    21 |     a owl:Ontology ;
+    22 |     owl:versionIRI <https://acme.example.org/ns/1.0.0> ;
+
+      20  REA-022   Info      semops has no full OWL 2 DL reasoner, and its own
+                              reasoning left undecided whether any other class
+                              is unsatisfiable ...
 
   > 47 | acme:Contractor a owl:Class ;
     48 |     rdfs:subClassOf acme:Employee ;
@@ -396,16 +404,15 @@ examples\acme_robotics\acme-org-v1.ttl
 
       47  LOG-001   Violation Class https://acme.example.org/ns/Contractor is asserted
                               disjoint with its own (transitive) superclass ...
-
--- not located: 1 finding(s) -----------------------------------------------
-
-  REA-022  Info  External DL reasoner unavailable -- only owlrl-based checks ran
+      47  REA-021   Violation <https://acme.example.org/ns/Contractor> is
+                              unsatisfiable ... Found by OWL 2 EL classification.
 ```
 
 | ID | Severity | What it found |
 |---|---|---|
 | `LOG-001` | **Violation** | `acme:Contractor` is disjoint with its own transitive superclass `acme:Employee`, making it unsatisfiable |
-| `REA-022` | Info | The external DL reasoner could not run; only the always-on `owlrl` closure and pattern checks executed |
+| `REA-021` | **Violation** | `acme:Contractor` is unsatisfiable, found again by OWL 2 EL classification |
+| `REA-022` | Info | What that reasoning leaves undecided: whether any other class is unsatisfiable, because some imported axioms are outside OWL 2 EL |
 
 `LOG-001` is the deliberate contradiction, caught without any external
 reasoner. Its message is worth reading in full, because it is a model of what a
@@ -420,37 +427,49 @@ check message should be:
 
 No description-logic background is needed to act on that.
 
-`REA-022` is [Chapter 4](04-from-research-to-industry.md)'s worked example of
-consuming research-grade components responsibly. The DL reasoner failed, and
-rather than crashing, or (far worse) quietly reporting success, the suite
-emitted a first-class finding naming which checks did not run and what that
-costs you in completeness.
+`REA-021` is the same contradiction found a second, independent way, by
+SemOps System's OWL 2 EL classification rather than by a pattern. From suite
+0.35.0 that is what `ontology` reasons with by default: no Java, no HermiT, and
+the same three findings on every run.
 
-Notice that it lands under **not located**, and the report says why: no line in
-your file declares it, because it is a finding about the run, not about a term.
-The locator declines rather than guessing. Hold on to that; it matters again in
+`REA-022` is [Chapter 4](04-from-research-to-industry.md)'s worked example of
+consuming research-grade components responsibly, in its newer form. SemOps
+System's reasoning is not a full DL reasoner, and rather than pass silence off
+as a clean result it says what it could not decide: whether any *other* class
+is unsatisfiable, because 43 of the imported axioms are outside OWL 2 EL. It
+names a DL reasoner as the way to settle it. It is about the ontology, so it
+lands on the ontology's header, line 20.
+
+When an external reasoner is asked for and cannot run, `REA-022` says that
+instead, and lands under **not located**, because it is then a finding about the
+run, not about a term, and no line in your file declares it. The locator
+declines rather than guessing. Hold on to that; it matters again in
 [Chapter 10](10-ingest-and-transform.md) §10.4.
 
-> **You may see a different second finding.** When HermiT runs, `REA-022` is
-> replaced by `REA-021` (`acme:Contractor` is unsatisfiable), a second and
-> independent confirmation of the deliberate contradiction. Up to 0.22.0 a third
-> finding came with it, `REA-020`, saying the whole ontology is inconsistent.
-> That one was wrong. Nothing is asserted to be a Contractor, so the ontology is
-> consistent, and HermiT says so when asked directly. 0.23.0 stops reporting it
+> **You may see a different second finding.** Ask for HermiT, with
+> `--reasoner hermit` (up to 0.34.x the default tried it first), and when it runs
+> you get `LOG-001` and `REA-021` alone: HermiT is a full DL reasoner and leaves
+> nothing undecided, so there is no `REA-022`. Up to 0.22.0 a third finding came
+> with it, `REA-020`, saying the whole ontology is inconsistent. That one was
+> wrong. Nothing is asserted to be a Contractor, so the ontology is consistent,
+> and HermiT says so when asked directly. 0.23.0 stops reporting it
 > ([Chapter 14](14-coverage-and-gaps.md) §14.4); earlier editions counted it as a
-> third confirmation. Which you get depends, of all things, on Python's hash
-> seed. On this fixture `PYTHONHASHSEED=5` ran HermiT in every run I made, and
-> seed 0 failed in nine runs out of ten, because owlready2 fails to load one
-> FOAF property in some orders ([Chapter 14](14-coverage-and-gaps.md) §14.4 has
-> the mechanism, and what is known about the tenth). Unpinned, each run draws a seed,
-> which is why it looked random for so long.
+> third confirmation. Whether HermiT runs at all depends, of all things, on
+> Python's hash seed. On this fixture `PYTHONHASHSEED=5` ran HermiT in every run
+> I made, and seed 0 failed in nine runs out of ten, because owlready2 fails to
+> load one FOAF property in some orders ([Chapter 14](14-coverage-and-gaps.md)
+> §14.4 has the mechanism, and what is known about the tenth). When it fails,
+> `REA-021` goes, and `REA-022` says the reasoner could not run. Unpinned, each
+> run draws a seed, which is why it looked random for so long, and why the
+> default no longer depends on it.
 
 **Or reason without Java.** From SemOps System 0.36.0, HOLOS reasons about
-OWL 2 itself, and SemOps System's `semops check` runs the registry's reasoning
-checks from that rather than from HermiT. Run on the fixture under seed 0, with
-Java hidden as well, it gives the two Violations the suite gives when HermiT
-runs, no `REA-020`, and, from 0.37.2, no `REA-022`: on the fixture alone its own
-reasoning leaves nothing undecided.
+OWL 2 itself, and that is the reasoning the suite's default runs from 0.35.0.
+SemOps System's own `semops check` runs the registry's reasoning checks from it
+too. Run on the fixture under seed 0, with Java hidden as well, it gives the
+same two Violations, no `REA-020`, and, from 0.37.2, no `REA-022`: on the
+fixture alone, without the imports the suite reads, its own reasoning leaves
+nothing undecided.
 
 ```bash
 semops check fixtures/acme_robotics/acme-org-v1.ttl --format csv --out semops.csv
@@ -477,7 +496,8 @@ unsatisfiable: <https://acme.example.org/ns/Contractor>
 follows from the axioms, but outside OWL 2 EL it can miss things, and it says so
 rather than passing silence off as a clean result. That is why `semops check`
 reports `REA-022` when the two vocabularies are checked with the fixture, and not
-on the fixture alone. (0.36.0 reported one on the fixture too, for data ranges
+on the fixture alone, and why the suite's `ontology`, which reads the imports,
+reports one. (0.36.0 reported one on the fixture too, for data ranges
 that no class restricts, which cannot hide an unsatisfiable class.)
 `--fail-on-unsatisfiable` makes `classify` a gate.
 
@@ -485,12 +505,15 @@ that no class restricts, which cannot hide an unsatisfiable class.)
 at all. Its upper bound builds a model, so it is, which is HermiT's answer too
 ([Chapter 14](14-coverage-and-gaps.md) §14.4).
 
-These are SemOps System's commands. The suite's `ontology` still reasons with
-HermiT, and everything above about the hash seed still applies to it.
+These are SemOps System's commands; from 0.35.0 the suite's `ontology` runs the
+same reasoning by default. The hash seed above matters only when you ask for
+HermiT.
 
 **Want a specific OWL2 profile checked?** `--profile EL` (repeatable). It is off
 by default; ask for it explicitly when a downstream consumer needs a lighter
-profile.
+profile. From suite 0.35.0 it reports from SemOps System's profile checker, the
+one behind `semops profile` below, which applies each profile's grammar as the
+W3C writes it.
 
 `semops profile` gives all four verdicts at once, for OWL 2 DL, EL, QL and RL,
 and for each profile a file is not in, every violation with the rule it breaks
@@ -613,12 +636,17 @@ every other machine and wrong again after an upgrade:
 ```
 
 **But the registry still replaces rather than composes.** Add `@builtin` and
-keep `--registry` pointing at the one-entry house registry, and every built-in
-finding comes back `UNMAPPED`: all 491 of them. Each keeps its severity and its
-message but loses its check id, its title and its remediation, because the
-registry you passed has never heard of them. A report in which every row has the
-same id cannot be scoped by check, themed or triaged. The
-practice that works is the testing repository's. Keep a **merged registry**
+keep `--registry` pointing at the one-entry house registry, and up to 0.33.x
+every built-in finding came back `UNMAPPED`: all 491 of them. Each kept its
+severity and its message but lost its check id, its title and its remediation,
+because the registry you passed had never heard of them. A report in which
+every row has the same id cannot be scoped by check, themed or triaged. From
+0.34.0 it is worse: the run reports **nothing at all**, and says nothing about
+why. The suite now asks SemOps System to run the checks its registry names, and
+the built-in ones are not named, so their queries never run
+([issue #18](https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/18),
+and [Chapter 14](14-coverage-and-gaps.md) §14.4). The practice that works, on
+every version, is the testing repository's. Keep a **merged registry**
 (the built-in entries plus your own) as a generated file, pass that to
 `--registry`, and pass both trees to `--sparql`.
 

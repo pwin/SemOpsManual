@@ -87,9 +87,28 @@ as "possible now, and worth piloting", not "solved".
 
 Each of these is real and reproducible at the versions in
 [Chapter 7](07-the-toolchain.md), and none is a reason not to use the tools. All
-are reasons to read this section first. The first four are new, and they share a
+are reasons to read this section first. The first five are new, and they share a
 shape I have come to look for everywhere: **a run that checked nothing, or lost
 the evidence that it could not check, reporting success.**
+
+### A project registry stops the built-in checks running, silently (from 0.34.0)
+
+Pass a project's own `--registry` with `--sparql @builtin`, and up to 0.33.x the
+built-in queries ran and came back `UNMAPPED`
+([Chapter 8](08-model-and-validate.md) §8.4). From 0.34.0 they do not run. The
+suite hands its checks to SemOps System in one call and names the checks to run,
+which are the registry's, so a query with no registry entry is skipped: on the
+fixture the run reports 0 findings where it reported 491, and nothing on the
+console says why. `semops check`, given the same registry and folders, still runs
+them.
+
+*Mitigation:* the merged registry of §8.4, which names every check you mean to
+run, and works on every version. *Suggested improvement:* run every query the
+suite is given, as `semops check` does, or at least warn about one that will not
+run ([issue #18](https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/18)).
+A related edge in SemOps System: when every finding is `UNMAPPED`, two checks'
+findings on the same focus, path and value merge into one row, and one message
+is lost ([#187](https://github.com/pwin/SemopsSystem/issues/187)).
 
 ### A scoped run could not see that the reasoner did not run (fixed in 0.24.0)
 
@@ -163,6 +182,9 @@ A missing column for an optional parameter is a warning.
 
 ### The DL reasoner fails on some hash seeds, not at random
 
+This one now matters only when you ask for HermiT, with `--reasoner hermit`. Up
+to suite 0.34.x the default tried HermiT first; from 0.35.0 it does not (below).
+
 Every edition of this manual, this one included until the last week of writing it,
 said the DL reasoner "starts, or does not, at random". On the fixture it did seem
 to: across this edition's runs HermiT ran five times in ten from `ontology`. When it
@@ -197,7 +219,8 @@ cause, and I would rather say so than offer a third guess. With Java hidden as
 well, the message changes to the operating system's "cannot find the file
 specified", so a genuinely missing Java *is* distinguishable from this.
 
-*Mitigation:* set `PYTHONHASHSEED` for the whole CI job. That doesn't make HermiT
+*Mitigation:* from 0.35.0, the default. If you ask for HermiT, set
+`PYTHONHASHSEED` for the whole CI job. That doesn't make HermiT
 work, but it turns a coin someone tosses for you on every push into one that lands
 the same way nine times in ten. Have the job
 record which verdict it got, `REA-021` or `REA-022`, rather than assume one.
@@ -211,6 +234,11 @@ instead of reporting success. Combine that with the first entry above, though:
 loud only helps if the filter lets you hear it. And the episode is a lesson I
 should have learned from the first: **"random" is usually a cause nobody has found
 yet.**
+
+From suite 0.35.0 none of this reaches the default. `--reasoner auto` reasons
+with SemOps System's own OWL 2 reasoning, and five runs under each of seeds 0 and
+5, with Java hidden, gave `REA-021` and `REA-022` in every one and `REA-020` in
+none. The seed and the Java runtime matter only to `--reasoner hermit`.
 
 ### `REA-020` said "inconsistent" when one class was unsatisfiable (fixed in 0.23.0)
 
@@ -439,9 +467,10 @@ OWL 2 profiles, classifies OWL 2 EL and bounds what OWL 2 DL entails, and
 `acme:Contractor` unsatisfiable under seed 0, which stops HermiT nine runs in
 ten, and with no Java at all ([Ch. 8](08-model-and-validate.md) §8.3). It is
 not a full DL reasoner, and says so: outside OWL 2 EL its answers are sound but
-possibly incomplete, and `REA-022` reports what it left undecided. The suite
-still reasons with HermiT, so the hash seed (§14.4) is still the suite's
-problem.
+possibly incomplete, and `REA-022` reports what it left undecided. From suite
+0.35.0 the suite reasons with it too, by default: `ontology`, `data` and `run`
+give the same answer on every run, with no Java, and HermiT, with its hash seed
+(§14.4), is `--reasoner hermit`.
 
 **Early, but real:** read access policy at the index scan, with classification,
 in an embeddable store (`holosdb`); rule materialisation into a droppable graph

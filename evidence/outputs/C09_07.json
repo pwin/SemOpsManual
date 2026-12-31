@@ -2,7 +2,7 @@
  "id": "C09.07",
  "status": "PASS",
  "detail": "step 1: 0 findings (0 V, 0 W, 0 I); the warning is on stderr, not stdout; all 5 namespaces offered have a scheme",
- "ran": "2026-12-30",
+ "ran": "2026-12-31",
  "steps": [
   {
    "cmd": "ontology-quality-suite checks --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --engine sparql --own-namespace http://example.org/acme# --out-dir work/C09_07/miss --fail-on never --reports minimal",

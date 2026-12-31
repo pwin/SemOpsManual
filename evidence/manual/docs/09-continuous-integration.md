@@ -402,7 +402,7 @@ jobs:
   ontology:
     runs-on: ubuntu-latest
     env:
-      PYTHONHASHSEED: "0"      # docgen's order and the DL reasoner both follow it (Ch. 14 §14.4)
+      PYTHONHASHSEED: "0"      # only --reasoner hermit still follows it (Ch. 14 §14.4)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -469,12 +469,14 @@ diff of the reports in front of you.
 <a id="ev-c09-12"></a>*Evidence:* [C09.12 — The suite pins shacl below 0.4](../../EVIDENCE.md#c09-12) (reproduced: PASS)
 
 Pin one more thing, which isn't a package at all: **`PYTHONHASHSEED`**. Two
-behaviours in this toolchain follow Python's per-process hash randomisation:
-`docgen`'s page order, and whether owlready2 can load FOAF for the DL reasoner
-([Chapter 14](14-coverage-and-gaps.md) §14.4). Set it once, at job level. The page
-order becomes a stable fact, and the reasoner's outcome one that holds nine runs in
-ten instead of a coin toss on every push, so record which it was rather than
-assert it.
+behaviours in this toolchain used to follow Python's per-process hash
+randomisation: `docgen`'s page order, until suite 0.33.0, and whether owlready2
+can load FOAF for the DL reasoner, which the default tried first up to 0.34.x
+([Chapter 14](14-coverage-and-gaps.md) §14.4). From 0.35.0 the default reasons
+with SemOps System, and neither follows it. Set it once, at job level, if you
+ask for HermiT with `--reasoner hermit`: the reasoner's outcome then holds nine
+runs in ten instead of a coin toss on every push, so record which it was rather
+than assert it.
 
 **Upload the reports, and know which one is for whom.** Every report-writing
 command writes one file per audience, and since 0.17.0 no file restates
@@ -574,14 +576,17 @@ python -m ontology_suite run \
 ```
 
 ```
-Findings: 26 total (2 Violation, 22 Warning, 2 Info)
+Findings: 27 total (2 Violation, 22 Warning, 3 Info)
 ```
 
-and it exits 1. The two Violations are `LOG-001`, the deliberate
-`Contractor`/`Employee` contradiction, and `REA-021`, from a run where HermiT
-started.
+and it exits 1, on every run. The two Violations are `LOG-001`, the deliberate
+`Contractor`/`Employee` contradiction, and `REA-021`, the same contradiction
+found by OWL 2 EL classification; the third Info is `REA-022`, naming what that
+classification leaves undecided. From 0.24.0 to 0.34.x, in a run where HermiT
+started, the line read 26 total (2 Violation, 22 Warning, 2 Info): HermiT, when
+it ran, left nothing undecided.
 
-<a id="ev-c09-14"></a>*Evidence:* [C09.14 — run reports 26 findings, one contradiction once, from 0.24.0](../../EVIDENCE.md#c09-14) (reproduced: PASS)
+<a id="ev-c09-14"></a>*Evidence:* [C09.14 — run reports 27 findings, one contradiction once, the same on every run](../../EVIDENCE.md#c09-14) (reproduced: PASS)
 
 Up to 0.23.0 that line read **27 total (3 Violation, …)**, because `LOG-001` was
 reported twice: once from the registry pass over the graph and once from the
@@ -661,15 +666,17 @@ Seventeen fixtures, of which a sample:
 | `09-profile-violations` | `unionOf`, `complementOf`, `minCardinality 4` | `REA-010`, `REA-011`, `REA-012` |
 | `14-blank-node-focus` | untagged labels on anonymous restrictions and an `owl:Axiom` | `STY-003`, with a message |
 
-Re-run for this edition against suite 0.33.1 and SemOps System 0.38.0:
-**166 passed, 10 skipped**. The engine moves changed none of it; the one test more
-than the 165 first recorded is one the repository has gained since. No fixture or
-expectation needed touching, and that is the point of what follows. (To run it
-yourself you need the suite checked out beside it, which is what it tests. The
-competency tests needed an `oxi-gen` build as well until the suite's 0.29.0, whose
-`triplify` runs tarka.)
+Re-run for this edition against suite 0.35.0 and SemOps System 0.39.0:
+**167 passed, 10 skipped**. That is two more than the 165 first recorded. One is a
+test the repository gained earlier. The other came with 0.35.0, whose default
+reasoner calls fixture 06's ill-typed literal an inconsistency (`REA-020`) where
+HermiT refused the file: the test of HermiT's refusal now asks for HermiT by
+name, and a new one pins the default's verdict. No fixture needed touching, and
+that is the point of what follows. (To run it yourself you need the suite
+checked out beside it, which is what it tests. The competency tests needed an
+`oxi-gen` build as well until the suite's 0.29.0, whose `triplify` runs tarka.)
 
-<a id="ev-c09-15"></a>*Evidence:* [C09.15 — The testing repository: 166 passed, 10 skipped](../../EVIDENCE.md#c09-15) (reproduced: PASS)
+<a id="ev-c09-15"></a>*Evidence:* [C09.15 — The testing repository: 167 passed, 10 skipped](../../EVIDENCE.md#c09-15) (reproduced: PASS)
 
 **Assert check identifiers, not counts.** This is the whole trick. A regression
 then shows up as *"`LOG-004` no longer fires"*, a named and actionable failure,
@@ -805,7 +812,7 @@ layers, and a check cannot fire in a stage that never runs it.
 | Stage | What runs | What cannot fire |
 |---|---|---|
 | `checks --ontology` | Registry SHACL + SPARQL over the ontology alone | Conformance (`CNF-*`), reasoning |
-| `data <file> --ontology` | The full pass: registry, ontology-vs-data conformance, `owlrl` closure and HermiT | Nothing, but it is the slowest |
+| `data <file> --ontology` | The full pass: registry, ontology-vs-data conformance, the OWL 2 RL closure and OWL 2 reasoning (HermiT with `--reasoner hermit`) | Nothing, but it is the slowest |
 | `ontology --ontology` | The as-authored evaluation | Everything except profile membership, **and that only with `--profile`** |
 
 `REA-010`/`011`/`012`, the OWL2 profile checks, are the sharp case: they fire only

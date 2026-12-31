@@ -65,15 +65,27 @@ CLAIMS = [
           (F, "**`docgen`'s page order.** Up to suite 0.32, three identical runs gave three"), "run",
           same_as="C13.12"),
 
-    Claim("C14.06", "The reasoner's outcome follows the hash seed", "14",
+    Claim("C14.06", "With --reasoner hermit, the reasoner's outcome follows the hash seed", "14",
           (F, "It is not random, and it is not HermiT."), "run",
           scripts=["scripts/reasoner_seeds.py", "scripts/owlready2_probe.py"],
-          steps=[Step("python scripts/reasoner_seeds.py {work} 10 0 5", timeout=1200)],
+          steps=[Step("python scripts/reasoner_seeds.py {work} 10 0 5 --reasoner hermit", timeout=1200)],
           check=checks(_tally("5", "ran", 9, 10), _tally("0", "did not run", 7, 10),
                        has(0, "could not be run: cannot access local variable 'entity' where it is not associated with a value")),
-          checks="ten runs per seed through the suite: seed 5 runs HermiT in at least 9, seed 0 fails in at least 7. "
+          checks="ten runs per seed through the suite with --reasoner hermit (the default's first choice up to "
+                 "0.34.x): seed 5 runs HermiT in at least 9, seed 0 fails in at least 7. "
                  "The thresholds sit below the recorded tallies on purpose: C14.08 shows the one thing the seed does "
                  "not control, and where the failure happens"),
+
+    Claim("C14.46", "From 0.35.0 the default gives one answer under every seed, with no Java", "14",
+          (F, "From suite 0.35.0 none of this reaches the default."), "run",
+          scripts=["scripts/reasoner_seeds.py", "scripts/without_java.py"],
+          steps=[Step("python scripts/without_java.py python scripts/reasoner_seeds.py {work} 5 0 5 --reasoner auto",
+                      timeout=1200)],
+          check=checks(has(0, "without_java: java on PATH now: none",
+                           "PYTHONHASHSEED=0: REA-021 in 5 of 5, REA-022 in 5 of 5, REA-020 in 0 of 5",
+                           "PYTHONHASHSEED=5: REA-021 in 5 of 5, REA-022 in 5 of 5, REA-020 in 0 of 5")),
+          checks="five runs per seed through the suite with --reasoner auto and Java hidden: REA-021 and REA-022 "
+                 "in every run under seeds 0 and 5, and REA-020 in none"),
 
     Claim("C14.07", "SHACL validates the union of the named graphs", "14",
           (F, "Quad syntaxes parse, and then every named graph and the default graph are merged"), "run",
@@ -109,11 +121,11 @@ CLAIMS = [
                        "onto = world.get_ontology(str(owl_path)).load()")],
           notes="HermiT is never called here: the failure, when it comes, is in loading."),
 
-    Claim("C14.09", "Without Java the message is the operating system's", "14",
+    Claim("C14.09", "With --reasoner hermit and no Java, the message is the operating system's", "14",
           (F, "\"cannot find the file specified\", so a genuinely missing Java *is*"), "run",
           scripts=["scripts/without_java.py"],
           steps=[Step(f"python scripts/without_java.py {SUITE} ontology --ontology {V1} --import-dir {ACME} "
-                      f"--out-dir {{work}}/out --reports minimal", env={"PYTHONHASHSEED": "5"}),
+                      f"--reasoner hermit --out-dir {{work}}/out --reports minimal", env={"PYTHONHASHSEED": "5"}),
                  Step("python scripts/summarise_findings.py {work}/out/full_results.csv --by focus --check REA-022")],
           check=checks(has(0, "without_java: java on PATH now: none"),
                        lambda r: _rea022_message(r, "cannot find the file specified", "entity")),
@@ -125,11 +137,12 @@ CLAIMS = [
           data=["data/reasoner/clean.ttl"],
           scripts=["scripts/hermit_verdict.py"],
           steps=[Step(f"python scripts/hermit_verdict.py {FILES}", env={"PYTHONHASHSEED": "5"}),
-                 Step(f"{SUITE} ontology --ontology {V1} --import-dir {ACME} --out-dir {{work}}/acme --reports minimal",
-                      env={"PYTHONHASHSEED": "5"}),
+                 Step(f"{SUITE} ontology --ontology {V1} --import-dir {ACME} --reasoner hermit --out-dir {{work}}/acme "
+                      f"--reports minimal", env={"PYTHONHASHSEED": "5"}),
                  Step("python scripts/summarise_findings.py {work}/acme/full_results.csv"),
                  Step("python scripts/hermit_verdict.py data/reasoner/clean.ttl"),
-                 Step(f"{SUITE} ontology --ontology data/reasoner/clean.ttl --out-dir {{work}}/clean --reports minimal"),
+                 Step(f"{SUITE} ontology --ontology data/reasoner/clean.ttl --reasoner hermit --out-dir {{work}}/clean "
+                      f"--reports minimal"),
                  Step("python scripts/summarise_findings.py {work}/clean/full_results.csv")],
           check=checks(has(0, "HermiT: consistent", "owl:Nothing among them: True",
                            "https://acme.example.org/ns/Contractor"),
@@ -193,7 +206,7 @@ CLAIMS = [
                  "dependency; from 0.23.0 it says neither",
           sources=[src("suite docs/REPORTS.md says 0.15.0 (see C09.11 for 0.17.0)", file("suite", "docs/REPORTS.md", "18"),
                        "## What changed in 0.15.0"),
-                   src("suite docs/REASONING.md", file("suite", "docs/REASONING.md", "121"),
+                   src("suite docs/REASONING.md", file("suite", "docs/REASONING.md", "134"),
                        "Uses `owlready2` (the `reasoner` extra: `uv sync --extra reasoner`)"),
                    src("suite pyproject.toml at its first commit: owlready2 a base dependency",
                        file("suite", "pyproject.toml", "14", ref="d0ba3679644360c31118295f9ba8738c85111e95"),
@@ -260,8 +273,9 @@ CLAIMS = [
           notes="The shacl CLI's refusal is C11.07; the DSL's two fixes are C08.15 and C08.16."),
     Claim("C14.44", "Closed, in part: reasoning without Java", "14",
           (F, "**Reasoning without Java, in part.**"), "run", same_as="C08.35",
-          notes="C08.36 is the classification, C08.37 the bounds and C08.38 the profile report; C08.17 and C08.19 "
-                "the suite's runs without and with HermiT."),
+          notes="C08.36 is the classification, C08.37 the bounds and C08.38 the profile report; C08.17 is the suite's "
+                "default run on that reasoning from 0.35.0, C14.46 the same under two seeds, and C08.19 the suite's "
+                "run with HermiT."),
     Claim("C14.45", "Documentation drift, corrected in 0.37.0: shacl --help on --inference owl-rl", "14",
           (F, "SemOps System's `shacl --help` says `--inference owl-rl`"), "run", same_as="C11.31"),
     Claim("C14.30", "Early, but real: policy, rules, a triplifier", "14",

@@ -355,16 +355,19 @@ python -m ontology_suite data out/triplify/employees.ttl \
 ```
 
 ```
-Findings: 548 total (66 Violation, 363 Warning, 119 Info)
+Findings: 549 total (66 Violation, 363 Warning, 120 Info)
 ```
 
-Five hundred and forty-eight, and [Chapter 9](09-continuous-integration.md)'s
-lesson applies identically. The Violation count has come down twice, both times
-for a reason worth knowing, and with HermiT running as it is here: 0.22.0
-reported 550 and 68, one more than 0.23.0's 549 and 67 because of the false
-`REA-020` of [Chapter 14](14-coverage-and-gaps.md) §14.4; and 0.24.0 reports
-one fewer again because it stopped counting a single contradiction as two
-`LOG-001`s. Neither drop was a check getting weaker. Scope it:
+Five hundred and forty-nine, the same on every run, and
+[Chapter 9](09-continuous-integration.md)'s lesson applies identically. The
+Violation count has come down twice, both times for a reason worth knowing, and
+both with HermiT running: 0.22.0 reported 550 and 68, one more than 0.23.0's 549
+and 67 because of the false `REA-020` of
+[Chapter 14](14-coverage-and-gaps.md) §14.4; and 0.24.0 reported one fewer again
+because it stopped counting a single contradiction as two `LOG-001`s. Neither
+drop was a check getting weaker. 0.35.0 adds one Info, `REA-022`: the default
+now reasons with SemOps System, which says what its reasoning leaves undecided,
+where HermiT, when it ran, left nothing undecided. Scope it:
 
 ```bash
 python -m ontology_suite data out/triplify/employees.ttl \
@@ -376,11 +379,11 @@ python -m ontology_suite data out/triplify/employees.ttl \
 ```
 
 ```
-Findings: 54 total (12 Violation, 40 Warning, 2 Info)
+Findings: 55 total (12 Violation, 40 Warning, 3 Info)
 ```
 
-Fifty-five up to 0.23.0, for the same reason: the duplicated `LOG-001` was in
-the scoped report too.
+The one more is `REA-022` again. With HermiT running it was 54 from 0.24.0, and
+55 up to 0.23.0, because the duplicated `LOG-001` was in the scoped report too.
 
 Note the namespace here is `https://acme.example.org/`, one level up from the
 ontology's `https://acme.example.org/ns/`, because the data individuals live
@@ -389,7 +392,12 @@ it must cover **both** the schema terms and the instance IRIs. Choosing that
 prefix deliberately is part of designing your IRI scheme, and it is much easier
 to get right at the start than to retrofit.
 
-### 54 or 55, and how the report tells you which from 0.24.0
+### 54 or 55 with HermiT, and how the report tells you which from 0.24.0
+
+Up to 0.34.x the default tried HermiT first, and this section is about what that
+cost. From 0.35.0 HermiT runs only when you ask for it, with `--reasoner hermit`,
+and all of what follows applies to it then. The counts in the story are
+0.23.0's and 0.24.0's, when HermiT came first.
 
 That run gave 55 three times running. The fourth time it gave 54. The missing
 finding is `REA-021`, HermiT's verdict that `acme:Contractor` is unsatisfiable,
@@ -423,9 +431,9 @@ the filter. Two real changes, net zero, invisible to anything watching the
 total. If you keep a recorded count as a regression check -- and you should --
 record the severity split with it, not just the total.
 
-On 0.24.0 the original advice is sound again: if `REA-021` is present you got
-the reasoner, and if `REA-022` is present you did not. On 0.23.0 or earlier it
-is not, and the workaround stands:
+With HermiT asked for, from 0.24.0 the original advice is sound again: if
+`REA-021` is present you got the reasoner, and if `REA-022` is present you did
+not. On 0.23.0 or earlier it is not, and the workaround stands:
 
 - **Run the reasoner's verdict unscoped.** `ontology --ontology … --fail-on
   never` in the same job, asserting no `REA-022` in its `full_results.csv`, puts
@@ -434,7 +442,9 @@ is not, and the workaround stands:
   keep as a canary, as the fixture does, assert that `REA-021` is present.
 
 Both are still worth doing on any version, because they assert on the thing you
-care about rather than on a count.
+care about rather than on a count. The default from 0.35.0 needs neither tell: it
+reports both `REA-021` and `REA-022` on every run, because its `REA-022` says what
+SemOps System's reasoning leaves undecided, not that a reasoner failed to start.
 
 ### What those findings actually say
 
@@ -486,31 +496,39 @@ contractors. As an Info that is right, and genuinely useful: a class that is
 transformation that quietly stopped emitting it. Review it periodically; never
 fail a build on it.
 
-### The reasoner, when it turns up
+### The reasoner's second opinion
 
-When HermiT starts, the scoped run carries one extra finding:
+The scoped run also carries a second Violation on `acme:Contractor`:
 
 ```
 REA-021 [Violation]  Class found unsatisfiable by an external DL reasoner
-   acme:Contractor is unsatisfiable (equivalent to owl:Nothing)
-   according to the hermit reasoner
+   <https://acme.example.org/ns/Contractor> is unsatisfiable: no individual
+   can be an instance of it. Found by OWL 2 EL classification.
 ```
 
-HermiT has independently confirmed what the pattern-based `LOG-001` found by a
-completely different route: a rule-based closure and a real description-logic
-reasoner agreeing on the same contradiction. Two independent confirmations of
-one deliberate flaw is the ideal outcome, and it is why the suite runs both
-rather than choosing.
+SemOps System's OWL 2 reasoning has independently confirmed what the
+pattern-based `LOG-001` found by a completely different route: a rule-based
+closure and a classifier agreeing on the same contradiction. Two independent
+confirmations of one deliberate flaw is the ideal outcome, and it is why the
+suite runs both rather than choosing. (The title still says *an external DL
+reasoner*. The registry's wording predates 0.35.0, and changing it is
+[an open issue](https://github.com/pwin/SemopsSystem/issues/188).)
+
+Ask for HermiT, with `--reasoner hermit`, and when it starts the same finding
+arrives in HermiT's words, *"acme:Contractor is unsatisfiable (equivalent to
+owl:Nothing) according to the hermit reasoner"*, with 548 findings unscoped and
+54 scoped: HermiT leaves nothing undecided, so there is no `REA-022`.
 
 Whether it turns up is decided by Python's hash seed. Earlier editions called it
 per-invocation flakiness, and so did the suite's own walkthrough (*"occasionally
 environment-flaky"*). Across this edition's unpinned runs it did look like a coin
 toss: five in eight for scoped `data`. Pin `PYTHONHASHSEED` and it very nearly
-stops. On this fixture seed 5 gave 55 in every run, and seed 0 gave 54 in nine runs
+stops. On this fixture, at 0.23.0, seed 5 gave 55 in every run, and seed 0 gave 54 in nine runs
 out of ten, because owlready2 fails to load FOAF's `foaf:primaryTopic` in some
 orders, before HermiT is ever called ([Chapter 14](14-coverage-and-gaps.md) §14.4,
 which also says what is known about the tenth). Set the seed for the whole CI job, and have the job
-record which verdict it got rather than assume one.
+record which verdict it got rather than assume one. From 0.35.0 none of that
+touches the default, which gives `REA-021` on every run.
 
 ### Large graphs
 

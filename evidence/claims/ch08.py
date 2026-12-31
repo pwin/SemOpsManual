@@ -106,8 +106,8 @@ CLAIMS = [
     Claim("C08.01", "Outline prompts resolve restriction names since 0.14.0", "08",
           (F, "Since 0.14.0 a restriction typed into those prompts resolves its names"), "source",
           sources=[src("extension CHANGELOG, 0.16.0: MAL-003, and Local Checks no longer fails on one",
-                       file("webapp", "CHANGELOG.md", "707-708"), "The statements that use a relative IRI are now reported"),
-                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "845"),
+                       file("webapp", "CHANGELOG.md", "719-720"), "The statements that use a relative IRI are now reported"),
+                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "857"),
                        "search it for the regular expression `<[^:>]+>`"),
                    src("extension commit d480ace (first released in v0.14.0)",
                        commit("webapp", "d480ace5adc99616ca36ca563af8feb3cb2fb99d"))]),
@@ -122,7 +122,7 @@ CLAIMS = [
                        "MDL-002: ex:Veterinarian owl:equivalentClass ex:AnimalDoctor"),
                    src("extension src/checks/malformed.ts (0.16.0)", file("webapp", "src/checks/malformed.ts", "10-15"),
                        "MAL-001: a qualified cardinality written with owl:cardinality (or min/max) beside owl:onClass."),
-                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "714"),
+                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "726"),
                        "this extension's own rather than the registry's")],
           notes="Neither family is in the shared registry.json, which is why the CLI cannot produce them."),
 
@@ -167,13 +167,13 @@ CLAIMS = [
 
     Claim("C08.08", "Blank nodes cross the repair boundary as skolem IRIs", "08",
           (F, "**It nearly renamed every blank node in the file.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "973"),
+          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "985"),
                        "Blank nodes now cross the boundary as IRIs and come back as blank nodes"),
                    src("extension commit e4583b9", commit("webapp", "e4583b9a9d47f678bba2e5efaba7b7d0b21ca504"))]),
 
     Claim("C08.09", "A literal's base direction survives a repair since 0.13.12", "08",
           (F, "**It dropped a literal's base direction.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "929"),
+          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "941"),
                        "datatype from `rdf:dirLangString` to `rdf:langString` in the user's own file"),
                    src("extension commit e3364fc (first released in v0.13.12)",
                        commit("webapp", "e3364fc5bf6b7a7c5028d5e868b5b3c12164ae2c"))]),
@@ -183,11 +183,11 @@ CLAIMS = [
           sources=[src("extension commit 71981b4 (first released in v0.13.5)",
                        commit("webapp", "71981b41283528abbd6fa509a2ffa8c3bd231270"),
                        "Stop reading CURIEs out of comments"),
-                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1098"), "a line whose *first* non-space character was `#`")]),
+                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1110"), "a line whose *first* non-space character was `#`")]),
 
     Claim("C08.11", "The unresolved-import warning names where it looked", "08",
           (F, "It now names the directory it searched and how"), "source",
-          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1148"),
+          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1160"),
                        "It now names the directory it searched and how many ontology files it found")]),
 
     Claim("C08.12", "The DSL script type-checks and builds against the npm package", "08",
@@ -250,32 +250,51 @@ CLAIMS = [
           sources=[src("extension commit dbb0cdf (0.16.1)", commit("webapp", "dbb0cdf74ed2180c58c05b8068311be2bc3e07c7"),
                        "Give the DSL's Quad the RDF/JS shape, so build().quads goes to n3's Writer uncast")]),
 
-    Claim("C08.17", "ontology reports 2 findings, and findings.txt quotes the line", "08",
+    Claim("C08.17", "ontology reports 3 findings, the same on every run, and findings.txt quotes the lines", "08",
           (F, "That first report is new since the last edition"), "run",
-          claim="When HermiT does not run, `ontology` reports LOG-001 and REA-022. findings.txt quotes line 47 and "
-                "puts REA-022 under 'not located'.",
+          claim="From 0.35.0, with no Java and under seed 0, `ontology` reports LOG-001 and REA-021 on acme:Contractor "
+                "and REA-022 on the ontology. findings.txt quotes line 47 for the first two and line 20, the "
+                "ontology's header, for REA-022. Up to 0.34.x, when HermiT did not run, it reported LOG-001 and "
+                "REA-022, the second under 'not located'.",
           scripts=["scripts/without_java.py"],
           steps=[Step(f"python scripts/without_java.py {SUITE} ontology --ontology {V1} --import-dir {ACME} "
                       f"--out-dir {{work}}/ontology", env={"PYTHONHASHSEED": "0"})],
-          check=checks(totals(0, 2, 1, 0, 1),
-                       has(0, "findings.txt (start here -- what, where, and the source line)"),
-                       _findings_txt("ontology/findings.txt", "2 finding(s): 1 Violation, 1 Info",
-                                     "> 47 | acme:Contractor a owl:Class ;", "48 |     rdfs:subClassOf acme:Employee ;",
-                                     "-- not located: 1 finding(s)",
-                                     "REA-022  Info  External DL reasoner unavailable"),
+          check=checks(has(0, "findings.txt (start here -- what, where, and the source line)"),
+                       by_version((0, 35, 0),
+                                  checks(totals(0, 3, 2, 0, 1),
+                                         _findings_txt("ontology/findings.txt", "3 finding(s): 2 Violation, 1 Info",
+                                                       "-- located: 3 finding(s) at 2 place(s)",
+                                                       "> 47 | acme:Contractor a owl:Class ;",
+                                                       "48 |     rdfs:subClassOf acme:Employee ;",
+                                                       "> 20 | <https://acme.example.org/ns/1.0.0>",
+                                                       "REA-021   Violation <https://acme.example.org/ns/Contractor> is "
+                                                       "unsatisfiable: no individual can be an instance of it. Found by "
+                                                       "OWL 2 EL classification.",
+                                                       "REA-022   Info      semops has no full OWL 2 DL reasoner, and its "
+                                                       "own reasoning left undecided whether any other class is "
+                                                       "unsatisfiable")),
+                                  checks(totals(0, 2, 1, 0, 1),
+                                         _findings_txt("ontology/findings.txt", "2 finding(s): 1 Violation, 1 Info",
+                                                       "> 47 | acme:Contractor a owl:Class ;",
+                                                       "48 |     rdfs:subClassOf acme:Employee ;",
+                                                       "-- not located: 1 finding(s)",
+                                                       "REA-022  Info  External DL reasoner unavailable"))),
                        _log001_message("ontology/full_results.csv")),
-          checks="2 findings (1 V, 1 I); findings.txt quotes lines 47–49 and lists REA-022 as not located; "
-                 "LOG-001's message and remediation read as the manual quotes them",
-          notes="Java is hidden here so that the reasoner's failure is certain. With Java visible, whether HermiT "
-                "runs depends on the hash seed: seed 0 gives this output nine runs in ten (C14.06, C14.08)."),
+          checks="from 0.35.0, 3 findings (2 V, 1 I): LOG-001 and REA-021 at line 47, REA-022 at line 20, with "
+                 "REA-021 found by OWL 2 EL classification and REA-022 naming what that leaves undecided; up to "
+                 "0.34.x, 2 findings (1 V, 1 I), REA-022 not located. LOG-001's message and remediation read as "
+                 "the manual quotes them",
+          notes="Java is hidden and the seed is 0, the conditions that stopped HermiT up to 0.34.x (C14.06, C14.08). "
+                "From 0.35.0 neither matters to the default, which reasons with SemOps System's own OWL 2 "
+                "reasoning: C14.46 runs it under seeds 0 and 5."),
 
     Claim("C08.18", "LOG-001's message is a model of what a message should be", "08",
           (F, "No description-logic background is needed to act on that."), "run", same_as="C08.17"),
 
-    Claim("C08.19", "With HermiT running: REA-021, and up to 0.22.0 a false REA-020", "08",
+    Claim("C08.19", "With --reasoner hermit and HermiT running: REA-021, and up to 0.22.0 a false REA-020", "08",
           (F, "**You may see a different second finding.**"), "run",
-          steps=[Step(f"{SUITE} ontology --ontology {V1} --import-dir {ACME} --out-dir {{work}}/seed5 "
-                      f"--reports minimal", env={"PYTHONHASHSEED": "5"}),
+          steps=[Step(f"{SUITE} ontology --ontology {V1} --import-dir {ACME} --reasoner hermit "
+                      f"--out-dir {{work}}/seed5 --reports minimal", env={"PYTHONHASHSEED": "5"}),
                  Step("python scripts/summarise_findings.py {work}/seed5/full_results.csv")],
           check=by_version((0, 23, 0),
                            checks(totals(0, 2, 2, 0, 0),
@@ -284,7 +303,8 @@ CLAIMS = [
                                   counts("seed5/full_results.csv", {"LOG-001": 1, "REA-020": 1, "REA-021": 1}))),
           checks="with HermiT running, at 0.22.0: 3 Violations, LOG-001, REA-020 and REA-021; from 0.23.0: 2, LOG-001 "
                  "and REA-021. No REA-022 either way",
-          notes="C14.06 shows how the hash seed decides whether HermiT runs; C14.39 why REA-020 was wrong."),
+          notes="`--reasoner hermit` asks for HermiT, which `auto` tried first up to 0.34.x. C14.06 shows how the "
+                "hash seed decides whether it runs; C14.39 why REA-020 was wrong."),
 
     Claim("C08.20", "--profile is off by default and repeatable", "08",
           (F, "**Want a specific OWL2 profile checked?**"), "run",
@@ -375,14 +395,20 @@ CLAIMS = [
                        "the separate testing repo's CI gate config named eight CMP-* queries, its merged registry "
                        "declared 61 checks, and the gate reported a clean run")]),
 
-    Claim("C08.24", "With @builtin and a one-entry registry, every built-in finding is UNMAPPED", "08",
+    Claim("C08.24", "With @builtin and a one-entry registry: every built-in finding UNMAPPED, and from 0.34.0 none", "08",
           (F, "**But the registry still replaces rather than composes.**"), "run",
           steps=[Step(TRIPLIFY),
                  Step(f"{SUITE} checks --ontology {V1} --data {{work}}/employees.ttl {CUSTOM} --sparql @builtin "
                       f"--engine sparql --out-dir {{work}}/out --reports minimal --fail-on never")],
-          check=checks(totals(1, 491), _unmapped("out/full_results.csv", 491)),
-          checks="491 findings, every one with check id UNMAPPED; each keeps its severity and (all but two) "
-                 "its message; none has a title or remediation",
+          check=by_version((0, 34, 0), checks(totals(1, 0, 0, 0, 0), lacks(1, "UNMAPPED")),
+                           checks(totals(1, 491), _unmapped("out/full_results.csv", 491))),
+          checks="up to 0.33.x, 491 findings, every one with check id UNMAPPED; each keeps its severity and (all "
+                 "but two) its message; none has a title or remediation. From 0.34.0, no findings at all, and "
+                 "nothing on the console says why: the built-in checks have no entry in the registry, so the "
+                 "suite does not ask SemOps System to run them",
+          notes="0.34.0 hands the checks to one so.check_text call, with checks= set to the registry's ids, which "
+                "here is ACM-001 alone. `semops check` with the same registry and both query folders still runs "
+                "the built-in queries and reports their findings as UNMAPPED.",
           needs=["tarka-cli"]),
 
     Claim("C08.25", "A merged registry names every finding, and ACM-001 fires on its fault only", "08",
@@ -443,7 +469,7 @@ CLAIMS = [
           checks="the script type-checks and builds; CarPart's restriction is on an anonymous [ owl:inverseOf "
                  "car:hasPart ], with Car as the filler, and no named inverse property is minted",
           needs=["node"],
-          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "728"),
+          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "740"),
                        "Manchester's `inverse p some C`, written as OWL 2 does with `[ owl:inverseOf p ]`")]),
 
     Claim("C08.33", "How the editor behaviour was established", "08",
@@ -451,7 +477,7 @@ CLAIMS = [
           notes="A statement of method. The extension's unit tests were run on a Windows checkout of "
                 f"[534ce51]({commit('webapp', '534ce517f9aabc0c27d33f1af5eb85f88296a16f')}) (the 0.16.1 release), "
                 "with core.autocrlf on: 56 files, 509 tests, all passing, which matches the release's own count "
-                f"([CHANGELOG]({file('webapp', 'CHANGELOG.md', '30')})). At 0.16.0 "
+                f"([CHANGELOG]({file('webapp', 'CHANGELOG.md', '42')})). At 0.16.0 "
                 f"([02ffaf6]({commit('webapp', '02ffaf6c35dae3e2b47fff9f723e501d24dc26cf')})) the same run gave 55 "
                 "files and 466 tests, all passing. The DSL claims (C08.12–C08.16, C08.34) are "
                 "reproduced here from the npm package."),

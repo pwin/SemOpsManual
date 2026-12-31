@@ -2,7 +2,7 @@
  "id": "C08.36",
  "status": "PASS",
  "detail": "step 1 exits 0; step 1 output contains 'OWL 2 EL classification: consistent, 37 classes, possibly incomplete', 'possibly incomplete: 43 axioms outside OWL 2 EL were left out', 'unsatisfiable: <https://acme.example.org/ns/Contractor>'; step 2 exits 1",
- "ran": "2026-12-30",
+ "ran": "2026-12-31",
  "steps": [
   {
    "cmd": "semops classify --data fixtures/acme_robotics/acme-org-v1.ttl --data fixtures/acme_robotics/reference_vocab/org.ttl --data fixtures/acme_robotics/reference_vocab/foaf.rdf",
