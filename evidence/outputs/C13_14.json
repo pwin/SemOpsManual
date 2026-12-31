@@ -7,7 +7,7 @@
   {
    "cmd": "python scripts/holos_facts.py",
    "rc": 0,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "stdout": "GeoSPARQL functions registered: 78\nincludes geof:buffer and geof:boundary: True / True\npersistence (RocksDB) in this wheel: True\n",
    "stderr": ""
   }

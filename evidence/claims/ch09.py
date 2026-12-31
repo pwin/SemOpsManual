@@ -249,9 +249,9 @@ CLAIMS = [
           check=has(0, "167 passed, 10 skipped"), checks="pytest reports 167 passed, 10 skipped",
           needs=["testing-repo"],
           notes="Set EVIDENCE_TESTING_REPO to a clone of the testing repository at "
-                f"[08108d8]({commit('testing', '08108d86a8c4fa0808f69baac57c72aff46f8c4b')}). It installs the suite "
-                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.35.2 here), and the run "
-                "resolved semops-system 0.39.1 from the testing repository's own lock. The test more than 0.33.0's "
+                f"[9e660ef]({commit('testing', '9e660ef9e63ef1606f2e09cfa5acff01fcfe7104')}). It installs the suite "
+                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.35.3 here), and the run "
+                "resolved semops-system 0.39.2 from the testing repository's own lock. The test more than 0.33.0's "
                 "166 pins what the default reasoner says of fixture 06's ill-typed literal from 0.35.0: an "
                 "inconsistency, REA-020; the test that HermiT refuses it now asks for HermiT by name. The competency tests no "
                 "longer need oxi-gen: the suite's `triplify` has run tarka since 0.29.0, and this run had no oxi-gen "
