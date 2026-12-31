@@ -2,7 +2,7 @@
  "id": "C13.14",
  "status": "PASS",
  "detail": "step 1 output contains 'GeoSPARQL functions registered: 78', 'includes geof:buffer and geof:boundary: True / True'",
- "ran": "2026-12-30",
+ "ran": "2026-12-31",
  "steps": [
   {
    "cmd": "python scripts/holos_facts.py",

@@ -166,7 +166,7 @@ CLAIMS = [
           checks="the same five answers as the Python API", needs=["holos-cli"]),
 
     Claim("C13.09", "8 ns per quad, by HOLOS's own measurement", "13",
-          (F, "All verified at 0.38.0. HOLOS measures the cost at 8 ns per quad, about 1% of"), "source",
+          (F, "All verified at 0.39.0. HOLOS measures the cost at 8 ns per quad, about 1% of"), "source",
           sources=[src("HOLOS ACCESS-CONTROL.md", file("holos", "ACCESS-CONTROL.md", "44"),
                        "It costs **8 ns per quad** — measured, and about 1% of what decoding the quad costs.")]),
 

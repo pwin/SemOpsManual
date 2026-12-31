@@ -11,7 +11,7 @@ CLAIMS = [
     Claim("C15.02", "--output-data is not optional", "15",
           (F, "Two things are not optional in practice. `--output-data` is one: without it,"), "run",
           same_as="C12.12"),
-    Claim("C15.03", "PYTHONHASHSEED for docgen", "15",
-          (F, "Publish it. The `PYTHONHASHSEED` is a workaround, not decoration. Without it"), "run",
+    Claim("C15.03", "PYTHONHASHSEED for docgen, until suite 0.33.0", "15",
+          (F, "Publish it. Up to suite 0.32 the `PYTHONHASHSEED` was a workaround, not decoration."), "run",
           same_as="C13.12"),
 ]

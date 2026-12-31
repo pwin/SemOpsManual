@@ -1,7 +1,7 @@
 """Chapter 9 — Continuous integration."""
 import re
 
-from ._common import (ACME, OWN, OWN_DATA, SUITE, V1, Claim, Step, all_of, by_check, checks, commit, counts,
+from ._common import (ACME, OWN, OWN_DATA, SUITE, V1, Claim, Step, all_of, by_check, by_version, checks, commit, counts,
                       exit_code, file, has, lacks, nonzero, ok, rows, src, totals)
 
 F = "docs/09-continuous-integration.md"
@@ -81,11 +81,16 @@ CLAIMS = [
                 "so the ontology stage exits non-zero.",
           steps=[Step(f"{SUITE} ontology --ontology {V1} --import-dir {ACME} --out-dir {{work}}/gate "
                       f"--reports minimal --fail-on Violation", env={"PYTHONHASHSEED": "0"})],
-          check=checks(nonzero(0), counts("gate/full_results.csv", {"LOG-001": 1}, exact=False)),
-          checks="the command exits non-zero, with the contradiction reported as LOG-001, a Violation",
-          notes="Not a count of Violations: whether HermiT also runs, and adds REA-021, follows the hash seed "
-                "and is not quite decided by it (C14.06, C14.08). Under PYTHONHASHSEED=0 it does in about one "
-                "run in ten, which made the count two where it is usually one."),
+          check=checks(nonzero(0),
+                       by_version((0, 35, 0),
+                                  counts("gate/full_results.csv", {"LOG-001": 1, "REA-021": 1}, exact=False),
+                                  counts("gate/full_results.csv", {"LOG-001": 1}, exact=False))),
+          checks="the command exits non-zero, with the contradiction reported as LOG-001, a Violation, and from "
+                 "0.35.0 as REA-021 too",
+          notes="From 0.35.0 the default reasons with SemOps System, so REA-021 comes with LOG-001 on every run. "
+                "Up to 0.34.x the claim was not a count of Violations: whether HermiT also ran, and added REA-021, "
+                "followed the hash seed and was not quite decided by it (C14.06, C14.08). Under PYTHONHASHSEED=0 "
+                "it did in about one run in ten, which made the count two where it was usually one."),
 
     Claim("C09.02", "The unscoped run reports 479 findings, every time", "09",
           (F, "479 every time, and 479 on a new engine."), "run",
@@ -164,20 +169,22 @@ CLAIMS = [
 
     Claim("C09.09", "A scoped run keeps the 'reasoner did not run' finding, from 0.24.0", "09",
           (F, "findings about the run survive the filter"), "run",
-          claim="REA-022's focus node is the synthetic oq:Graph, which starts with nobody's namespace, so until "
-                "0.24.0 --own-namespace removed it: the unscoped data run reported REA-022 and the scoped one said "
-                "nothing about it. From 0.24.0 both report it. With HermiT unable to run (Java hidden, so that the "
-                "outcome is certain), the scoped run's total is unchanged at 54 while its composition moves -- one "
+          claim="When an external reasoner cannot run, REA-022's focus node is the synthetic oq:Graph, which starts "
+                "with nobody's namespace, so until 0.24.0 --own-namespace removed it: the unscoped data run reported "
+                "REA-022 and the scoped one said nothing about it. From 0.24.0 both report it. With HermiT asked "
+                "for (`--reasoner hermit`, the default's first choice up to 0.34.x) and unable to run (Java "
+                "hidden, so that the outcome is certain), the scoped run's total is unchanged at 54 while its composition moves -- one "
                 "Violation fewer, because a LOG-001 contradiction counted twice is now merged, and one Info more, "
                 "because REA-022 survives. Two real changes that a gate watching only the total would miss.",
           scripts=["scripts/without_java.py"],
           steps=[Step(f"tarka run -q {ACME}/employees.rq -i {ACME}/employees.csv -o {{work}}/employees.ttl"),
                  Step(f"python scripts/without_java.py {SUITE} data {{work}}/employees.ttl --ontology {V1} "
-                      f"--import-dir {ACME} --engine sparql --out-dir {{work}}/unscoped --fail-on never --reports minimal",
+                      f"--import-dir {ACME} --engine sparql --reasoner hermit --out-dir {{work}}/unscoped "
+                      f"--fail-on never --reports minimal",
                       env={"PYTHONHASHSEED": "0"}),
                  Step(f"python scripts/without_java.py {SUITE} data {{work}}/employees.ttl --ontology {V1} "
-                      f"--import-dir {ACME} --engine sparql --own-namespace {OWN_DATA} --out-dir {{work}}/scoped "
-                      f"--fail-on never --reports minimal", env={"PYTHONHASHSEED": "0"})],
+                      f"--import-dir {ACME} --engine sparql --reasoner hermit --own-namespace {OWN_DATA} "
+                      f"--out-dir {{work}}/scoped --fail-on never --reports minimal", env={"PYTHONHASHSEED": "0"})],
           check=checks(_rea022("unscoped/full_results.csv", True), _rea022_focus("unscoped/full_results.csv"),
                        _rea022("scoped/full_results.csv", True), _rea022_focus("scoped/full_results.csv"),
                        totals(1, 548, 65, 363, 120), totals(2, 54, 11, 40, 3)),
@@ -215,29 +222,38 @@ CLAIMS = [
     Claim("C09.13", "--reports minimal writes two files", "09",
           (F, "`--reports minimal` writes only `findings.txt` and `full_results.csv`."), "run", same_as="C09.10"),
 
-    Claim("C09.14", "run reports 26 findings, one contradiction once, from 0.24.0", "09",
+    Claim("C09.14", "run reports 27 findings, one contradiction once, the same on every run", "09",
           (F, "The two Violations are `LOG-001`, the deliberate"), "run",
-          claim="With HermiT able to run (PYTHONHASHSEED=5, see C14.06), `run` reports 26 findings with 2 "
-                "Violations: LOG-001 once and REA-021; it exits 1. Up to 0.23.0 the same run reported 27 with 3, "
-                "LOG-001 arriving twice -- once from the registry pass and once from the owlrl-closure pass, "
-                "deduplicated within each but not across the join between them.",
+          claim="From 0.35.0 `run` reports 27 findings with 2 Violations, LOG-001 once and REA-021, and REA-022 as an "
+                "Info; it exits 1, under any seed. From 0.24.0 to 0.34.x, with HermiT able to run "
+                "(PYTHONHASHSEED=5, see C14.06), it reported 26, the same two Violations and no REA-022. Up to "
+                "0.23.0 the same run reported 27 with 3, LOG-001 arriving twice -- once from the registry pass and "
+                "once from the owlrl-closure pass, deduplicated within each but not across the join between them.",
           steps=[Step(f"{SUITE} run --ontology {V1} --import-dir {ACME} --queries {ACME} --own-namespace {OWN} "
                       f"--engine sparql --fail-on Violation --out-dir {{work}}/out --reports minimal",
                       env={"PYTHONHASHSEED": "5"}),
                  Step("python scripts/summarise_findings.py {work}/out/full_results.csv --by focus --check LOG-001")],
-          check=checks(totals(0, 26, 2, 22, 2), exit_code(0, 1),
-                       counts("out/full_results.csv", {"LOG-001": 1, "REA-021": 1}, exact=False)),
-          checks="26 total (2 V, 22 W, 2 I), exit 1, LOG-001 once and REA-021 once"),
+          check=checks(exit_code(0, 1),
+                       by_version((0, 35, 0),
+                                  checks(totals(0, 27, 2, 22, 3),
+                                         counts("out/full_results.csv", {"LOG-001": 1, "REA-021": 1, "REA-022": 1},
+                                                exact=False)),
+                                  checks(totals(0, 26, 2, 22, 2),
+                                         counts("out/full_results.csv", {"LOG-001": 1, "REA-021": 1}, exact=False)))),
+          checks="from 0.35.0, 27 total (2 V, 22 W, 3 I), exit 1, LOG-001, REA-021 and REA-022 once each; from "
+                 "0.24.0 to 0.34.x, 26 (2 V, 22 W, 2 I), LOG-001 and REA-021 once each"),
 
-    Claim("C09.15", "The testing repository: 166 passed, 10 skipped", "09",
-          (F, "**166 passed, 10 skipped**. The engine moves changed none of it; the one test more"), "run",
+    Claim("C09.15", "The testing repository: 167 passed, 10 skipped", "09",
+          (F, "**167 passed, 10 skipped**."), "run",
           steps=[Step("uv run pytest -q", cwd="$EVIDENCE_TESTING_REPO", timeout=900)],
-          check=has(0, "166 passed, 10 skipped"), checks="pytest reports 166 passed, 10 skipped",
+          check=has(0, "167 passed, 10 skipped"), checks="pytest reports 167 passed, 10 skipped",
           needs=["testing-repo"],
           notes="Set EVIDENCE_TESTING_REPO to a clone of the testing repository at "
-                f"[5f5ec42]({commit('testing', '5f5ec42fc6403eada33b898596b7ffd8347956ac')}). It installs the suite "
-                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.33.0 here), and the run "
-                "resolved semops-system 0.37.2 from the testing repository's own lock. The competency tests no "
+                f"[01a4fa1]({commit('testing', '01a4fa12031100f8b274bbd9ec8ba77f094480e2')}). It installs the suite "
+                "from a sibling checkout, `../consolidated_ontology_suite_python` (v0.35.0 here), and the run "
+                "resolved semops-system 0.39.0 from the testing repository's own lock. The test more than 0.33.0's "
+                "166 pins what the default reasoner says of fixture 06's ill-typed literal from 0.35.0: an "
+                "inconsistency, REA-020; the test that HermiT refuses it now asks for HermiT by name. The competency tests no "
                 "longer need oxi-gen: the suite's `triplify` has run tarka since 0.29.0, and this run had no oxi-gen "
                 "installed. On 16 December, at 2733ea9 with suite 0.32.2 and semops-system 0.35.0, it was 166 passed, "
                 "10 skipped too. On 18 November, at 05ec27d with suite 0.28.0, holosdb 0.26.4 and shacl 0.3.8, it was "

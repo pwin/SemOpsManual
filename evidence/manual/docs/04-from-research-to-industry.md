@@ -113,8 +113,8 @@ This is not hypothetical, and it happened again while preparing this edition.
 
 The ontology suite supports real OWL2 DL reasoning through HermiT, a
 research-lineage reasoner, reached through `owlready2`, a research-lineage
-Python library. Running the quality gate on the fixture produced, in five runs of
-ten:
+Python library. Up to suite 0.34.x its default tried HermiT first, and running
+the quality gate on the fixture produced, in five runs of ten:
 
 ```
 LOG-001   logical    Class disjoint with its own ancestor              Violation
@@ -171,6 +171,16 @@ That is the pattern to copy, and it generalises well past this one tool:
 > **Consume research artefacts as optional enhancements behind a stable interface,
 > with a supported fallback that is sufficient on its own. Never let the
 > research-grade component sit on the critical path.**
+
+Suite 0.35.0 took that advice to its end. Its default no longer tries HermiT:
+`--reasoner auto` reasons with SemOps System's own OWL 2 reasoning, which needs
+no Java and gives the same answer under every hash seed
+([Chapter 14](14-coverage-and-gaps.md) §14.4). On the fixture that answer is
+`LOG-001`, `REA-021` on `acme:Contractor`, and a `REA-022` that now means
+something narrower and more useful: not *"the reasoner could not run"* but
+*"this is what my reasoning leaves undecided"*, with a DL reasoner named as the
+way to settle it. HermiT is still there, as `--reasoner hermit`, and everything
+above still applies to it. It is just no longer on anyone's critical path.
 
 There is a coda this time, and it is a warning about the *pipe* rather than the
 component. That carefully preserved signal, `REA-022`, is a finding about the run,

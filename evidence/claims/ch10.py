@@ -57,6 +57,20 @@ def _mailbox_split(csv_rel):
     return check
 
 
+_REA021_HERMIT = ("acme.example.org/ns/Contractor is unsatisfiable (equivalent to owl:Nothing) "
+                  "according to the hermit reasoner")
+_REA021_SEMOPS = ("<https://acme.example.org/ns/Contractor> is unsatisfiable: no individual can be an instance "
+                  "of it. Found by OWL 2 EL classification.")
+
+
+def _rea021_message(text):
+    def check(r):
+        msgs = [x["message"] for x in rows(r.file("own/full_results.csv")) if x["check_id"] == "REA-021"]
+        return ok(any(text in m for m in msgs), "REA-021's message reads as quoted",
+                  f"REA-021 message differs: {[m[:120] for m in msgs]}")
+    return check
+
+
 def _rea(csv_rel, present, absent):
     def check(r):
         ids = by_check(r.file(csv_rel))
@@ -271,31 +285,38 @@ CLAIMS = [
                 "triplified nothing. From 0.29.0 it runs tarka from semops-system, which the suite already "
                 "installs, as `python -m semops_system map run`."),
 
-    Claim("C10.18", "data: 548 unscoped (549 at 0.23.0, 550 at 0.22.0), 54 scoped, with HermiT running", "10",
-          (F, "Findings: 548 total (66 Violation, 363 Warning, 119 Info)"), "run",
+    Claim("C10.18", "data: 549 unscoped and 55 scoped on every run; 548 and 54 with HermiT running", "10",
+          (F, "Findings: 549 total (66 Violation, 363 Warning, 120 Info)"), "run",
           steps=[Step(TRIPLIFY),
                  Step(f"{DATA} --out-dir {{work}}/all --fail-on never --reports minimal", env={"PYTHONHASHSEED": "5"}),
                  Step(f'{DATA} --own-namespace {OWN_DATA} --out-dir {{work}}/own --fail-on never --reports minimal',
                       env={"PYTHONHASHSEED": "5"}),
                  Step("python scripts/summarise_findings.py {work}/own/full_results.csv")],
-          check=checks(by_version((0, 24, 0), totals(1, 548, 66, 363, 119),
-                                   by_version((0, 23, 0), totals(1, 549, 67, 363, 119),
-                                              totals(1, 550, 68, 363, 119))),
-                       by_version((0, 24, 0), totals(2, 54, 12, 40, 2), totals(2, 55, 13, 40, 2)),
-                       _rea("own/full_results.csv", ["REA-021"], ["REA-022"])),
-          checks="unscoped 550 (68 V, 363 W, 119 I) at 0.22.0; 549 (67 V) from 0.23.0, without the false REA-020; "
-                 "548 (66 V) from 0.24.0, which reports one contradiction once instead of twice. Scoped to "
-                 "https://acme.example.org/: 55 (13 V, 40 W, 2 I) up to 0.23.0 and 54 (12 V) from 0.24.0, with "
-                 "REA-021 throughout",
+          check=by_version((0, 35, 0),
+                           checks(totals(1, 549, 66, 363, 120), totals(2, 55, 12, 40, 3),
+                                  _rea("own/full_results.csv", ["REA-021", "REA-022"], ["REA-020"])),
+                           checks(by_version((0, 24, 0), totals(1, 548, 66, 363, 119),
+                                             by_version((0, 23, 0), totals(1, 549, 67, 363, 119),
+                                                        totals(1, 550, 68, 363, 119))),
+                                  by_version((0, 24, 0), totals(2, 54, 12, 40, 2), totals(2, 55, 13, 40, 2)),
+                                  _rea("own/full_results.csv", ["REA-021"], ["REA-022"]))),
+          checks="from 0.35.0, under any seed: unscoped 549 (66 V, 363 W, 120 I), scoped to "
+                 "https://acme.example.org/ 55 (12 V, 40 W, 3 I), with REA-021 and REA-022. Before, with HermiT "
+                 "running (seed 5): unscoped 550 (68 V, 363 W, 119 I) at 0.22.0; 549 (67 V) from 0.23.0, without "
+                 "the false REA-020; 548 (66 V) from 0.24.0, which reports one contradiction once instead of "
+                 "twice. Scoped: 55 (13 V, 40 W, 2 I) up to 0.23.0 and 54 (12 V) from 0.24.0, with REA-021 "
+                 "throughout",
+          notes="REA-022 is the one finding more: from 0.35.0 it names what SemOps System's reasoning leaves "
+                "undecided, where HermiT, when it ran, left nothing undecided. C10.31 is HermiT's run on 0.35.0.",
           needs=["tarka-cli"]),
 
-    Claim("C10.19", "54 when HermiT does not run, and from 0.24.0 the scoped report says so", "10",
+    Claim("C10.19", "With --reasoner hermit: 54 when HermiT does not run, and from 0.24.0 the scoped report says so", "10",
           (F, "That run gave 55 three times running. The fourth time it gave 54."), "run",
           steps=[Step(TRIPLIFY),
-                 Step(f"python scripts/without_java.py {DATA} --out-dir {{work}}/all --fail-on never --reports minimal",
-                      env={"PYTHONHASHSEED": "0"}),
-                 Step(f"python scripts/without_java.py {DATA} --own-namespace {OWN_DATA} --out-dir {{work}}/own "
-                      f"--fail-on never --reports minimal", env={"PYTHONHASHSEED": "0"})],
+                 Step(f"python scripts/without_java.py {DATA} --reasoner hermit --out-dir {{work}}/all "
+                      f"--fail-on never --reports minimal", env={"PYTHONHASHSEED": "0"}),
+                 Step(f"python scripts/without_java.py {DATA} --reasoner hermit --own-namespace {OWN_DATA} "
+                      f"--out-dir {{work}}/own --fail-on never --reports minimal", env={"PYTHONHASHSEED": "0"})],
           check=checks(by_version((0, 24, 0), totals(2, 54, 11, 40, 3), totals(2, 54, 12, 40, 2)),
                        _rea("all/full_results.csv", ["REA-022"], ["REA-021"]),
                        by_version((0, 24, 0), _rea("own/full_results.csv", ["REA-022"], ["REA-021"]),
@@ -308,7 +329,8 @@ CLAIMS = [
                  "two different reasons, which is why a gate should assert on the severity split",
           scripts=["scripts/without_java.py"],
           needs=["tarka-cli"],
-          notes="The manual's 'three times… the fourth time' describes unpinned runs. Java is hidden here so that "
+          notes="The manual's 'three times… the fourth time' describes unpinned runs up to 0.34.x, when `auto` "
+                "tried HermiT first; from 0.35.0 HermiT runs only when asked for. Java is hidden here so that "
                 "the reasoner's failure is certain; C14.06 shows how the hash seed decides it when Java is present."),
 
     Claim("C10.20", "Real defects: every worksIn target is untyped and dangling", "10",
@@ -323,13 +345,10 @@ CLAIMS = [
                        _focus("own/full_results.csv", "QUA-001", [OWN + "hasSkill"]),
                        _focus("own/full_results.csv", "STY-002", [OWN + "reports_to"]),
                        _focus("own/full_results.csv", "STR-003", [OWN + "reports_to"]),
-                       lambda r: ok(any("acme.example.org/ns/Contractor is unsatisfiable (equivalent to owl:Nothing) "
-                                        "according to the hermit reasoner" in x["message"]
-                                        for x in rows(r.file("own/full_results.csv"))),
-                                    "REA-021's message reads as quoted", "REA-021 message differs")),
+                       by_version((0, 35, 0), _rea021_message(_REA021_SEMOPS), _rea021_message(_REA021_HERMIT))),
           checks="STR-006 and DAT-002 each fire 10 times, five on departments and five on mailboxes; CNF-005 on "
                  "Contractor (and Department); the inherited schema findings on hasSkill and reports_to; REA-021's "
-                 "message as quoted",
+                 "message as quoted: from 0.35.0 found by OWL 2 EL classification, before by HermiT",
           needs=["tarka-cli"]),
 
     Claim("C10.21", "Half the defects are mailboxes", "10",
@@ -340,7 +359,22 @@ CLAIMS = [
           (F, "Nothing is wrong. `acme:Contractor` is declared and this extract has no"), "run", same_as="C10.20"),
 
     Claim("C10.23", "REA-021 confirms LOG-001 by a different route", "10",
-          (F, "When HermiT starts, the scoped run carries one extra finding:"), "run", same_as="C10.20"),
+          (F, "The scoped run also carries a second Violation on `acme:Contractor`:"), "run", same_as="C10.20"),
+
+    Claim("C10.31", "With --reasoner hermit and HermiT running: 548 and 54, REA-021 in HermiT's words", "10",
+          (F, "Ask for HermiT, with `--reasoner hermit`, and when it starts"), "run",
+          steps=[Step(TRIPLIFY),
+                 Step(f"{DATA} --reasoner hermit --out-dir {{work}}/all --fail-on never --reports minimal",
+                      env={"PYTHONHASHSEED": "5"}),
+                 Step(f"{DATA} --reasoner hermit --own-namespace {OWN_DATA} --out-dir {{work}}/own --fail-on never "
+                      f"--reports minimal", env={"PYTHONHASHSEED": "5"})],
+          check=checks(totals(1, 548, 66, 363, 119), totals(2, 54, 12, 40, 2),
+                       _rea("own/full_results.csv", ["REA-021"], ["REA-020", "REA-022"]),
+                       _rea021_message(_REA021_HERMIT)),
+          checks="with --reasoner hermit under seed 5: unscoped 548 (66 V, 363 W, 119 I), scoped 54 (12 V, 40 W, "
+                 "2 I), REA-021 and no REA-022, and REA-021's message HermiT's",
+          needs=["tarka-cli"],
+          notes="The figures 0.24.0 to 0.34.x gave by default when HermiT ran (C10.18)."),
 
     Claim("C10.24", "The suite's walkthrough called it environment-flaky", "10",
           (F, "Whether it turns up is decided by Python's hash seed."), "source",

@@ -166,8 +166,9 @@ cannot fail is indistinguishable from a gate that passes.
 Two things are not optional in practice. `--output-data` is one: without it,
 per-row controlled values are invisible ([Ch. 12](12-release-and-change.md)). The
 other: if your data gate is scoped, **assert the reasoner's verdict in an unscoped
-run beside it**, because the filter removes the finding that says the reasoner
-did not run ([Ch. 10](10-ingest-and-transform.md) §10.4).
+run beside it**: up to suite 0.23.0 the filter removed the finding that says the
+reasoner did not run, and an unscoped verdict is worth having on any version
+([Ch. 10](10-ingest-and-transform.md) §10.4).
 
 ### Week 4 — documentation and artefacts
 
@@ -176,9 +177,11 @@ PYTHONHASHSEED=0 ontology-quality-suite docgen \
   --ontology ontology/acme-org.ttl --out-dir docs/reference
 ```
 
-Publish it. The `PYTHONHASHSEED` is a workaround, not decoration. Without it
-`docgen` reorders its own output on every run, so the page is undiffable and two
-readers get the terms in a different order ([Ch. 13](13-operate-and-consume.md)).
+Publish it. Up to suite 0.32 the `PYTHONHASHSEED` was a workaround, not decoration.
+Without it `docgen` reordered its own output on every run, so the page was
+undiffable and two readers got the terms in a different order. From 0.33.0 the
+page is the same on every run whatever the seed ([Ch. 13](13-operate-and-consume.md)),
+so keep the variable only while you pin an older suite.
 
 Then **retain `full_results.csv` from every run, timestamped**, and paste
 `findings.txt` into the pull request. The first costs nothing and becomes your only

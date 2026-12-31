@@ -2,7 +2,7 @@
  "id": "C08.38",
  "status": "PASS",
  "detail": "step 1 exits 0; step 1 output contains 'OWL 2 DL: not in profile: 2 violations', '<http://www.w3.org/ns/org#OrganizationalUnit> is used as a class but not declared as one', '<http://xmlns.com/foaf/0.1/Person> is used as a class but not declared as one'; step 2 exits 1; step 3 output contains 'OWL 2 DL: not in, 93 violations of its own', 'OWL 2 DL violations by rule: datatype 11, reserved 2, undeclared 61, unparsed 19', 'OWL 2 DL violations naming a term in https://acme.example.org/ns/: 0'",
- "ran": "2026-12-30",
+ "ran": "2026-12-31",
  "steps": [
   {
    "cmd": "semops profile --data fixtures/acme_robotics/acme-org-v1.ttl",
