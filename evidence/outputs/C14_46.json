@@ -7,7 +7,7 @@
   {
    "cmd": "python scripts/without_java.py python scripts/reasoner_seeds.py work/C14_46 5 0 5 --reasoner auto",
    "rc": 0,
-   "seconds": 16.5,
+   "seconds": 17.1,
    "stdout": "without_java: java on PATH now: none\nPYTHONHASHSEED=0: REA-021 in 5 of 5, REA-022 in 5 of 5, REA-020 in 0 of 5\nPYTHONHASHSEED=5: REA-021 in 5 of 5, REA-022 in 5 of 5, REA-020 in 0 of 5\nREA-022 messages seen:\n  10 x  semops has no full OWL 2 DL reasoner, and its own reasoning left undecided whether any other class is unsatisfiable, which OWL 2 EL classification cannot rule out here (43 axioms outside OWL 2 EL were left out). A DL reasoner, such as `robot reason --reasoner hermit`, can settle it.\n",
    "stderr": ""
   }

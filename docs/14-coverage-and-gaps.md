@@ -91,24 +91,26 @@ are reasons to read this section first. The first five are new, and they share a
 shape I have come to look for everywhere: **a run that checked nothing, or lost
 the evidence that it could not check, reporting success.**
 
-### A project registry stops the built-in checks running, silently (from 0.34.0)
+### A project registry stopped the built-in checks running, silently (fixed in 0.35.1)
 
 Pass a project's own `--registry` with `--sparql @builtin`, and up to 0.33.x the
 built-in queries ran and came back `UNMAPPED`
-([Chapter 8](08-model-and-validate.md) §8.4). From 0.34.0 they do not run. The
-suite hands its checks to SemOps System in one call and names the checks to run,
-which are the registry's, so a query with no registry entry is skipped: on the
-fixture the run reports 0 findings where it reported 491, and nothing on the
-console says why. `semops check`, given the same registry and folders, still runs
-them.
+([Chapter 8](08-model-and-validate.md) §8.4). At 0.34.0 and 0.35.0 they did not
+run. The suite handed its checks to SemOps System in one call and named the
+checks to run, which were the registry's, so a query with no registry entry was
+skipped: on the fixture the run reported 0 findings where it had reported 491,
+and nothing on the console said why. `semops check`, given the same registry and
+folders, still ran them.
 
-*Mitigation:* the merged registry of §8.4, which names every check you mean to
-run, and works on every version. *Suggested improvement:* run every query the
-suite is given, as `semops check` does, or at least warn about one that will not
-run ([issue #18](https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/18)).
-A related edge in SemOps System: when every finding is `UNMAPPED`, two checks'
-findings on the same focus, path and value merge into one row, and one message
-is lost ([#187](https://github.com/pwin/SemopsSystem/issues/187)).
+*Fixed in 0.35.1*, found while measuring this edition: when a query folder holds
+a query the registry has no entry for, the suite names no checks, so every query
+runs and the unnamed ones come back `UNMAPPED`, 491 of them again
+([issue #18](https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/18)).
+*On 0.34.0 or 0.35.0:* the merged registry of §8.4, which names every check you
+mean to run. A related edge in SemOps System is still open: when every finding
+is `UNMAPPED`, two checks' findings on the same focus, path and value merge into
+one row, and one message is lost
+([#187](https://github.com/pwin/SemopsSystem/issues/187)).
 
 ### A scoped run could not see that the reasoner did not run (fixed in 0.24.0)
 

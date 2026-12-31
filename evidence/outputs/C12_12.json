@@ -21,7 +21,7 @@
   {
    "cmd": "ontology-quality-suite pattern-consistency --queries fixtures/acme_robotics --ontology fixtures/acme_robotics/acme-org-v1.ttl --ontology fixtures/acme_robotics/reference_vocab/foaf.rdf --taxonomy fixtures/acme_robotics/taxonomy.ttl --out-dir work/C12_12/without",
    "rc": 0,
-   "seconds": 1.4,
+   "seconds": 1.3,
    "stdout": "No modelling-pattern inconsistencies found across ontology, taxonomy, transformation, or output data.\n\nWritten to: work/C12_12/without/pattern-consistency.txt\n",
    "stderr": ""
   },

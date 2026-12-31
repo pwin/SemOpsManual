@@ -136,7 +136,7 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 |---|---|
 | python | 3.12.13 |
 | platform | Windows 11 (AMD64) |
-| PyPI ontology-quality-suite | 0.35.0 |
+| PyPI ontology-quality-suite | 0.35.1 |
 | PyPI semops-system | 0.39.0 |
 | PyPI shacl | 0.39.0 |
 | PyPI holosdb | 0.39.0 |
@@ -294,7 +294,7 @@ for its error on unchecked code and its `Quad` type ([C08.15](#c08-15),
 | [C08.21 — checks reports 479 findings against the fixture](#c08-21) | Reproduced here | PASS (2026-12-31) |
 | [C08.22 — A project tree alone now warns that 42 built-in checks did not run](#c08-22) | Reproduced here | PASS (2026-12-31) |
 | [C08.23 — Until 0.18.0 that run was silent; the testing repo's gate was in that state](#c08-23) | Cited from upstream | Cited from upstream |
-| [C08.24 — With @builtin and a one-entry registry: every built-in finding UNMAPPED, and from 0.34.0 none](#c08-24) | Reproduced here | PASS (2026-12-31) |
+| [C08.24 — With @builtin and a one-entry registry, every built-in finding is UNMAPPED (none at 0.34.0 and 0.35.0)](#c08-24) | Reproduced here | PASS (2026-12-31) |
 | [C08.25 — A merged registry names every finding, and ACM-001 fires on its fault only](#c08-25) | Reproduced here | PASS (2026-12-31) |
 | [C08.26 — The warning named the site path @builtin was made to avoid, until 0.24.0](#c08-26) | Reproduced here | PASS (2026-12-31) |
 | [C08.27 — Checks are discovered by walking the directory](#c08-27) | Cited from upstream | Cited from upstream |
@@ -622,7 +622,7 @@ The previous wording said nineteen, which counted the chapters and not the PDF.
 
 > `pip install shacl`
 
-**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.0: step 1 output contains 'semops-system<0.40,>=0.39.0'
+**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.1: step 1 output contains 'semops-system<0.40,>=0.39.0'
 
 ---
 
@@ -634,7 +634,7 @@ The previous wording said nineteen, which counted the chapters and not the PDF.
 
 > **Two outputs move unless you pin one variable, and both are labelled where they
 
-**Evidence:** the same as [C10.18 — data: 549 unscoped and 55 scoped on every run; 548 and 54 with HermiT running](#c10-18), which reproduces it: suite 0.35.0: step 2: 549 findings (66 V, 363 W, 120 I); step 3: 55 findings (12 V, 40 W, 3 I); REA-021, REA-022 present; REA-020 absent
+**Evidence:** the same as [C10.18 — data: 549 unscoped and 55 scoped on every run; 548 and 54 with HermiT running](#c10-18), which reproduces it: suite 0.35.1: step 2: 549 findings (66 V, 363 W, 120 I); step 3: 55 findings (12 V, 40 W, 3 I); REA-021, REA-022 present; REA-020 absent
 
 The 54 is C10.19; the hash seed's part, and the residual it does not control, are C14.06 and C14.08; docgen's reshuffling is C13.12.
 
@@ -966,7 +966,7 @@ Annotated chapter: [manual/docs/04-from-research-to-industry.md](manual/docs/04-
 
 > > The external DL reasoner ('hermit') could not be run: `cannot access local
 
-**Evidence:** the same as [C14.06 — With --reasoner hermit, the reasoner's outcome follows the hash seed](#c14-06), which reproduces it: seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 1 of 10, did not run 9; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
+**Evidence:** the same as [C14.06 — With --reasoner hermit, the reasoner's outcome follows the hash seed](#c14-06), which reproduces it: seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 0 of 10, did not run 10; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
 
 C14.06's record lists the REA-022 messages its seed-0 runs produced. 'Five runs of ten' describes this edition's unpinned runs.
 
@@ -980,7 +980,7 @@ C14.06's record lists the REA-022 messages its seed-0 runs produced. 'Five runs 
 
 > Reading the traceback for this edition showed something else: owlready2's *loader*
 
-**Evidence:** the same as [C14.08 — Almost: the seed decides most of owlready2's load, and not all of it](#c14-08), which reproduces it: line 2. failed 12 times (at least 9); line 3. loaded 15 times (at least 13); every failure was owlready2 building foaf:primaryTopic
+**Evidence:** the same as [C14.08 — Almost: the seed decides most of owlready2's load, and not all of it](#c14-08), which reproduces it: line 2. failed 13 times (at least 9); line 3. loaded 15 times (at least 13); every failure was owlready2 building foaf:primaryTopic
 
 ---
 
@@ -1065,7 +1065,7 @@ Reported results from the literature in the chapter's references; not reproduced
 
 **Sources:**
 
-- [suite docs/REPORTS.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/REPORTS.md#L8): “a person at a terminal, or an agent” (quote found, checked 2026-12-31)
+- [suite docs/REPORTS.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REPORTS.md#L8): “a person at a terminal, or an agent” (quote found, checked 2026-12-31)
 
 The '[a blank node]' fix it mentions is C07.07 and C07.09.
 
@@ -1156,7 +1156,7 @@ for k, v in versions().items():
 
 **What is checked:** the installed packages, release binaries and npm packages are the versions in the table
 
-**Recorded result:** PASS — step 1 output contains 'PyPI ontology-quality-suite  0.35.0', 'PyPI shacl                   0.39.0', 'PyPI holosdb                 0.39.0', 'PyPI tarka-rdf               0.39.0', 'release shacl                shacl 0.39.0', 'release tarka                tarka 0.39.0', 'release holos                holos 0.39.0', 'npm ontology-suite           0.20.0', 'npm shacl-wasm-node          0.39.0', 'npm holos-wasm-node          0.39.0'
+**Recorded result:** PASS — step 1 output contains 'PyPI ontology-quality-suite  0.35.1', 'PyPI shacl                   0.39.0', 'PyPI holosdb                 0.39.0', 'PyPI tarka-rdf               0.39.0', 'release shacl                shacl 0.39.0', 'release tarka                tarka 0.39.0', 'release holos                holos 0.39.0', 'npm ontology-suite           0.20.0', 'npm shacl-wasm-node          0.39.0', 'npm holos-wasm-node          0.39.0'
 
 <details><summary>Output, as recorded</summary>
 
@@ -1164,7 +1164,7 @@ for k, v in versions().items():
 $ python scripts/versions.py
 python                       3.12.13
 platform                     Windows 11 (AMD64)
-PyPI ontology-quality-suite  0.35.0
+PyPI ontology-quality-suite  0.35.1
 PyPI semops-system           0.39.0
 PyPI shacl                   0.39.0
 PyPI holosdb                 0.39.0
@@ -1187,7 +1187,7 @@ java (for HermiT)            openjdk version "25.0.3" 2026-04-21 LTS
 
 </details>
 
-The testing repository was used at [01a4fa1](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/01a4fa12031100f8b274bbd9ec8ba77f094480e2); see C09.15.
+The testing repository was used at [6d16be7](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409); see C09.15.
 
 ---
 
@@ -1274,7 +1274,7 @@ print(f".rq checks building a message with STR(?...) and no isBlank guard: {len(
 
 ```text
 $ python scripts/inspect_packages.py
-ontology-quality-suite 0.35.0
+ontology-quality-suite 0.35.1
     commands installed: ontology-quality-suite
     runtime dependencies: matplotlib>=3.7.0, owlready2>=0.51, pandas>=2.0.0, rdflib>=7.6.0, semops-system<0.40,>=0.39.0, tabulate>=0.9.0
 semops-system 0.39.0
@@ -1312,10 +1312,10 @@ portable .rq checks: 44; SHACL shape files: 6
 
 - [extension package.json (0.20.1)](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/package.json#L518): “"semops-wasm-node": "^0.39.0"” (quote found, checked 2026-12-31)
 - [extension package-lock.json (0.20.1): the semops-wasm-node it bundles](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/package-lock.json#L6705-L6706): “"version": "0.39.0",” (quote found, checked 2026-12-31)
-- [suite uv.lock (0.35.0): the semops-system it locks](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/uv.lock#L861-L862): “version = "0.39.0"” (quote found, checked 2026-12-31)
+- [suite uv.lock (0.35.1): the semops-system it locks](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/uv.lock#L861-L862): “version = "0.39.0"” (quote found, checked 2026-12-31)
 - [HOLOS commit 8b2a949: every query entry point through one pipeline](https://github.com/pwin/triplestore/commit/8b2a9495af52ff56a7ebedd49e9dbd0f1ead93ce): “Send every query entry point through one pipeline” (quote found, checked 2026-11-20)
 
-Both sides now take the engines from one SemOps System build: the extension's 0.20.1 bundles semops-wasm-node 0.39.0, which holds HOLOS and the SHACL engine in one WebAssembly module, and the suite's 0.35.0 locks semops-system 0.39.0, the same commit's Python build. The suite's floor is `semops-system>=0.39.0,<0.40` (C07.05), so a fresh install resolves the same release line. The extension reaches HOLOS through `queryRdf`, the suite through `Store.query`; from HOLOS 0.24.0 both run the same pipeline.
+Both sides now take the engines from one SemOps System build: the extension's 0.20.1 bundles semops-wasm-node 0.39.0, which holds HOLOS and the SHACL engine in one WebAssembly module, and the suite's 0.35.1 locks semops-system 0.39.0, the same commit's Python build. The suite's floor is `semops-system>=0.39.0,<0.40` (C07.05), so a fresh install resolves the same release line. The extension reaches HOLOS through `queryRdf`, the suite through `Store.query`; from HOLOS 0.24.0 both run the same pipeline.
 
 ---
 
@@ -1488,13 +1488,13 @@ print(f".rq checks building a message with STR(?...) and no isBlank guard: {len(
 
 **What is checked:** ontology-quality-suite declares the engines and owlready2 as runtime dependencies and installs the only command. Since suite 0.29.0 the engines come as one requirement, semops-system (below 0.40, from 0.39.0 at suite 0.34.0); before that it declared holosdb (from 0.24 since suite 0.24.3, 0.23 at 0.24.2, 0.15 before) and shacl (below 0.4; from 0.3.3 since suite 0.23.0, which needs shacl.rdfs_closure). semops-system installs the semops command; shacl, tarka-rdf and holosdb install none
 
-**Recorded result:** PASS — step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.0: step 1 output contains 'semops-system<0.40,>=0.39.0'
+**Recorded result:** PASS — step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.1: step 1 output contains 'semops-system<0.40,>=0.39.0'
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ python scripts/inspect_packages.py
-ontology-quality-suite 0.35.0
+ontology-quality-suite 0.35.1
     commands installed: ontology-quality-suite
     runtime dependencies: matplotlib>=3.7.0, owlready2>=0.51, pandas>=2.0.0, rdflib>=7.6.0, semops-system<0.40,>=0.39.0, tabulate>=0.9.0
 semops-system 0.39.0
@@ -1639,11 +1639,11 @@ for label, q in (("unguarded STR(?e)", UNGUARDED), ("COALESCE(STR(?e), ...)", CO
 ```text
 $ python scripts/engine_leniency.py
 == unguarded STR(?e)
-   rdflib      ['A label on n0cb33c11a0ae47c5a407f3d02c69aaa2b1 has no language tag.']
+   rdflib      ['A label on n3b27fe1aa8074039a4562f0b4843c4c8b1 has no language tag.']
    holosdb     ['(unbound)']
    pyoxigraph  ['(unbound)']
 == COALESCE(STR(?e), ...)
-   rdflib      ['A label on naa52a33f04f24ea5973e35df95bb035eb1 has no language tag.']
+   rdflib      ['A label on neb2d7f721cae424883e605e2edb98eafb1 has no language tag.']
    holosdb     ['A label on [a blank node] has no language tag.']
    pyoxigraph  ['A label on [a blank node] has no language tag.']
 == guarded IF(isBlank(?e), ...)
@@ -1822,7 +1822,7 @@ _:r1 a sh:ValidationResult ;
 
 **Sources:**
 
-- [suite docs/EXTENDING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/EXTENDING.md#L29): “The registry declares; the directories decide.” (quote found, checked 2026-12-31)
+- [suite docs/EXTENDING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/EXTENDING.md#L29): “The registry declares; the directories decide.” (quote found, checked 2026-12-31)
 
 C08.24 shows a query with no registry entry running and reporting as UNMAPPED.
 
@@ -1972,7 +1972,7 @@ The reasoning checks among them come from HOLOS's own reasoning, not HermiT: C08
 
 **Sources:**
 
-- [suite pyproject.toml (0.33.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/pyproject.toml#L93-L94): “It installs nothing: the SHACL engine is a runtime dependency now (in `semops-system`), not an opt-in.” (quote found, checked 2026-12-31)
+- [suite pyproject.toml (0.33.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/pyproject.toml#L93-L94): “It installs nothing: the SHACL engine is a runtime dependency now (in `semops-system`), not an opt-in.” (quote found, checked 2026-12-31)
 
 ---
 
@@ -2028,7 +2028,7 @@ The reasoning checks among them come from HOLOS's own reasoning, not HermiT: C08
 
 > **The engine wheels are libraries only.**
 
-**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.0: step 1 output contains 'semops-system<0.40,>=0.39.0'
+**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.1: step 1 output contains 'semops-system<0.40,>=0.39.0'
 
 ---
 
@@ -2232,7 +2232,7 @@ ontology-quality-suite checks --ontology fixtures/acme_robotics/acme-org-v1.ttl 
 
 **What is checked:** nothing is asserted about the times; they are recorded. Each run must succeed
 
-**Recorded result:** PASS — whole-process times: native 1.6 s, native+sparql 1.9 s, sparql 1.7 s
+**Recorded result:** PASS — whole-process times: native 2.0 s, native+sparql 2.1 s, sparql 2.0 s
 
 <details><summary>Output, as recorded</summary>
 
@@ -2311,7 +2311,7 @@ ontology-quality-suite checks --help
 
 **What is checked:** --inference owlrl exits non-zero. At 0.22.0, with a Python traceback ending in the ValueError, and --help lists owlrl and both; from 0.23.0, with a one-line usage error, and --help offers none and rdfs only
 
-**Recorded result:** PASS — step 1 exits non-zero (2); suite 0.35.0: step 1 output contains "argument --inference: invalid choice: 'owlrl'"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'
+**Recorded result:** PASS — step 1 exits non-zero (2); suite 0.35.1: step 1 output contains "argument --inference: invalid choice: 'owlrl'"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'
 
 <details><summary>Output, as recorded</summary>
 
@@ -2400,7 +2400,7 @@ python scripts/diff_findings.py work/C07_27/none/full_results.csv work/C07_27/rd
 
 **What is checked:** at 0.22.0: under --engine sparql, owlrl, rdfs and none give 479 each, exit 0, and the default engine with rdfs gives 497. From 0.23.0: owlrl is refused; rdfs gives 489 under sparql and under the default engine alike, against 479 without it; the closure gains 21 findings (STR-007 9, STY-003 9, STR-009 3) and loses 11 (STR-007 9, STR-006, DAT-002)
 
-**Recorded result:** PASS — suite 0.35.0: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
+**Recorded result:** PASS — suite 0.35.1: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
 
 <details><summary>Output, as recorded</summary>
 
@@ -2641,8 +2641,8 @@ Neither family is in the shared registry.json, which is why the CLI cannot produ
 
 **Sources:**
 
-- [suite tests/test_check_coverage.py, EXTENSION_ONLY_IDS](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/tests/test_check_coverage.py#L98-L101): “checks/vocabularyChecks.ts -- a closed-world scan of the axiom positions” (quote found, checked 2026-12-31)
-- [the same list: REA-005 and REA-006 left it at suite 0.32.0](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/tests/test_check_coverage.py#L104-L106): “REA-005 and REA-006 were here until this repo's reasoning tier moved to” (quote found, checked 2026-12-31)
+- [suite tests/test_check_coverage.py, EXTENSION_ONLY_IDS](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/tests/test_check_coverage.py#L98-L101): “checks/vocabularyChecks.ts -- a closed-world scan of the axiom positions” (quote found, checked 2026-12-31)
+- [the same list: REA-005 and REA-006 left it at suite 0.32.0](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/tests/test_check_coverage.py#L104-L106): “REA-005 and REA-006 were here until this repo's reasoning tier moved to” (quote found, checked 2026-12-31)
 
 C08.06 shows the consequence: the CLI reports the typo as STR-001, never as VOC-001.
 
@@ -3108,7 +3108,7 @@ sys.exit(subprocess.run(cmd, env=env).returncode)
 
 **What is checked:** from 0.35.0, 3 findings (2 V, 1 I): LOG-001 and REA-021 at line 47, REA-022 at line 20, with REA-021 found by OWL 2 EL classification and REA-022 naming what that leaves undecided; up to 0.34.x, 2 findings (1 V, 1 I), REA-022 not located. LOG-001's message and remediation read as the manual quotes them
 
-**Recorded result:** PASS — step 1 output contains 'findings.txt (start here -- what, where, and the source line)'; suite 0.35.0: step 1: 3 findings (2 V, 0 W, 1 I); ontology/findings.txt contains '3 finding(s): 2 Violation, 1 Info', '-- located: 3 finding(s) at 2 place(s)', '> 47 | acme:Contractor a owl:Class ;', '48 |     rdfs:subClassOf acme:Employee ;', '> 20 | <https://acme.example.org/ns/1.0.0>', 'REA-021   Violation <https://acme.example.org/ns/Contractor> is unsatisfiable: no individual can be an instance of it. Found by OWL 2 EL classification.', 'REA-022   Info      semops has no full OWL 2 DL reasoner, and its own reasoning left undecided whether any other class is unsatisfiable'; LOG-001's message reads as quoted; and its remediation too
+**Recorded result:** PASS — step 1 output contains 'findings.txt (start here -- what, where, and the source line)'; suite 0.35.1: step 1: 3 findings (2 V, 0 W, 1 I); ontology/findings.txt contains '3 finding(s): 2 Violation, 1 Info', '-- located: 3 finding(s) at 2 place(s)', '> 47 | acme:Contractor a owl:Class ;', '48 |     rdfs:subClassOf acme:Employee ;', '> 20 | <https://acme.example.org/ns/1.0.0>', 'REA-021   Violation <https://acme.example.org/ns/Contractor> is unsatisfiable: no individual can be an instance of it. Found by OWL 2 EL classification.', 'REA-022   Info      semops has no full OWL 2 DL reasoner, and its own reasoning left undecided whether any other class is unsatisfiable'; LOG-001's message reads as quoted; and its remediation too
 
 <details><summary>Output, as recorded</summary>
 
@@ -3137,7 +3137,7 @@ Java is hidden and the seed is 0, the conditions that stopped HermiT up to 0.34.
 
 > No description-logic background is needed to act on that.
 
-**Evidence:** the same as [C08.17 — ontology reports 3 findings, the same on every run, and findings.txt quotes the lines](#c08-17), which reproduces it: step 1 output contains 'findings.txt (start here -- what, where, and the source line)'; suite 0.35.0: step 1: 3 findings (2 V, 0 W, 1 I); ontology/findings.txt contains '3 finding(s): 2 Violation, 1 Info', '-- located: 3 finding(s) at 2 place(s)', '> 47 | acme:Contractor a owl:Class ;', '48 |     rdfs:subClassOf acme:Employee ;', '> 20 | <https://acme.example.org/ns/1.0.0>', 'REA-021   Violation <https://acme.example.org/ns/Contractor> is unsatisfiable: no individual can be an instance of it. Found by OWL 2 EL classification.', 'REA-022   Info      semops has no full OWL 2 DL reasoner, and its own reasoning left undecided whether any other class is unsatisfiable'; LOG-001's message reads as quoted; and its remediation too
+**Evidence:** the same as [C08.17 — ontology reports 3 findings, the same on every run, and findings.txt quotes the lines](#c08-17), which reproduces it: step 1 output contains 'findings.txt (start here -- what, where, and the source line)'; suite 0.35.1: step 1: 3 findings (2 V, 0 W, 1 I); ontology/findings.txt contains '3 finding(s): 2 Violation, 1 Info', '-- located: 3 finding(s) at 2 place(s)', '> 47 | acme:Contractor a owl:Class ;', '48 |     rdfs:subClassOf acme:Employee ;', '> 20 | <https://acme.example.org/ns/1.0.0>', 'REA-021   Violation <https://acme.example.org/ns/Contractor> is unsatisfiable: no individual can be an instance of it. Found by OWL 2 EL classification.', 'REA-022   Info      semops has no full OWL 2 DL reasoner, and its own reasoning left undecided whether any other class is unsatisfiable'; LOG-001's message reads as quoted; and its remediation too
 
 ---
 
@@ -3158,7 +3158,7 @@ python scripts/summarise_findings.py work/C08_19/seed5/full_results.csv
 
 **What is checked:** with HermiT running, at 0.22.0: 3 Violations, LOG-001, REA-020 and REA-021; from 0.23.0: 2, LOG-001 and REA-021. No REA-022 either way
 
-**Recorded result:** PASS — suite 0.35.0: step 1: 2 findings (2 V, 0 W, 0 I); seed5/full_results.csv: {'LOG-001': 1, 'REA-021': 1}
+**Recorded result:** PASS — suite 0.35.1: step 1: 2 findings (2 V, 0 W, 0 I); seed5/full_results.csv: {'LOG-001': 1, 'REA-021': 1}
 
 <details><summary>Output, as recorded</summary>
 
@@ -3168,7 +3168,7 @@ Findings: 2 total (2 Violation, 0 Warning, 0 Info)
 Reports written to: ./work/C08_19/seed5
   - work/C08_19/seed5/findings.txt (start here -- what, where, and the source line)
   - work/C08_19/seed5/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp2t4ztj2l -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp44257nb1 -Y
 [exit 1]
 
 $ python scripts/summarise_findings.py work/C08_19/seed5/full_results.csv
@@ -3654,7 +3654,7 @@ WARNING: --sparql replaced the suite's own query tree: 1 project check(s) ran an
 ---
 
 <a id="c08-24"></a>
-### C08.24 — With @builtin and a one-entry registry: every built-in finding UNMAPPED, and from 0.34.0 none
+### C08.24 — With @builtin and a one-entry registry, every built-in finding is UNMAPPED (none at 0.34.0 and 0.35.0)
 
 **In the manual:** [Chapter 8, at the claim](manual/docs/08-model-and-validate.md#ev-c08-24) · [plain edition](../docs/08-model-and-validate.md#alongside-the-built-in-checks-not-instead-of-them)  
 **Kind:** Reproduced here · **Result:** **PASS** (2026-12-31)
@@ -3668,9 +3668,9 @@ tarka run -q fixtures/acme_robotics/employees.rq -i fixtures/acme_robotics/emplo
 ontology-quality-suite checks --ontology fixtures/acme_robotics/acme-org-v1.ttl --data work/C08_24/employees.ttl --registry fixtures/acme_robotics/custom_checks/registry.json --sparql fixtures/acme_robotics/custom_checks/sparql --sparql @builtin --engine sparql --out-dir work/C08_24/out --reports minimal --fail-on never
 ```
 
-**What is checked:** up to 0.33.x, 491 findings, every one with check id UNMAPPED; each keeps its severity and (all but two) its message; none has a title or remediation. From 0.34.0, no findings at all, and nothing on the console says why: the built-in checks have no entry in the registry, so the suite does not ask SemOps System to run them
+**What is checked:** 491 findings, every one with check id UNMAPPED; each keeps its severity and (all but two) its message; none has a title or remediation. So up to 0.33.x and from 0.35.1; at 0.34.0 and 0.35.0, no findings at all, and nothing on the console said why
 
-**Recorded result:** PASS — suite 0.35.0: step 2: 0 findings (0 V, 0 W, 0 I); step 2 output has none of 'UNMAPPED'
+**Recorded result:** PASS — suite 0.35.1: step 2: 491 findings (65 V, 343 W, 83 I); all 491 findings have check id UNMAPPED; each keeps its severity; nearly all keep their message; none has a title or a remediation
 
 <details><summary>Output, as recorded</summary>
 
@@ -3680,7 +3680,7 @@ $ tarka run -q fixtures/acme_robotics/employees.rq -i fixtures/acme_robotics/emp
 [exit 0]
 
 $ ontology-quality-suite checks --ontology fixtures/acme_robotics/acme-org-v1.ttl --data work/C08_24/employees.ttl --registry fixtures/acme_robotics/custom_checks/registry.json --sparql fixtures/acme_robotics/custom_checks/sparql --sparql @builtin --engine sparql --out-dir work/C08_24/out --reports minimal --fail-on never
-Findings: 0 total (0 Violation, 0 Warning, 0 Info)
+Findings: 491 total (65 Violation, 343 Warning, 83 Info)
 Reports written to: ./work/C08_24/out
   - work/C08_24/out/findings.txt (start here -- what, where, and the source line)
   - work/C08_24/out/full_results.csv
@@ -3689,7 +3689,7 @@ Reports written to: ./work/C08_24/out
 
 </details>
 
-0.34.0 hands the checks to one so.check_text call, with checks= set to the registry's ids, which here is ACM-001 alone. `semops check` with the same registry and both query folders still runs the built-in queries and reports their findings as UNMAPPED.
+0.34.0 handed the checks to one so.check_text call, with checks= set to the registry's ids, here ACM-001 alone, and SemOps System keeps only the checks named. Found while measuring this edition and fixed in 0.35.1 (suite #18): when a query folder holds a query the registry has no entry for, the suite names no checks, so every query runs, as `semops check` runs them.
 
 ---
 
@@ -3854,7 +3854,7 @@ C08.24 shows the first half: queries with no registry entry still ran, and repor
 
 **Sources:**
 
-- [testing repo CT-39 README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/CT-39-finding-names-something-findable/README.md#L1): “CT-39 — A finding names something a reader can find” (quote found, checked 2026-12-31)
+- [testing repo CT-39 README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/CT-39-finding-names-something-findable/README.md#L1): “CT-39 — A finding names something a reader can find” (quote found, checked 2026-12-31)
 
 ---
 
@@ -3986,7 +3986,7 @@ PYTHONHASHSEED=0 ontology-quality-suite ontology --ontology fixtures/acme_roboti
 
 **What is checked:** the command exits non-zero, with the contradiction reported as LOG-001, a Violation, and from 0.35.0 as REA-021 too
 
-**Recorded result:** PASS — step 1 exits non-zero (1); suite 0.35.0: gate/full_results.csv: {'LOG-001': 1, 'REA-021': 1, 'REA-022': 1}
+**Recorded result:** PASS — step 1 exits non-zero (1); suite 0.35.1: gate/full_results.csv: {'LOG-001': 1, 'REA-021': 1, 'REA-022': 1}
 
 <details><summary>Output, as recorded</summary>
 
@@ -4283,7 +4283,7 @@ WARNING: --own-namespace http://example.org/acme# matched none of the 479 findin
 
 **Sources:**
 
-- [suite cli.py, _filter_own_namespace](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/ontology_suite/cli.py#L248-L319): “if rows and not matched:” (quote found, checked 2026-12-31)
+- [suite cli.py, _filter_own_namespace](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/ontology_suite/cli.py#L248-L319): “if rows and not matched:” (quote found, checked 2026-12-31)
 
 The warning is emitted only when the filter removes everything from a non-empty set of rows; an empty run never reaches it. The condition tests `matched` rather than the returned `kept`: 0.24.0 keeps run-level findings such as REA-022 through the filter, and counting those as a match would switch this warning off on exactly the runs that most need it.
 
@@ -4452,7 +4452,7 @@ $ python scripts/list_files.py work/C09_10/minimal
 
 - [suite commit f6ee897, 'Say where the finding is, and say each thing once'](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/f6ee897c7065569805c27cc7c8af0c2ff0738a8b): “Six files stopped being written: summary_by_category, summary_by_check and top_offenders” (quote found, checked 2026-12-31)
 - [suite commit 1af2a2d, 'Bump to 0.17.0' (the first tag containing f6ee897)](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/1af2a2d5a77eaa7cb07b03ee75bf1ec282c35bfe): “Minor rather than patch: six report files are no longer written” (quote found, checked 2026-12-31)
-- [suite docs/REPORTS.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/REPORTS.md#L18): “## What changed in 0.15.0” (quote found, checked 2026-12-31)
+- [suite docs/REPORTS.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REPORTS.md#L18): “## What changed in 0.15.0” (quote found, checked 2026-12-31)
 
 ---
 
@@ -4464,9 +4464,9 @@ $ python scripts/list_files.py work/C09_10/minimal
 
 > The suite responded by pinning `shacl>=0.3.0,<0.4`
 
-**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.0: step 1 output contains 'semops-system<0.40,>=0.39.0'
+**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.1: step 1 output contains 'semops-system<0.40,>=0.39.0'
 
-The installed package's declared dependencies include `shacl<0.4,>=0.3.0`; the reason is in the [pyproject comment](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/pyproject.toml#L33-L37).
+The installed package's declared dependencies include `shacl<0.4,>=0.3.0`; the reason is in the [pyproject comment](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/pyproject.toml#L33-L37).
 
 ---
 
@@ -4501,7 +4501,7 @@ python scripts/summarise_findings.py work/C09_14/out/full_results.csv --by focus
 
 **What is checked:** from 0.35.0, 27 total (2 V, 22 W, 3 I), exit 1, LOG-001, REA-021 and REA-022 once each; from 0.24.0 to 0.34.x, 26 (2 V, 22 W, 2 I), LOG-001 and REA-021 once each
 
-**Recorded result:** PASS — step 1 exits 1; suite 0.35.0: step 1: 27 findings (2 V, 22 W, 3 I); out/full_results.csv: {'CNF-005': 2, 'LOG-001': 1, 'QUA-001': 1, 'QUA-004': 1, 'QUA-009': 9, 'QUA-010': 9, 'REA-021': 1, 'REA-022': 1, 'STR-003': 1, 'STY-002': 1}
+**Recorded result:** PASS — step 1 exits 1; suite 0.35.1: step 1: 27 findings (2 V, 22 W, 3 I); out/full_results.csv: {'CNF-005': 2, 'LOG-001': 1, 'QUA-001': 1, 'QUA-004': 1, 'QUA-009': 9, 'QUA-010': 9, 'REA-021': 1, 'REA-022': 1, 'STR-003': 1, 'STY-002': 1}
 
 <details><summary>Output, as recorded</summary>
 
@@ -4561,13 +4561,17 @@ tests/test_detection.py::test_every_finding_carries_a_message[06-datatype-confor
   <tmp>/manual-testing/.venv/Lib/site-packages/rdflib/term.py:1862: UserWarning: Parsing weird boolean, 'yes' does not map to True or False
     warnings.warn(
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-167 passed, 10 skipped, 7 warnings in 4.72s
+167 passed, 10 skipped, 7 warnings in 5.62s
+   Building ontology-quality-suite @ file:///<tmp>/consolidated_ontology_suite_python
+      Built ontology-quality-suite @ file:///<tmp>/consolidated_ontology_suite_python
+Uninstalled 1 package in 5ms
+Installed 1 package in 9ms
 [exit 0]
 ```
 
 </details>
 
-Set EVIDENCE_TESTING_REPO to a clone of the testing repository at [01a4fa1](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/01a4fa12031100f8b274bbd9ec8ba77f094480e2). It installs the suite from a sibling checkout, `../consolidated_ontology_suite_python` (v0.35.0 here), and the run resolved semops-system 0.39.0 from the testing repository's own lock. The test more than 0.33.0's 166 pins what the default reasoner says of fixture 06's ill-typed literal from 0.35.0: an inconsistency, REA-020; the test that HermiT refuses it now asks for HermiT by name. The competency tests no longer need oxi-gen: the suite's `triplify` has run tarka since 0.29.0, and this run had no oxi-gen installed. On 16 December, at 2733ea9 with suite 0.32.2 and semops-system 0.35.0, it was 166 passed, 10 skipped too. On 18 November, at 05ec27d with suite 0.28.0, holosdb 0.26.4 and shacl 0.3.8, it was 166 passed, 10 skipped as well; at 6cdfb14, with suite 0.23.0, holosdb 0.21.0 and shacl 0.3.3, 165 passed, 10 skipped.
+Set EVIDENCE_TESTING_REPO to a clone of the testing repository at [6d16be7](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409). It installs the suite from a sibling checkout, `../consolidated_ontology_suite_python` (v0.35.1 here), and the run resolved semops-system 0.39.0 from the testing repository's own lock. The test more than 0.33.0's 166 pins what the default reasoner says of fixture 06's ill-typed literal from 0.35.0: an inconsistency, REA-020; the test that HermiT refuses it now asks for HermiT by name. The competency tests no longer need oxi-gen: the suite's `triplify` has run tarka since 0.29.0, and this run had no oxi-gen installed. On 16 December, at 2733ea9 with suite 0.32.2 and semops-system 0.35.0, it was 166 passed, 10 skipped too. On 18 November, at 05ec27d with suite 0.28.0, holosdb 0.26.4 and shacl 0.3.8, it was 166 passed, 10 skipped as well; at 6cdfb14, with suite 0.23.0, holosdb 0.21.0 and shacl 0.3.3, 165 passed, 10 skipped.
 
 ---
 
@@ -4641,7 +4645,7 @@ Needs the same sibling suite checkout as C09.15.
 
 **Sources:**
 
-- [testing repo experiments/SpecificTests/REVIEW.md](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/REVIEW.md#L32-L41): “Half the tests can be answered before a row of data exists.” (quote found, checked 2026-12-31)
+- [testing repo experiments/SpecificTests/REVIEW.md](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/REVIEW.md#L32-L41): “Half the tests can be answered before a row of data exists.” (quote found, checked 2026-12-31)
 
 ---
 
@@ -4669,8 +4673,8 @@ Needs the same sibling suite checkout as C09.15.
 
 **Sources:**
 
-- [testing repo detect.py (17 fixtures declared)](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/detect.py) (exists, checked 2026-12-31)
-- [testing repo README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/README.md#L38-L40): “58 of the 61 checks are pinned by a test” (quote found, checked 2026-12-31)
+- [testing repo detect.py (17 fixtures declared)](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/detect.py) (exists, checked 2026-12-31)
+- [testing repo README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/README.md#L38-L40): “58 of the 61 checks are pinned by a test” (quote found, checked 2026-12-31)
 
 ---
 
@@ -4699,7 +4703,7 @@ Needs the same sibling suite checkout as C09.15.
 
 **Sources:**
 
-- [testing repo ontology-suite.yml](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/ontology-suite.yml) (exists, checked 2026-12-31)
+- [testing repo ontology-suite.yml](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/ontology-suite.yml) (exists, checked 2026-12-31)
 - [testing repo commit 3c5afbd](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/3c5afbdb2c5196ebd3f2c7c05be6ceb07c8e9c28): “the gate ran eight checks while its merged registry declared 61” (quote found, checked 2026-12-31)
 
 ---
@@ -5759,7 +5763,7 @@ python scripts/summarise_findings.py work/C10_18/own/full_results.csv
 
 **What is checked:** from 0.35.0, under any seed: unscoped 549 (66 V, 363 W, 120 I), scoped to https://acme.example.org/ 55 (12 V, 40 W, 3 I), with REA-021 and REA-022. Before, with HermiT running (seed 5): unscoped 550 (68 V, 363 W, 119 I) at 0.22.0; 549 (67 V) from 0.23.0, without the false REA-020; 548 (66 V) from 0.24.0, which reports one contradiction once instead of twice. Scoped: 55 (13 V, 40 W, 2 I) up to 0.23.0 and 54 (12 V) from 0.24.0, with REA-021 throughout
 
-**Recorded result:** PASS — suite 0.35.0: step 2: 549 findings (66 V, 363 W, 120 I); step 3: 55 findings (12 V, 40 W, 3 I); REA-021, REA-022 present; REA-020 absent
+**Recorded result:** PASS — suite 0.35.1: step 2: 549 findings (66 V, 363 W, 120 I); step 3: 55 findings (12 V, 40 W, 3 I); REA-021, REA-022 present; REA-020 absent
 
 <details><summary>Output, as recorded</summary>
 
@@ -5853,7 +5857,7 @@ sys.exit(subprocess.run(cmd, env=env).returncode)
 
 **What is checked:** with HermiT unable to run: the unscoped run reports REA-022 on every version. The scoped run holds 54 findings on both sides of the fix, but differently -- up to 0.23.0 it had neither REA-021 nor REA-022 (54 = 12 V, 40 W, 2 I), and from 0.24.0 it reports REA-022 (54 = 11 V, 40 W, 3 I): one Violation fewer, because the duplicated LOG-001 is merged, and one Info more, because the reasoner's caveat survives the filter. The total is the same number for two different reasons, which is why a gate should assert on the severity split
 
-**Recorded result:** PASS — suite 0.35.0: step 3: 54 findings (11 V, 40 W, 3 I); REA-022 present; REA-021 absent; suite 0.35.0: REA-022 present; REA-021 absent
+**Recorded result:** PASS — suite 0.35.1: step 3: 54 findings (11 V, 40 W, 3 I); REA-022 present; REA-021 absent; suite 0.35.1: REA-022 present; REA-021 absent
 
 <details><summary>Output, as recorded</summary>
 
@@ -5904,7 +5908,7 @@ python scripts/summarise_findings.py work/C10_20/own/full_results.csv --by focus
 
 **What is checked:** STR-006 and DAT-002 each fire 10 times, five on departments and five on mailboxes; CNF-005 on Contractor (and Department); the inherited schema findings on hasSkill and reports_to; REA-021's message as quoted: from 0.35.0 found by OWL 2 EL classification, before by HermiT
 
-**Recorded result:** PASS — STR-006: 10, five departments and five mailboxes; DAT-002: 10, five departments and five mailboxes; CNF-005 on https://acme.example.org/ns/Contractor, https://acme.example.org/ns/Department; QUA-001 on https://acme.example.org/ns/hasSkill; STY-002 on https://acme.example.org/ns/reports_to; STR-003 on https://acme.example.org/ns/reports_to; suite 0.35.0: REA-021's message reads as quoted
+**Recorded result:** PASS — STR-006: 10, five departments and five mailboxes; DAT-002: 10, five departments and five mailboxes; CNF-005 on https://acme.example.org/ns/Contractor, https://acme.example.org/ns/Department; QUA-001 on https://acme.example.org/ns/hasSkill; STY-002 on https://acme.example.org/ns/reports_to; STR-003 on https://acme.example.org/ns/reports_to; suite 0.35.1: REA-021's message reads as quoted
 
 <details><summary>Output, as recorded</summary>
 
@@ -5925,8 +5929,8 @@ STR-006  focus=https://acme.example.org/data/employee/E001  path=https://acme.ex
 STR-006  focus=https://acme.example.org/data/employee/E001  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:grace.hopper@acme.example.org
 STR-006  focus=https://acme.example.org/data/employee/E002  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:ada.lovelace@acme.example.org
 STR-006  focus=https://acme.example.org/data/employee/E002  path=https://acme.example.org/ns/worksIn  value=https://acme.example.org/data/department/ENG
-STR-006  focus=https://acme.example.org/data/employee/E003  path=https://acme.example.org/ns/worksIn  value=https://acme.example.org/data/department/ENG
 STR-006  focus=https://acme.example.org/data/employee/E003  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:alan.turing@acme.example.org
+STR-006  focus=https://acme.example.org/data/employee/E003  path=https://acme.example.org/ns/worksIn  value=https://acme.example.org/data/department/ENG
 STR-006  focus=https://acme.example.org/data/employee/E004  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:margaret.hamilton@acme.example.org
 STR-006  focus=https://acme.example.org/data/employee/E004  path=https://acme.example.org/ns/worksIn  value=https://acme.example.org/data/department/QA
 STR-006  focus=https://acme.example.org/data/employee/E005  path=http://xmlns.com/foaf/0.1/mbox  value=mailto:katherine.johnson@acme.example.org
@@ -5953,7 +5957,7 @@ total 2: 0 Violation, 0 Warning, 2 Info
 
 > Read the list to the end, though. Of the ten of each, five are the departments.
 
-**Evidence:** the same as [C10.20 — Real defects: every worksIn target is untyped and dangling](#c10-20), which reproduces it: STR-006: 10, five departments and five mailboxes; DAT-002: 10, five departments and five mailboxes; CNF-005 on https://acme.example.org/ns/Contractor, https://acme.example.org/ns/Department; QUA-001 on https://acme.example.org/ns/hasSkill; STY-002 on https://acme.example.org/ns/reports_to; STR-003 on https://acme.example.org/ns/reports_to; suite 0.35.0: REA-021's message reads as quoted
+**Evidence:** the same as [C10.20 — Real defects: every worksIn target is untyped and dangling](#c10-20), which reproduces it: STR-006: 10, five departments and five mailboxes; DAT-002: 10, five departments and five mailboxes; CNF-005 on https://acme.example.org/ns/Contractor, https://acme.example.org/ns/Department; QUA-001 on https://acme.example.org/ns/hasSkill; STY-002 on https://acme.example.org/ns/reports_to; STR-003 on https://acme.example.org/ns/reports_to; suite 0.35.1: REA-021's message reads as quoted
 
 ---
 
@@ -5965,7 +5969,7 @@ total 2: 0 Violation, 0 Warning, 2 Info
 
 > Nothing is wrong. `acme:Contractor` is declared and this extract has no
 
-**Evidence:** the same as [C10.20 — Real defects: every worksIn target is untyped and dangling](#c10-20), which reproduces it: STR-006: 10, five departments and five mailboxes; DAT-002: 10, five departments and five mailboxes; CNF-005 on https://acme.example.org/ns/Contractor, https://acme.example.org/ns/Department; QUA-001 on https://acme.example.org/ns/hasSkill; STY-002 on https://acme.example.org/ns/reports_to; STR-003 on https://acme.example.org/ns/reports_to; suite 0.35.0: REA-021's message reads as quoted
+**Evidence:** the same as [C10.20 — Real defects: every worksIn target is untyped and dangling](#c10-20), which reproduces it: STR-006: 10, five departments and five mailboxes; DAT-002: 10, five departments and five mailboxes; CNF-005 on https://acme.example.org/ns/Contractor, https://acme.example.org/ns/Department; QUA-001 on https://acme.example.org/ns/hasSkill; STY-002 on https://acme.example.org/ns/reports_to; STR-003 on https://acme.example.org/ns/reports_to; suite 0.35.1: REA-021's message reads as quoted
 
 ---
 
@@ -5977,7 +5981,7 @@ total 2: 0 Violation, 0 Warning, 2 Info
 
 > The scoped run also carries a second Violation on `acme:Contractor`:
 
-**Evidence:** the same as [C10.20 — Real defects: every worksIn target is untyped and dangling](#c10-20), which reproduces it: STR-006: 10, five departments and five mailboxes; DAT-002: 10, five departments and five mailboxes; CNF-005 on https://acme.example.org/ns/Contractor, https://acme.example.org/ns/Department; QUA-001 on https://acme.example.org/ns/hasSkill; STY-002 on https://acme.example.org/ns/reports_to; STR-003 on https://acme.example.org/ns/reports_to; suite 0.35.0: REA-021's message reads as quoted
+**Evidence:** the same as [C10.20 — Real defects: every worksIn target is untyped and dangling](#c10-20), which reproduces it: STR-006: 10, five departments and five mailboxes; DAT-002: 10, five departments and five mailboxes; CNF-005 on https://acme.example.org/ns/Contractor, https://acme.example.org/ns/Department; QUA-001 on https://acme.example.org/ns/hasSkill; STY-002 on https://acme.example.org/ns/reports_to; STR-003 on https://acme.example.org/ns/reports_to; suite 0.35.1: REA-021's message reads as quoted
 
 ---
 
@@ -6013,7 +6017,7 @@ Findings: 548 total (66 Violation, 363 Warning, 119 Info)
 Reports written to: ./work/C10_31/all
   - work/C10_31/all/findings.txt (start here -- what, where, and the source line)
   - work/C10_31/all/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpa1tfcwrq -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpt9fiiddi -Y
 [exit 0]
 
 $ ontology-quality-suite data work/C10_31/employees.ttl --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --engine sparql --reasoner hermit --own-namespace https://acme.example.org/ --out-dir work/C10_31/own --fail-on never --reports minimal
@@ -6021,7 +6025,7 @@ Findings: 54 total (12 Violation, 40 Warning, 2 Info)
 Reports written to: ./work/C10_31/own
   - work/C10_31/own/findings.txt (start here -- what, where, and the source line)
   - work/C10_31/own/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpwkw8uiw9 -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp7k8tvdqk -Y
 [exit 0]
 ```
 
@@ -6041,7 +6045,7 @@ The figures 0.24.0 to 0.34.x gave by default when HermiT ran (C10.18).
 
 **Sources:**
 
-- [suite docs/ACME_ROBOTICS_WALKTHROUGH.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/ACME_ROBOTICS_WALKTHROUGH.md#L73): “occasionally environment-flaky” (quote found, checked 2026-12-31)
+- [suite docs/ACME_ROBOTICS_WALKTHROUGH.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/ACME_ROBOTICS_WALKTHROUGH.md#L73): “occasionally environment-flaky” (quote found, checked 2026-12-31)
 
 The seed mechanism is reproduced in C14.06.
 
@@ -6126,7 +6130,7 @@ options:
 **Sources:**
 
 - [testing repo commit 1370f6c](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/commit/1370f6c5362501c91a584bb1f3fe022720ed4357) (exists, checked 2026-12-31)
-- [testing repo drift.py (CT-34, 35, 36, 38)](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py#L1-L9): “CT-34, CT-35, CT-36, CT-38 -- drift across a *set* of mappings.” (quote found, checked 2026-12-31)
+- [testing repo drift.py (CT-34, 35, 36, 38)](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/AGGREGATE-mapping-drift/drift.py#L1-L9): “CT-34, CT-35, CT-36, CT-38 -- drift across a *set* of mappings.” (quote found, checked 2026-12-31)
 
 ---
 
@@ -6140,7 +6144,7 @@ options:
 
 **Sources:**
 
-- [testing repo CT-32 README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/CT-32-property-outside-its-domain/README.md): “This mapping is wired to no CSV, which settles the argument.” (quote found, checked 2026-12-31)
+- [testing repo CT-32 README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/CT-32-property-outside-its-domain/README.md): “This mapping is wired to no CSV, which settles the argument.” (quote found, checked 2026-12-31)
 
 ---
 
@@ -6363,7 +6367,7 @@ ontology-quality-suite sketch --queries data/mapping-set --query-pattern people.
 
 **What is checked:** with legacy.rq sorting first. At 0.22.0 the merged sketch reports acme:Employee, hasSkill and hasEmployeeId as undeclared in the hash namespace and acme:Employee as never populated. From 0.23.0 it reports only legacy.rq's own acme:Department, in the hash namespace where it was written, and acme:Employee is populated. The two correct files on their own are clean on both
 
-**Recorded result:** PASS — suite 0.35.0: the warning says each file is read with its own definition; step 2 output contains 'focus=https://acme.example.org/ns#Department'; step 2 output has none of 'ns#Employee'; step 3 output has none of 'ns#hasSkill', 'ns#hasEmployeeId'; three/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee; two/full_results.csv: {'CNF-005': 36, 'TQL-003': 1}; two/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee
+**Recorded result:** PASS — suite 0.35.1: the warning says each file is read with its own definition; step 2 output contains 'focus=https://acme.example.org/ns#Department'; step 2 output has none of 'ns#Employee'; step 3 output has none of 'ns#hasSkill', 'ns#hasEmployeeId'; three/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee; two/full_results.csv: {'CNF-005': 36, 'TQL-003': 1}; two/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee
 
 <details><summary>Output, as recorded</summary>
 
@@ -6473,7 +6477,7 @@ python scripts/summarise_findings.py work/C10_30/out/full_results.csv --by focus
 
 **What is checked:** with the hash-namespace file sorting last. At 0.22.0 the run reports no CNF-001 or CNF-002 at all: its acme:Department is read in the ontology's own namespace, and a warning on stderr is the only trace. From 0.23.0 its acme:Department is reported in the hash namespace, in this order as in the other, because the sketch re-declares each file's prefixes ahead of its triples
 
-**Recorded result:** PASS — the warning names zz-legacy.rq, on stderr; suite 0.35.0: out/full_results.csv: CNF-001 includes https://acme.example.org/ns#Department; sketch.ttl re-declares acme: ahead of zz-legacy.rq's triples
+**Recorded result:** PASS — the warning names zz-legacy.rq, on stderr; suite 0.35.1: out/full_results.csv: CNF-001 includes https://acme.example.org/ns#Department; sketch.ttl re-declares acme: ahead of zz-legacy.rq's triples
 
 <details><summary>Output, as recorded</summary>
 
@@ -7302,7 +7306,7 @@ predicates by frequency
            5  <https://acme.example.org/ns/worksIn>
            5  <https://acme.example.org/ns/hasRole>
            5  <https://acme.example.org/ns/hasSkill>
-loaded 40 quads in 0.18s (227 quads/s)
+loaded 40 quads in 0.17s (236 quads/s)
 [exit 0]
 
 $ holos rules --store work/C11_09/store --rules data/holos/rules.rq
@@ -7800,8 +7804,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
 ```text
 $ python scripts/rule_scale.py 1000 100000
-N=  1,000  with rules:   1,000 results on   1,000 distinct focus nodes (0.06 s)  without rules: 0 results
-N=100,000  with rules: 100,000 results on 100,000 distinct focus nodes (2.85 s)  without rules: 0 results
+N=  1,000  with rules:   1,000 results on   1,000 distinct focus nodes (0.05 s)  without rules: 0 results
+N=100,000  with rules: 100,000 results on 100,000 distinct focus nodes (2.73 s)  without rules: 0 results
 [exit 0]
 ```
 
@@ -8603,7 +8607,7 @@ bridged+compiled  3 triples, 2 shapes in 0.000s
 validated         0.000s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (4988 quads/s)
+loaded 3 quads in 0.00s (5055 quads/s)
 read 5 shape quads from data/shacl/shapes-violation.ttl, and kept none of them
 [exit 1]
 
@@ -8612,7 +8616,7 @@ bridged+compiled  3 triples, 2 shapes in 0.000s
 validated         0.000s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (3461 quads/s)
+loaded 3 quads in 0.00s (4420 quads/s)
 read 5 shape quads from data/shacl/shapes-violation.ttl, and kept none of them
 [exit 1]
 
@@ -8621,7 +8625,7 @@ bridged+compiled  3 triples, 1 shapes in 0.000s
 validated         0.000s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (5627 quads/s)
+loaded 3 quads in 0.00s (5145 quads/s)
 read 6 shape quads from data/shacl/shapes-sparql.ttl, and kept none of them
 [exit 1]
 
@@ -8630,13 +8634,13 @@ bridged+compiled  3 triples, 1 shapes in 0.000s
 validated         0.000s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (5212 quads/s)
+loaded 3 quads in 0.00s (5267 quads/s)
 read 6 shape quads from data/shacl/shapes-sparql.ttl, and kept none of them
 [exit 1]
 
 $ python scripts/holosdb_validate.py data/shacl/data.ttl data/shacl/shapes-violation.ttl data/shacl/shapes-sparql.ttl
 adapted: {'conforms': False, 'violations': 1, 'engine': 'adapted', 'results': [{'focus': 'http://example.org/bob', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:0_b0', 'message': None}]}
-native:  {'conforms': False, 'violations': 1, 'engine': 'native', 'results': [{'focus': 'http://example.org/bob', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:a6f983a09894866113047b0bda673652', 'message': None}]}
+native:  {'conforms': False, 'violations': 1, 'engine': 'native', 'results': [{'focus': 'http://example.org/bob', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:c14f60d930dd9daf794f1774c4aa12e2', 'message': None}]}
 native, sh:sparql shapes: {'conforms': False, 'violations': 1, 'engine': 'native', 'results': [{'focus': 'http://example.org/bob', 'path': None, 'value': 'http://example.org/bob', 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#SPARQLConstraintComponent', 'shape': 'http://example.org/NamedShape', 'message': 'Person has no name'}]}
 [exit 0]
 
@@ -8645,7 +8649,7 @@ shapes compiled   1 shapes in 0.000s
 validated         0.001s
 conforms          false
 results           1
-loaded 3 quads in 0.00s (5635 quads/s)
+loaded 3 quads in 0.00s (5111 quads/s)
 read 6 shape quads from data/shacl/shapes-sparql.ttl, and kept none of them
 [exit 1]
 
@@ -8654,7 +8658,7 @@ bridged+compiled  2 triples, 2 shapes in 0.000s
 validated         0.000s
 conforms          true
 results           0
-loaded 2 quads in 0.00s (2661 quads/s)
+loaded 2 quads in 0.00s (2773 quads/s)
 read 5 shape quads from data/shacl/shapes-violation.ttl, and kept none of them
 [exit 0]
 
@@ -9094,7 +9098,7 @@ Wrote 1/1 suggested repair(s) as .patch files under work/C12_05/replaced-by-reve
 **Sources:**
 
 - [suite commit 67513c4, 12 August 2026](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/67513c4ebd1cba9d2a67d204b363606bbb942650): “symmetric-direction rename-migration annotations” (quote found, checked 2026-12-31)
-- [suite versioning/rename_detection.py](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/ontology_suite/versioning/rename_detection.py#L25-L30): “``dcterms:isReplacedBy`` is directional by definition and only recognized old -> new” (quote found, checked 2026-12-31)
+- [suite versioning/rename_detection.py](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/ontology_suite/versioning/rename_detection.py#L25-L30): “``dcterms:isReplacedBy`` is directional by definition and only recognized old -> new” (quote found, checked 2026-12-31)
 
 ---
 
@@ -9493,7 +9497,7 @@ A statement about scope. The evidence the table lists is reproduced in C09.04, C
 
 **Sources:**
 
-- [suite docs/UPDATING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/UPDATING.md#L1): “Updating the semantic specification ecosystem: a playbook” (quote found, checked 2026-12-31)
+- [suite docs/UPDATING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/UPDATING.md#L1): “Updating the semantic specification ecosystem: a playbook” (quote found, checked 2026-12-31)
 
 ---
 
@@ -9768,7 +9772,7 @@ ontology-quality-suite consistency-remote --query-endpoint http://127.0.0.1:7899
 
 **What is checked:** the repaired query agrees with the v2 ontology, the live data does not (Engineer only in the store, SoftwareEngineer only in the template), and the run exits 1. With the role misspelt: up to 0.23.0 the same run compared nothing and exited 0; 0.24.0 refuses it, naming the unknown role, but as a traceback and exit 1; from 0.24.1 as one line with no traceback and exit 2
 
-**Recorded result:** PASS — step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.35.0: step 6 exits 2; suite 0.35.0: the refusal is one line on stderr, with no traceback
+**Recorded result:** PASS — step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.35.1: step 6 exits 2; suite 0.35.1: the refusal is one line on stderr, with no traceback
 
 <details><summary>Output, as recorded</summary>
 
@@ -9840,7 +9844,7 @@ error: data/remote/graphs-role-typo.json: unknown graph role(s) ['triplified-dat
 
 > > **`role` was not validated, and a typo cost you the whole check.**
 
-**Evidence:** the same as [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03), which reproduces it: step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.35.0: step 6 exits 2; suite 0.35.0: the refusal is one line on stderr, with no traceback
+**Evidence:** the same as [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03), which reproduces it: step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.35.1: step 6 exits 2; suite 0.35.1: the refusal is one line on stderr, with no traceback
 
 ---
 
@@ -10083,17 +10087,17 @@ holos query --data data/policy/hr.trig --query "SELECT DISTINCT ?g WHERE { GRAPH
 ```text
 $ holos query --data data/policy/hr.trig --query "PREFIX ex: <http://example.com/> SELECT ?name ?salary WHERE { GRAPH ?g { ?e ex:name ?name OPTIONAL { ?e ex:salary ?salary } } } ORDER BY ?name" --deny-predicate http://example.com/salary --except-role hr
 {"head":{"vars":["name","salary"]},"results":{"bindings":[{"name":{"type":"literal","value":"Alice"}},{"name":{"type":"literal","value":"Bob"}},{"name":{"type":"literal","value":"Carol"}}]}}
-loaded 21 quads in 0.00s (32267 quads/s)
+loaded 21 quads in 0.00s (32218 quads/s)
 note: 3 quads withheld by policy
 [exit 0]
 
 $ holos query --data data/policy/hr.trig --query "PREFIX ex: <http://example.com/> SELECT ?name ?salary WHERE { GRAPH ?g { ?e ex:name ?name OPTIONAL { ?e ex:salary ?salary } } } ORDER BY ?name" --deny-predicate http://example.com/salary --except-role hr --role hr
 {"head":{"vars":["name","salary"]},"results":{"bindings":[{"name":{"type":"literal","value":"Alice"},"salary":{"type":"literal","value":"95000","datatype":"http://www.w3.org/2001/XMLSchema#integer"}},{"name":{"type":"literal","value":"Bob"},"salary":{"type":"literal","value":"88000","datatype":"http://www.w3.org/2001/XMLSchema#integer"}},{"name":{"type":"literal","value":"Carol"},"salary":{"type":"literal","value":"102000","datatype":"http://www.w3.org/2001/XMLSchema#integer"}}]}}
-loaded 21 quads in 0.00s (32639 quads/s)
+loaded 21 quads in 0.00s (34699 quads/s)
 [exit 0]
 
 $ holos query --data data/policy/hr.trig --query "PREFIX ex: <http://example.com/> SELECT ?name ?salary WHERE { GRAPH ?g { ?e ex:name ?name OPTIONAL { ?e ex:salary ?salary } } } ORDER BY ?name" --deny-predicate http://example.com/salary --fail-closed
-loaded 21 quads in 0.00s (34118 quads/s)
+loaded 21 quads in 0.00s (25681 quads/s)
 Error: query evaluation failed: access denied by policy
 Caused by:
     access denied by policy
@@ -10101,13 +10105,13 @@ Caused by:
 
 $ holos query --data data/policy/hr.trig --query "SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } ORDER BY ?g" --label-graph http://example.com/reviews=3
 {"head":{"vars":["g"]},"results":{"bindings":[{"g":{"type":"uri","value":"http://example.com/provenance"}},{"g":{"type":"uri","value":"http://example.com/public"}}]}}
-loaded 21 quads in 0.00s (27759 quads/s)
+loaded 21 quads in 0.00s (33557 quads/s)
 note: 3 quads withheld by policy
 [exit 0]
 
 $ holos query --data data/policy/hr.trig --query "SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } } ORDER BY ?g" --label-graph http://example.com/reviews=3 --clearance 3
 {"head":{"vars":["g"]},"results":{"bindings":[{"g":{"type":"uri","value":"http://example.com/provenance"}},{"g":{"type":"uri","value":"http://example.com/public"}},{"g":{"type":"uri","value":"http://example.com/reviews"}}]}}
-loaded 21 quads in 0.00s (30163 quads/s)
+loaded 21 quads in 0.00s (29300 quads/s)
 [exit 0]
 ```
 
@@ -10315,7 +10319,7 @@ if len(sys.argv) > 3:
 ```text
 $ python scripts/holosdb_validate.py data/shacl/two-unnamed.ttl data/shacl/shapes-violation.ttl data/shacl/shapes-sparql.ttl
 adapted: {'conforms': False, 'violations': 2, 'engine': 'adapted', 'results': [{'focus': 'http://example.org/a', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:0_b0', 'message': None}, {'focus': 'http://example.org/b', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:0_b0', 'message': None}]}
-native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [{'focus': 'http://example.org/a', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:aa98a5bffab4ea3f40e565ff93572270', 'message': None}, {'focus': 'http://example.org/b', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:aa98a5bffab4ea3f40e565ff93572270', 'message': None}]}
+native:  {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [{'focus': 'http://example.org/a', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:ec0a6cfc74974c3d25c4c59bee39cecd', 'message': None}, {'focus': 'http://example.org/b', 'path': 'http://example.org/name', 'value': None, 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#MinCountConstraintComponent', 'shape': '_:ec0a6cfc74974c3d25c4c59bee39cecd', 'message': None}]}
 native, sh:sparql shapes: {'conforms': False, 'violations': 2, 'engine': 'native', 'results': [{'focus': 'http://example.org/a', 'path': None, 'value': 'http://example.org/a', 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#SPARQLConstraintComponent', 'shape': 'http://example.org/NamedShape', 'message': 'Person has no name'}, {'focus': 'http://example.org/b', 'path': None, 'value': 'http://example.org/b', 'severity': 'Violation', 'component': 'http://www.w3.org/ns/shacl#SPARQLConstraintComponent', 'shape': 'http://example.org/NamedShape', 'message': 'Person has no name'}]}
 [exit 0]
 
@@ -10343,7 +10347,7 @@ room to compact  yes (needs up to 140.9 KiB)
 predicates by frequency
            3  <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
            1  <http://example.org/name>
-loaded 4 quads in 0.20s (20 quads/s)
+loaded 4 quads in 0.17s (23 quads/s)
 [exit 0]
 
 $ holos validate --store work/C13_10/cli-store --shapes data/shacl/shapes-violation.ttl
@@ -10367,11 +10371,11 @@ $ holos query --store work/C13_10/cli-store --query "SELECT ?g (COUNT(*) AS ?n) 
 [exit 0]
 
 $ holos update --store work/C13_10/cli-store --update "INSERT DATA { GRAPH <urn:holos:shapes> { <urn:x:s> <urn:x:p> <urn:x:o> } }"
-inserted 1 deleted 0 graphs +0 -0 in 0.133s
+inserted 1 deleted 0 graphs +0 -0 in 0.135s
 [exit 0]
 
 $ holos validate --store work/C13_10/cli-store --shapes data/shacl/shapes-violation.ttl
-bridged+compiled  4 triples, 2 shapes in 0.000s
+bridged+compiled  4 triples, 2 shapes in 0.001s
 validated         0.000s
 conforms          false
 results           2
@@ -11009,16 +11013,16 @@ with tempfile.TemporaryDirectory() as tmp:
 
 **What is checked:** ten runs per seed through the suite with --reasoner hermit (the default's first choice up to 0.34.x): seed 5 runs HermiT in at least 9, seed 0 fails in at least 7. The thresholds sit below the recorded tallies on purpose: C14.08 shows the one thing the seed does not control, and where the failure happens
 
-**Recorded result:** PASS — seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 1 of 10, did not run 9; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
+**Recorded result:** PASS — seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 0 of 10, did not run 10; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ python scripts/reasoner_seeds.py work/C14_06 10 0 5 --reasoner hermit
-PYTHONHASHSEED=0: HermiT ran 1 of 10, did not run 9 of 10
+PYTHONHASHSEED=0: HermiT ran 0 of 10, did not run 10 of 10
 PYTHONHASHSEED=5: HermiT ran 10 of 10, did not run 0 of 10
 REA-022 messages seen:
-  9 x  The external DL reasoner ('hermit') could not be run: cannot access local variable 'entity' where it is not associated with a value
+  10 x  The external DL reasoner ('hermit') could not be run: cannot access local variable 'entity' where it is not associated with a value
 [exit 0]
 ```
 
@@ -11425,14 +11429,14 @@ with tempfile.TemporaryDirectory() as tmp:
 
 **What is checked:** loading the merged ontology straight into owlready2, with the load path and blank-node labels fixed: seed 0 fails in at least 9 of 15 and seed 5 loads in at least 13 of 15; every failure is while building foaf:primaryTopic. The exact tallies, including any loads that go the other way, are recorded rather than asserted
 
-**Recorded result:** PASS — line 2. failed 12 times (at least 9); line 3. loaded 15 times (at least 13); every failure was owlready2 building foaf:primaryTopic
+**Recorded result:** PASS — line 2. failed 13 times (at least 9); line 3. loaded 15 times (at least 13); every failure was owlready2 building foaf:primaryTopic
 
 <details><summary>Output, as recorded</summary>
 
 ```text
 $ python scripts/load_repeat.py work/C14_08 15
-1. PYTHONHASHSEED=0, fresh temporary directory: loaded 0 of 15, failed 15 of 15
-2. PYTHONHASHSEED=0, fixed path and blank-node labels: loaded 3 of 15, failed 12 of 15
+1. PYTHONHASHSEED=0, fresh temporary directory: loaded 1 of 15, failed 14 of 15
+2. PYTHONHASHSEED=0, fixed path and blank-node labels: loaded 2 of 15, failed 13 of 15
 3. PYTHONHASHSEED=5, fixed path and blank-node labels: loaded 15 of 15, failed 0 of 15
 failures were while building: <http://xmlns.com/foaf/0.1/primaryTopic> (27)
 [exit 0]
@@ -11442,7 +11446,7 @@ failures were while building: <http://xmlns.com/foaf/0.1/primaryTopic> (27)
 
 **Sources:**
 
-- [suite reasoning/backends/external_backend.py: a fresh TemporaryDirectory, loaded by path](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/ontology_suite/reasoning/backends/external_backend.py#L140-L155): “onto = world.get_ontology(str(owl_path)).load()” (quote found, checked 2026-12-31)
+- [suite reasoning/backends/external_backend.py: a fresh TemporaryDirectory, loaded by path](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/ontology_suite/reasoning/backends/external_backend.py#L140-L155): “onto = world.get_ontology(str(owl_path)).load()” (quote found, checked 2026-12-31)
 
 HermiT is never called here: the failure, when it comes, is in loading.
 
@@ -11506,7 +11510,7 @@ Findings: 2 total (1 Violation, 0 Warning, 1 Info)
 Reports written to: ./work/C14_09/out
   - work/C14_09/out/findings.txt (start here -- what, where, and the source line)
   - work/C14_09/out/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpyl2q5tgg -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpl1rp4m27 -Y
 [exit 1]
 
 $ python scripts/summarise_findings.py work/C14_09/out/full_results.csv --by focus --check REA-022
@@ -11600,7 +11604,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
 **What is checked:** on the fixture HermiT finds the ontology consistent, with Contractor and owl:Nothing unsatisfiable; suite 0.22.0 reports REA-020 as well as REA-021, and 0.23.0 REA-021 alone. On a clean ontology HermiT finds nothing and the suite reports neither
 
-**Recorded result:** PASS — step 1 output contains 'HermiT: consistent', 'owl:Nothing among them: True', 'https://acme.example.org/ns/Contractor'; suite 0.35.0: step 3 output contains 'REA-021'; step 3 output has none of 'REA-020'; step 4 output contains 'HermiT: consistent', 'unsatisfiable classes: none'; step 6 output has none of 'REA-020', 'REA-021', 'REA-022'
+**Recorded result:** PASS — step 1 output contains 'HermiT: consistent', 'owl:Nothing among them: True', 'https://acme.example.org/ns/Contractor'; suite 0.35.1: step 3 output contains 'REA-021'; step 3 output has none of 'REA-020'; step 4 output contains 'HermiT: consistent', 'unsatisfiable classes: none'; step 6 output has none of 'REA-020', 'REA-021', 'REA-022'
 
 <details><summary>Output, as recorded</summary>
 
@@ -11609,7 +11613,7 @@ $ python scripts/hermit_verdict.py fixtures/acme_robotics/acme-org-v1.ttl fixtur
 HermiT: consistent (no OwlReadyInconsistentOntologyError)
 unsatisfiable classes: ['http://www.w3.org/2002/07/owl#Nothing', 'https://acme.example.org/ns/Contractor']
 owl:Nothing among them: True
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp66n3chxt -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpbuyhb2k1 -Y
 [exit 0]
 
 $ ontology-quality-suite ontology --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --reasoner hermit --out-dir work/C14_39/acme --reports minimal
@@ -11617,7 +11621,7 @@ Findings: 2 total (2 Violation, 0 Warning, 0 Info)
 Reports written to: ./work/C14_39/acme
   - work/C14_39/acme/findings.txt (start here -- what, where, and the source line)
   - work/C14_39/acme/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp1tygq3uj -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp42bi09y7 -Y
 [exit 1]
 
 $ python scripts/summarise_findings.py work/C14_39/acme/full_results.csv
@@ -11630,7 +11634,7 @@ $ python scripts/hermit_verdict.py data/reasoner/clean.ttl
 HermiT: consistent (no OwlReadyInconsistentOntologyError)
 unsatisfiable classes: none
 owl:Nothing among them: False
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpbnf4vei6 -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpusz9osp5 -Y
 [exit 0]
 
 $ ontology-quality-suite ontology --ontology data/reasoner/clean.ttl --reasoner hermit --out-dir work/C14_39/clean --reports minimal
@@ -11638,7 +11642,7 @@ Findings: 0 total (0 Violation, 0 Warning, 0 Info)
 Reports written to: ./work/C14_39/clean
   - work/C14_39/clean/findings.txt (start here -- what, where, and the source line)
   - work/C14_39/clean/full_results.csv
-    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmp1uq31w5z -Y
+    java -Xmx2000M -cp ./.venv/Lib/site-packages/owlready2/hermit;./.venv/Lib/site-packages/owlready2/hermit/HermiT.jar org.semanticweb.HermiT.cli.CommandLine -c -O -D -I file:///<tmp>/tmpdtjb1azf -Y
 [exit 0]
 
 $ python scripts/summarise_findings.py work/C14_39/clean/full_results.csv
@@ -11667,7 +11671,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 
 > `consistency-remote` accepted any string as a graph's `role` and ignored all but
 
-**Evidence:** the same as [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03), which reproduces it: step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.35.0: step 6 exits 2; suite 0.35.0: the refusal is one line on stderr, with no traceback
+**Evidence:** the same as [C13.03 — The store a version behind: --fail-on-anything exits 1](#c13-03), which reproduces it: step 5 output contains 'template vs ontology: clean', 'live data vs ontology: 1 undeclared class(es)', "'classes_only_in_template': ['https://acme.example.org/ns/SoftwareEngineer']", "'classes_only_in_live_data': ['https://acme.example.org/ns/Engineer']"; step 5 exits 1; step 6 output has none of '==='; step 6 output contains 'unknown graph role'; suite 0.35.1: step 6 exits 2; suite 0.35.1: the refusal is one line on stderr, with no traceback
 
 ---
 
@@ -11679,7 +11683,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 
 > | At 0.22.0, `--help` offers `--inference owlrl` and `both`, and asking for one gives a Python traceback
 
-**Evidence:** the same as [C07.26 — --inference owlrl is refused: a traceback at 0.22.0, a usage error from 0.23.0](#c07-26), which reproduces it: step 1 exits non-zero (2); suite 0.35.0: step 1 output contains "argument --inference: invalid choice: 'owlrl'"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'
+**Evidence:** the same as [C07.26 — --inference owlrl is refused: a traceback at 0.22.0, a usage error from 0.23.0](#c07-26), which reproduces it: step 1 exits non-zero (2); suite 0.35.1: step 1 output contains "argument --inference: invalid choice: 'owlrl'"; step 1 output has none of 'Traceback'; step 2 output contains '--inference {none,rdfs}'
 
 ---
 
@@ -11691,7 +11695,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 
 > | At 0.22.0, `--inference` reaches the shapes only
 
-**Evidence:** the same as [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27), which reproduces it: suite 0.35.0: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
+**Evidence:** the same as [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27), which reproduces it: suite 0.35.1: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
 
 ---
 
@@ -11715,7 +11719,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 
 > | `--sparql` composes but `--registry` replaces
 
-**Evidence:** the same as [C08.24 — With @builtin and a one-entry registry: every built-in finding UNMAPPED, and from 0.34.0 none](#c08-24), which reproduces it: suite 0.35.0: step 2: 0 findings (0 V, 0 W, 0 I); step 2 output has none of 'UNMAPPED'
+**Evidence:** the same as [C08.24 — With @builtin and a one-entry registry, every built-in finding is UNMAPPED (none at 0.34.0 and 0.35.0)](#c08-24), which reproduces it: suite 0.35.1: step 2: 491 findings (65 V, 343 W, 83 I); all 491 findings have check id UNMAPPED; each keeps its severity; nearly all keep their message; none has a title or a remediation
 
 ---
 
@@ -11727,7 +11731,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 
 > | Up to 0.23.0, `data` and `run` report one contradiction as two `LOG-001`s
 
-**Evidence:** the same as [C09.14 — run reports 27 findings, one contradiction once, the same on every run](#c09-14), which reproduces it: step 1 exits 1; suite 0.35.0: step 1: 27 findings (2 V, 22 W, 3 I); out/full_results.csv: {'CNF-005': 2, 'LOG-001': 1, 'QUA-001': 1, 'QUA-004': 1, 'QUA-009': 9, 'QUA-010': 9, 'REA-021': 1, 'REA-022': 1, 'STR-003': 1, 'STY-002': 1}
+**Evidence:** the same as [C09.14 — run reports 27 findings, one contradiction once, the same on every run](#c09-14), which reproduces it: step 1 exits 1; suite 0.35.1: step 1: 27 findings (2 V, 22 W, 3 I); out/full_results.csv: {'CNF-005': 2, 'LOG-001': 1, 'QUA-001': 1, 'QUA-004': 1, 'QUA-009': 9, 'QUA-010': 9, 'REA-021': 1, 'REA-022': 1, 'STR-003': 1, 'STY-002': 1}
 
 ---
 
@@ -11787,7 +11791,7 @@ Needs Java, and a hash seed under which owlready2 loads (5 here; see C14.06).
 
 > | At 0.22.0, when two query files bind one prefix differently, `sketch` reads every file
 
-**Evidence:** the same as [C10.29 — The merged sketch and one prefix bound two ways: odd file first](#c10-29), which reproduces it: suite 0.35.0: the warning says each file is read with its own definition; step 2 output contains 'focus=https://acme.example.org/ns#Department'; step 2 output has none of 'ns#Employee'; step 3 output has none of 'ns#hasSkill', 'ns#hasEmployeeId'; three/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee; two/full_results.csv: {'CNF-005': 36, 'TQL-003': 1}; two/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee
+**Evidence:** the same as [C10.29 — The merged sketch and one prefix bound two ways: odd file first](#c10-29), which reproduces it: suite 0.35.1: the warning says each file is read with its own definition; step 2 output contains 'focus=https://acme.example.org/ns#Department'; step 2 output has none of 'ns#Employee'; step 3 output has none of 'ns#hasSkill', 'ns#hasEmployeeId'; three/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee; two/full_results.csv: {'CNF-005': 36, 'TQL-003': 1}; two/full_results.csv: CNF-005 excludes https://acme.example.org/ns/Employee
 
 ---
 
@@ -11807,7 +11811,7 @@ ontology-quality-suite checks --help
 
 **What is checked:** at 0.22.0 the suite's --engine help still says 'both' runs pyshacl and 'native' is not a default dependency; from 0.23.0 it says neither
 
-**Recorded result:** PASS — suite 0.35.0: step 1 output has none of 'runs pyshacl', 'not a default dependency'
+**Recorded result:** PASS — suite 0.35.1: step 1 output has none of 'runs pyshacl', 'not a default dependency'
 
 <details><summary>Output, as recorded</summary>
 
@@ -11859,13 +11863,13 @@ options:
 
 **Sources:**
 
-- [suite docs/REPORTS.md says 0.15.0 (see C09.11 for 0.17.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/REPORTS.md#L18): “## What changed in 0.15.0” (quote found, checked 2026-12-31)
-- [suite docs/REASONING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/9a9ad5166e2817cf13666d024cf68abe61c5d853/docs/REASONING.md#L134): “Uses `owlready2` (the `reasoner` extra: `uv sync --extra reasoner`)” (quote found, checked 2026-12-31)
+- [suite docs/REPORTS.md says 0.15.0 (see C09.11 for 0.17.0)](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REPORTS.md#L18): “## What changed in 0.15.0” (quote found, checked 2026-12-31)
+- [suite docs/REASONING.md](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/4932426ecd7bd37e646ae49ed728ecea8789a1b3/docs/REASONING.md#L134): “Uses `owlready2` (the `reasoner` extra: `uv sync --extra reasoner`)” (quote found, checked 2026-12-31)
 - [suite pyproject.toml at its first commit: owlready2 a base dependency](https://github.com/pwin/consolidated-ontology-quality-suite-python/blob/d0ba3679644360c31118295f9ba8738c85111e95/pyproject.toml#L14): “"owlready2>=0.51",” (quote found, checked 2026-12-31)
 - [extension README up to 0.17.4 names Oxigraph](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/d6deaa6cba957f895563066dbc40709297a2cb5f/README.md#L86): “Oxigraph, `shacl-wasm`, and `eyereasoner` are all” (quote found, checked 2026-12-31)
 - [extension README from 0.17.5 to 0.18.0 names HOLOS](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/0c1be110af1175ddc98a354c2010814d39b57902/README.md#L86): “HOLOS (`holos-wasm-node`), `shacl-wasm-node`, and `eyereasoner` are all” (quote found, checked 2026-12-31)
 - [extension README from 0.19.0 names one module](https://github.com/pwin/consolidated-ontology-quality-suite-webapp/blob/98138fd72dffb8cbecc3eff0ccab3babd94f3181/README.md#L86-L87): “HOLOS, the SHACL engine and the OWL 2 RL closure all come from `semops-wasm-node`” (quote found, checked 2026-12-31)
-- [testing repo README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/README.md#L22): “18 Turtle files in 10 folders” (quote found, checked 2026-12-31)
+- [testing repo README](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/README.md#L22): “18 Turtle files in 10 folders” (quote found, checked 2026-12-31)
 - [testing repo README at 7deaf86, before 79c53a2 corrected it](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/7deaf86a523fb313ccf47572df4e7276c779e28e/README.md#L31): “All 16 fixtures pass” (quote found, checked 2026-12-31)
 - [suite commit 5d59713, 'Bump to 0.18.0': main's head until it was fast-forwarded to 0.23.0, as recorded while drafting](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/5d597132779a19dbfb7ccf8891723ca19d49ced3): “Bump to 0.18.0” (quote found, checked 2026-12-31)
 
@@ -11922,7 +11926,7 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 
 > **Findings say where they are.**
 
-**Evidence:** the same as [C08.17 — ontology reports 3 findings, the same on every run, and findings.txt quotes the lines](#c08-17), which reproduces it: step 1 output contains 'findings.txt (start here -- what, where, and the source line)'; suite 0.35.0: step 1: 3 findings (2 V, 0 W, 1 I); ontology/findings.txt contains '3 finding(s): 2 Violation, 1 Info', '-- located: 3 finding(s) at 2 place(s)', '> 47 | acme:Contractor a owl:Class ;', '48 |     rdfs:subClassOf acme:Employee ;', '> 20 | <https://acme.example.org/ns/1.0.0>', 'REA-021   Violation <https://acme.example.org/ns/Contractor> is unsatisfiable: no individual can be an instance of it. Found by OWL 2 EL classification.', 'REA-022   Info      semops has no full OWL 2 DL reasoner, and its own reasoning left undecided whether any other class is unsatisfiable'; LOG-001's message reads as quoted; and its remediation too
+**Evidence:** the same as [C08.17 — ontology reports 3 findings, the same on every run, and findings.txt quotes the lines](#c08-17), which reproduces it: step 1 output contains 'findings.txt (start here -- what, where, and the source line)'; suite 0.35.1: step 1: 3 findings (2 V, 0 W, 1 I); ontology/findings.txt contains '3 finding(s): 2 Violation, 1 Info', '-- located: 3 finding(s) at 2 place(s)', '> 47 | acme:Contractor a owl:Class ;', '48 |     rdfs:subClassOf acme:Employee ;', '> 20 | <https://acme.example.org/ns/1.0.0>', 'REA-021   Violation <https://acme.example.org/ns/Contractor> is unsatisfiable: no individual can be an instance of it. Found by OWL 2 EL classification.', 'REA-022   Info      semops has no full OWL 2 DL reasoner, and its own reasoning left undecided whether any other class is unsatisfiable'; LOG-001's message reads as quoted; and its remediation too
 
 ---
 
@@ -11950,7 +11954,7 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 
 - [suite commit cd72df1: language-tagged literals, and per-row entities](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cd72df19132e76cb91d3f775943c054d3a1e617a): “Both found by the sibling fixture repo” (quote found, checked 2026-12-31)
 - [suite commit 9defc24: the namespace legend](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/9defc24d331866420b6532f407612ed35089d834) (exists, checked 2026-12-31)
-- [testing repo CT-01 README: the legend's false finding, until suite 0.20.0](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/01a4fa12031100f8b274bbd9ec8ba77f094480e2/experiments/SpecificTests/CT-01-iri-template-drift/README.md#L50-L52): “It held one entry until suite 0.20.0.” (quote found, checked 2026-12-31)
+- [testing repo CT-01 README: the legend's false finding, until suite 0.20.0](https://github.com/pwin/consolidated-ontology-quality-suite-python-testing/blob/6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409/experiments/SpecificTests/CT-01-iri-template-drift/README.md#L50-L52): “It held one entry until suite 0.20.0.” (quote found, checked 2026-12-31)
 - [suite commit def9038: the default namespace](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/def9038a8d43cfcf421c0c04b90ee0e400cd8df1): “Found while building an isolated fixture for CT-3” (quote found, checked 2026-12-31)
 - [suite commit cae9ef2: --sparql replacing the built-ins](https://github.com/pwin/consolidated-ontology-quality-suite-python/commit/cae9ef21cf33ceb8eba33ef94da66b32bf810ded): “Found in exactly that state: the separate testing repo's CI gate config” (quote found, checked 2026-12-31)
 
@@ -12000,7 +12004,7 @@ Counted from the tagged files: 50 entries at v0.5.0 and v0.8.0, 56 at v0.10.0, 6
 
 > **Three suite defects this edition found are fixed in 0.23.0**
 
-**Evidence:** the same as [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27), which reproduces it: suite 0.35.0: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
+**Evidence:** the same as [C07.27 — --inference rdfs: half the suite at 0.22.0, every engine from 0.23.0](#c07-27), which reproduces it: suite 0.35.1: step 1 exits non-zero (2); step 2: 489 findings (57 V, 339 W, 93 I); step 3: 479 findings (55 V, 340 W, 84 I); step 4: 489 findings (57 V, 339 W, 93 I); step 5 output contains 'gained 21:', 'STR-007 9', 'STY-003 9', 'STR-009 3', 'lost 11:', 'STR-006 1', 'DAT-002 1'
 
 The other two are C14.39 (REA-020) and C10.29 and C10.30 (sketch).
 
@@ -12090,7 +12094,7 @@ C08.36 is the classification, C08.37 the bounds and C08.38 the profile report; C
 
 > **The reasoner as "flaky".**
 
-**Evidence:** the same as [C14.06 — With --reasoner hermit, the reasoner's outcome follows the hash seed](#c14-06), which reproduces it: seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 1 of 10, did not run 9; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
+**Evidence:** the same as [C14.06 — With --reasoner hermit, the reasoner's outcome follows the hash seed](#c14-06), which reproduces it: seed 5: HermiT ran 10 of 10, did not run 0; seed 0: HermiT ran 0 of 10, did not run 10; step 1 output contains "could not be run: cannot access local variable 'entity' where it is not associated with a value"
 
 ---
 
@@ -12102,7 +12106,7 @@ C08.36 is the classification, C08.37 the bounds and C08.38 the profile report; C
 
 > **The reasoner as an "optional extra".**
 
-**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.0: step 1 output contains 'semops-system<0.40,>=0.39.0'
+**Evidence:** the same as [C07.05 — Both engines are runtime dependencies; owlready2 too; the engine wheels are libraries](#c07-05), which reproduces it: step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.0/n    commands installed: semops', 'shacl 0.39.0/n    commands installed: none (library only)', 'tarka-rdf 0.39.0/n    commands installed: none (library only)', 'holosdb 0.39.0/n    commands installed: none (library only)'; suite 0.35.1: step 1 output contains 'semops-system<0.40,>=0.39.0'
 
 ---
 

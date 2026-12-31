@@ -36,7 +36,7 @@ CLAIMS = [
           (F, "> **Versions this edition was measured against.**"), "run",
           scripts=["scripts/versions.py"],
           steps=[Step("python scripts/versions.py")],
-          check=has(0, "PyPI ontology-quality-suite  0.35.0", "PyPI shacl                   0.39.0",
+          check=has(0, "PyPI ontology-quality-suite  0.35.1", "PyPI shacl                   0.39.0",
                     "PyPI holosdb                 0.39.0", "PyPI tarka-rdf               0.39.0",
                     "release shacl                shacl 0.39.0", "release tarka                tarka 0.39.0",
                     "release holos                holos 0.39.0", "npm ontology-suite           0.20.0",
@@ -44,7 +44,7 @@ CLAIMS = [
           checks="the installed packages, release binaries and npm packages are the versions in the table",
           needs=["node"],
           notes="The testing repository was used at "
-                f"[01a4fa1]({commit('testing', '01a4fa12031100f8b274bbd9ec8ba77f094480e2')}); see C09.15."),
+                f"[6d16be7]({commit('testing', '6d16be7b7c1d5d89c6b6cfa3b6d3b53988ce1409')}); see C09.15."),
 
     Claim("C07.02", "The engine changed and Chapter 9's figures did not", "07",
           (F, "every figure in [Chapter 9](09-continuous-integration.md) came out the"), "source",
@@ -67,14 +67,14 @@ CLAIMS = [
                        '"semops-wasm-node": "^0.39.0"'),
                    src("extension package-lock.json (0.20.1): the semops-wasm-node it bundles",
                        file("webapp", "package-lock.json", "6705-6706"), '"version": "0.39.0",'),
-                   src("suite uv.lock (0.35.0): the semops-system it locks",
+                   src("suite uv.lock (0.35.1): the semops-system it locks",
                        file("suite", "uv.lock", "861-862"), 'version = "0.39.0"'),
                    src("HOLOS commit 8b2a949: every query entry point through one pipeline",
                        commit("holos", "8b2a9495af52ff56a7ebedd49e9dbd0f1ead93ce"),
                        "Send every query entry point through one pipeline")],
           notes="Both sides now take the engines from one SemOps System build: the extension's 0.20.1 bundles "
                 "semops-wasm-node 0.39.0, which holds HOLOS and the SHACL engine in one WebAssembly module, and "
-                "the suite's 0.35.0 locks semops-system 0.39.0, the same commit's Python build. The suite's floor "
+                "the suite's 0.35.1 locks semops-system 0.39.0, the same commit's Python build. The suite's floor "
                 "is `semops-system>=0.39.0,<0.40` (C07.05), so a fresh install resolves the same release line. The "
                 "extension reaches HOLOS through `queryRdf`, the suite through `Store.query`; from HOLOS 0.24.0 "
                 "both run the same pipeline."),

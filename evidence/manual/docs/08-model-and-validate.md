@@ -690,21 +690,21 @@ every other machine and wrong again after an upgrade:
 ```
 
 **But the registry still replaces rather than composes.** Add `@builtin` and
-keep `--registry` pointing at the one-entry house registry, and up to 0.33.x
-every built-in finding came back `UNMAPPED`: all 491 of them. Each kept its
-severity and its message but lost its check id, its title and its remediation,
-because the registry you passed had never heard of them. A report in which
-every row has the same id cannot be scoped by check, themed or triaged. From
-0.34.0 it is worse: the run reports **nothing at all**, and says nothing about
-why. The suite now asks SemOps System to run the checks its registry names, and
-the built-in ones are not named, so their queries never run
+keep `--registry` pointing at the one-entry house registry, and every built-in
+finding comes back `UNMAPPED`: all 491 of them. Each keeps its severity and its
+message but loses its check id, its title and its remediation, because the
+registry you passed has never heard of them. A report in which every row has the
+same id cannot be scoped by check, themed or triaged. Suites 0.34.0 and 0.35.0
+were worse: the run reported **nothing at all**, and said nothing about why,
+because the suite asked SemOps System to run only the checks its registry names.
+This edition found it, and 0.35.1 fixes it
 ([issue #18](https://github.com/pwin/consolidated-ontology-quality-suite-python/issues/18),
 and [Chapter 14](14-coverage-and-gaps.md) §14.4). The practice that works, on
 every version, is the testing repository's. Keep a **merged registry**
 (the built-in entries plus your own) as a generated file, pass that to
 `--registry`, and pass both trees to `--sparql`.
 
-<a id="ev-c08-24"></a><a id="ev-c08-25"></a>*Evidence:* [C08.24 — With @builtin and a one-entry registry: every built-in finding UNMAPPED, and from 0.34.0 none](../../EVIDENCE.md#c08-24) (reproduced: PASS) · [C08.25 — A merged registry names every finding, and ACM-001 fires on its fault only](../../EVIDENCE.md#c08-25) (reproduced: PASS)
+<a id="ev-c08-24"></a><a id="ev-c08-25"></a>*Evidence:* [C08.24 — With @builtin and a one-entry registry, every built-in finding is UNMAPPED (none at 0.34.0 and 0.35.0)](../../EVIDENCE.md#c08-24) (reproduced: PASS) · [C08.25 — A merged registry names every finding, and ACM-001 fires on its fault only](../../EVIDENCE.md#c08-25) (reproduced: PASS)
 
 > One small irony, listed in [Chapter 14](14-coverage-and-gaps.md) §14.4 and
 > fixed in 0.24.0. Up to 0.23.0 the warning above recommended passing the
