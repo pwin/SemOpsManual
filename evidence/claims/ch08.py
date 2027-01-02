@@ -106,8 +106,8 @@ CLAIMS = [
     Claim("C08.01", "Outline prompts resolve restriction names since 0.14.0", "08",
           (F, "Since 0.14.0 a restriction typed into those prompts resolves its names"), "source",
           sources=[src("extension CHANGELOG, 0.16.0: MAL-003, and Local Checks no longer fails on one",
-                       file("webapp", "CHANGELOG.md", "759-760"), "The statements that use a relative IRI are now reported"),
-                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "897"),
+                       file("webapp", "CHANGELOG.md", "769-770"), "The statements that use a relative IRI are now reported"),
+                   src("extension CHANGELOG, 0.14.0", file("webapp", "CHANGELOG.md", "907"),
                        "search it for the regular expression `<[^:>]+>`"),
                    src("extension commit d480ace (first released in v0.14.0)",
                        commit("webapp", "d480ace5adc99616ca36ca563af8feb3cb2fb99d"))]),
@@ -122,7 +122,7 @@ CLAIMS = [
                        "MDL-002: ex:Veterinarian owl:equivalentClass ex:AnimalDoctor"),
                    src("extension src/checks/malformed.ts (0.16.0)", file("webapp", "src/checks/malformed.ts", "10-15"),
                        "MAL-001: a qualified cardinality written with owl:cardinality (or min/max) beside owl:onClass."),
-                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "766"),
+                   src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "776"),
                        "this extension's own rather than the registry's")],
           notes="Neither family is in the shared registry.json, which is why the CLI cannot produce them."),
 
@@ -167,13 +167,13 @@ CLAIMS = [
 
     Claim("C08.08", "Blank nodes cross the repair boundary as skolem IRIs", "08",
           (F, "**It nearly renamed every blank node in the file.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "1025"),
+          sources=[src("extension CHANGELOG, 0.13.11", file("webapp", "CHANGELOG.md", "1035"),
                        "Blank nodes now cross the boundary as IRIs and come back as blank nodes"),
                    src("extension commit e4583b9", commit("webapp", "e4583b9a9d47f678bba2e5efaba7b7d0b21ca504"))]),
 
     Claim("C08.09", "A literal's base direction survives a repair since 0.13.12", "08",
           (F, "**It dropped a literal's base direction.**"), "source",
-          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "981"),
+          sources=[src("extension CHANGELOG, 0.13.12", file("webapp", "CHANGELOG.md", "991"),
                        "datatype from `rdf:dirLangString` to `rdf:langString` in the user's own file"),
                    src("extension commit e3364fc (first released in v0.13.12)",
                        commit("webapp", "e3364fc5bf6b7a7c5028d5e868b5b3c12164ae2c"))]),
@@ -183,11 +183,11 @@ CLAIMS = [
           sources=[src("extension commit 71981b4 (first released in v0.13.5)",
                        commit("webapp", "71981b41283528abbd6fa509a2ffa8c3bd231270"),
                        "Stop reading CURIEs out of comments"),
-                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1150"), "a line whose *first* non-space character was `#`")]),
+                   src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1160"), "a line whose *first* non-space character was `#`")]),
 
     Claim("C08.11", "The unresolved-import warning names where it looked", "08",
           (F, "It now names the directory it searched and how"), "source",
-          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1200"),
+          sources=[src("extension CHANGELOG, 0.13.5", file("webapp", "CHANGELOG.md", "1210"),
                        "It now names the directory it searched and how many ontology files it found")]),
 
     Claim("C08.12", "The DSL script type-checks and builds against the npm package", "08",
@@ -474,7 +474,7 @@ CLAIMS = [
           checks="the script type-checks and builds; CarPart's restriction is on an anonymous [ owl:inverseOf "
                  "car:hasPart ], with Car as the filler, and no named inverse property is minted",
           needs=["node"],
-          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "780"),
+          sources=[src("extension CHANGELOG, 0.16.0", file("webapp", "CHANGELOG.md", "790"),
                        "Manchester's `inverse p some C`, written as OWL 2 does with `[ owl:inverseOf p ]`")]),
 
     Claim("C08.33", "How the editor behaviour was established", "08",
@@ -482,7 +482,7 @@ CLAIMS = [
           notes="A statement of method. The extension's unit tests were run on a Windows checkout of "
                 f"[534ce51]({commit('webapp', '534ce517f9aabc0c27d33f1af5eb85f88296a16f')}) (the 0.16.1 release), "
                 "with core.autocrlf on: 56 files, 509 tests, all passing, which matches the release's own count "
-                f"([CHANGELOG]({file('webapp', 'CHANGELOG.md', '82')})). At 0.16.0 "
+                f"([CHANGELOG]({file('webapp', 'CHANGELOG.md', '92')})). At 0.16.0 "
                 f"([02ffaf6]({commit('webapp', '02ffaf6c35dae3e2b47fff9f723e501d24dc26cf')})) the same run gave 55 "
                 "files and 466 tests, all passing. The DSL claims (C08.12–C08.16, C08.34) are "
                 "reproduced here from the npm package."),

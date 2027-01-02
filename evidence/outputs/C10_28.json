@@ -2,7 +2,7 @@
  "id": "C10.28",
  "status": "PASS",
  "detail": "step 2 output contains 'acme,2,legacy.rq, payroll.rq, people.rq'; step 3 output contains 'payroll.rq     https://acme.example.org/ns/Employee  https://acme.example.org/ns/hasEmployeeId', 'people.rq      https://acme.example.org/ns/Employee  https://acme.example.org/ns/hasSkill'",
- "ran": "2026-12-31",
+ "ran": "2027-01-02",
  "steps": [
   {
    "cmd": "ontology-quality-suite sketch --queries data/mapping-set --out-dir work/C10_28/ms --reports minimal --fail-on never",

@@ -2,19 +2,19 @@
  "id": "C08.14",
  "status": "PASS",
  "detail": "step 2 exits 1; gate/full_results.csv: {'LOG-001': 1, 'REA-021': 1}; gate/findings.txt contains 'LOG-001   Violation Class https://acme.example.org/ns/Contractor'",
- "ran": "2026-12-31",
+ "ran": "2027-01-02",
  "steps": [
   {
    "cmd": "node node_modules/tsx/dist/cli.mjs scripts/dsl/acme.ontology.ts work/C08_14/acme.ttl",
    "rc": 0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "stdout": "",
    "stderr": ""
   },
   {
    "cmd": "ontology-quality-suite ontology --ontology work/C08_14/acme.ttl --out-dir work/C08_14/gate --fail-on Violation --reports minimal",
    "rc": 1,
-   "seconds": 1.6,
+   "seconds": 1.1,
    "stdout": "Findings: 2 total (2 Violation, 0 Warning, 0 Info)\nReports written to: ./work/C08_14/gate\n  - work/C08_14/gate/findings.txt (start here -- what, where, and the source line)\n  - work/C08_14/gate/full_results.csv\n",
    "stderr": ""
   }

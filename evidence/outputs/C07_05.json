@@ -1,14 +1,14 @@
 {
  "id": "C07.05",
  "status": "PASS",
- "detail": "step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.2/n    commands installed: semops', 'shacl 0.39.2/n    commands installed: none (library only)', 'tarka-rdf 0.39.2/n    commands installed: none (library only)', 'holosdb 0.39.2/n    commands installed: none (library only)'; suite 0.35.3: step 1 output contains 'semops-system<0.40,>=0.39.2'",
- "ran": "2026-12-31",
+ "detail": "step 1 output contains 'commands installed: ontology-quality-suite', 'owlready2>=0.51', 'semops-system 0.39.3/n    commands installed: semops', 'shacl 0.39.3/n    commands installed: none (library only)', 'tarka-rdf 0.39.3/n    commands installed: none (library only)', 'holosdb 0.39.3/n    commands installed: none (library only)'; suite 0.35.4: step 1 output contains 'semops-system<0.40,>=0.39.3'",
+ "ran": "2027-01-02",
  "steps": [
   {
    "cmd": "python scripts/inspect_packages.py",
    "rc": 0,
    "seconds": 0.2,
-   "stdout": "ontology-quality-suite 0.35.3\n    commands installed: ontology-quality-suite\n    runtime dependencies: matplotlib>=3.7.0, owlready2>=0.51, pandas>=2.0.0, rdflib>=7.6.0, semops-system<0.40,>=0.39.2, tabulate>=0.9.0\nsemops-system 0.39.2\n    commands installed: semops\n    runtime dependencies: none\nshacl 0.39.2\n    commands installed: none (library only)\n    runtime dependencies: none\ntarka-rdf 0.39.2\n    commands installed: none (library only)\n    runtime dependencies: polars>=1.30\nholosdb 0.39.2\n    commands installed: none (library only)\n    runtime dependencies: none\nregistry entries: 61 in 10 categories (conformance, data, efficiency, logical, quality, reasoning, structural, style, tarql, vocabulary)\nportable .rq checks: 44; SHACL shape files: 6\n.rq checks guarding a message with IF(isBlank(...)): 7\n.rq checks building a message with STR(?...) and no isBlank guard: 34\n",
+   "stdout": "ontology-quality-suite 0.35.4\n    commands installed: ontology-quality-suite\n    runtime dependencies: matplotlib>=3.7.0, owlready2>=0.51, pandas>=2.0.0, rdflib>=7.6.0, semops-system<0.40,>=0.39.3, tabulate>=0.9.0\nsemops-system 0.39.3\n    commands installed: semops\n    runtime dependencies: none\nshacl 0.39.3\n    commands installed: none (library only)\n    runtime dependencies: none\ntarka-rdf 0.39.3\n    commands installed: none (library only)\n    runtime dependencies: polars>=1.30\nholosdb 0.39.3\n    commands installed: none (library only)\n    runtime dependencies: none\nregistry entries: 61 in 10 categories (conformance, data, efficiency, logical, quality, reasoning, structural, style, tarql, vocabulary)\nportable .rq checks: 44; SHACL shape files: 6\n.rq checks guarding a message with IF(isBlank(...)): 7\n.rq checks building a message with STR(?...) and no isBlank guard: 34\n",
    "stderr": ""
   }
  ]

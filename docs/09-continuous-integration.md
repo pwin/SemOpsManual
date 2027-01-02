@@ -630,7 +630,7 @@ Seventeen fixtures, of which a sample:
 | `09-profile-violations` | `unionOf`, `complementOf`, `minCardinality 4` | `REA-010`, `REA-011`, `REA-012` |
 | `14-blank-node-focus` | untagged labels on anonymous restrictions and an `owl:Axiom` | `STY-003`, with a message |
 
-Re-run for this edition against suite 0.35.3 and SemOps System 0.39.2:
+Re-run for this edition against suite 0.35.4 and SemOps System 0.39.3:
 **167 passed, 10 skipped**. That is two more than the 165 first recorded. One is a
 test the repository gained earlier. The other came with 0.35.0, whose default
 reasoner calls fixture 06's ill-typed literal an inconsistency (`REA-020`) where

@@ -1,8 +1,8 @@
 {
  "id": "C08.24",
  "status": "PASS",
- "detail": "suite 0.35.3: step 2: 512 findings (65 V, 363 W, 84 I); all 512 findings have check id UNMAPPED; each keeps its severity; nearly all keep their message; none has a title or a remediation",
- "ran": "2026-12-31",
+ "detail": "suite 0.35.4: step 2: 512 findings (65 V, 363 W, 84 I); all 512 findings have check id UNMAPPED; each keeps its severity; nearly all keep their message; none has a title or a remediation",
+ "ran": "2027-01-02",
  "steps": [
   {
    "cmd": "tarka run -q fixtures/acme_robotics/employees.rq -i fixtures/acme_robotics/employees.csv -o work/C08_24/employees.ttl",
@@ -14,7 +14,7 @@
   {
    "cmd": "ontology-quality-suite checks --ontology fixtures/acme_robotics/acme-org-v1.ttl --data work/C08_24/employees.ttl --registry fixtures/acme_robotics/custom_checks/registry.json --sparql fixtures/acme_robotics/custom_checks/sparql --sparql @builtin --engine sparql --out-dir work/C08_24/out --reports minimal --fail-on never",
    "rc": 0,
-   "seconds": 2.1,
+   "seconds": 2.2,
    "stdout": "Findings: 512 total (65 Violation, 363 Warning, 84 Info)\nReports written to: ./work/C08_24/out\n  - work/C08_24/out/findings.txt (start here -- what, where, and the source line)\n  - work/C08_24/out/full_results.csv\n",
    "stderr": ""
   }

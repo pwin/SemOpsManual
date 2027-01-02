@@ -2,7 +2,7 @@
  "id": "C08.34",
  "status": "PASS",
  "detail": "step 1 exits 0; step 2 exits 0; step 3 output contains 'https://example.org/cars/hasPart', 'https://example.org/cars/Car'",
- "ran": "2026-12-31",
+ "ran": "2027-01-02",
  "steps": [
   {
    "cmd": "node node_modules/typescript/bin/tsc --noEmit --strict --module nodenext --moduleResolution nodenext --target es2022 --skipLibCheck scripts/dsl/inverse.ontology.ts",

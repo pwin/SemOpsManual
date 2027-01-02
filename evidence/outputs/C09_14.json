@@ -1,13 +1,13 @@
 {
  "id": "C09.14",
  "status": "PASS",
- "detail": "step 1 exits 1; suite 0.35.3: step 1: 27 findings (2 V, 22 W, 3 I); out/full_results.csv: {'CNF-005': 2, 'LOG-001': 1, 'QUA-001': 1, 'QUA-004': 1, 'QUA-009': 9, 'QUA-010': 9, 'REA-021': 1, 'REA-022': 1, 'STR-003': 1, 'STY-002': 1}",
- "ran": "2026-12-31",
+ "detail": "step 1 exits 1; suite 0.35.4: step 1: 27 findings (2 V, 22 W, 3 I); out/full_results.csv: {'CNF-005': 2, 'LOG-001': 1, 'QUA-001': 1, 'QUA-004': 1, 'QUA-009': 9, 'QUA-010': 9, 'REA-021': 1, 'REA-022': 1, 'STR-003': 1, 'STY-002': 1}",
+ "ran": "2027-01-02",
  "steps": [
   {
    "cmd": "ontology-quality-suite run --ontology fixtures/acme_robotics/acme-org-v1.ttl --import-dir fixtures/acme_robotics --queries fixtures/acme_robotics --own-namespace https://acme.example.org/ns/ --engine sparql --fail-on Violation --out-dir work/C09_14/out --reports minimal",
    "rc": 1,
-   "seconds": 2.0,
+   "seconds": 2.2,
    "stdout": "Findings: 27 total (2 Violation, 22 Warning, 3 Info)\nReports written to: ./work/C09_14/out\n  - work/C09_14/out/findings.txt (start here -- what, where, and the source line)\n  - work/C09_14/out/full_results.csv\n",
    "stderr": ""
   },
