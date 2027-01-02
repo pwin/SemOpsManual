@@ -2,7 +2,7 @@
  "id": "C08.15",
  "status": "PASS",
  "detail": "step 1 exits non-zero (1); npm ontology-suite 0.20.0: step 1 output contains \"defdatatypeproperty('hasEmployeeId'): range takes a datatype, made with datatype('xsd:string') say, and was given the string\"",
- "ran": "2026-12-31",
+ "ran": "2027-01-02",
  "steps": [
   {
    "cmd": "node node_modules/tsx/dist/cli.mjs scripts/dsl/bad-range.ontology.ts",

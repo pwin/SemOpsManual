@@ -2,7 +2,7 @@
  "id": "C08.35",
  "status": "PASS",
  "detail": "step 1 output contains 'java on PATH now: none'; the Violations are LOG-001 and REA-021; REA-021 is on acme:Contractor, found by OWL 2 EL classification; no REA-022: nothing is left undecided; no REA-020",
- "ran": "2026-12-31",
+ "ran": "2027-01-02",
  "steps": [
   {
    "cmd": "python scripts/without_java.py semops check fixtures/acme_robotics/acme-org-v1.ttl --format csv --fail-on never --out work/C08_35/semops.csv",

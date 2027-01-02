@@ -2,7 +2,7 @@
  "id": "C07.34",
  "status": "PASS",
  "detail": "step 1 output contains '61 run (5 of them only with --data or --queries, 5 only with --queries), 0 do not.'; step 2 output contains \"semops: 51 of the registry's 61 checks ran\", '5  compares a data graph, or what TARQL queries build, with the ontology, and runs when one is given with --data or --queries', '5  reads TARQL query files, and runs when they are given with --queries'",
- "ran": "2026-12-31",
+ "ran": "2027-01-02",
  "steps": [
   {
    "cmd": "semops check --list",

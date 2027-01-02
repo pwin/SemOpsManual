@@ -69,8 +69,8 @@ CLAIMS = [
           (F, "**The surfaces disagreed for two releases.**"), "run",
           scripts=["scripts/wasm_conforms.mjs"],
           steps=[Step(f"node scripts/wasm_conforms.mjs {S}")],
-          check=has(0, "shacl-wasm-node 0.39.2  shapes-warning.ttl     conforms=false"),
-          checks="shacl-wasm-node 0.39.2 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)",
+          check=has(0, "shacl-wasm-node 0.39.3  shapes-warning.ttl     conforms=false"),
+          checks="shacl-wasm-node 0.39.3 calls a warnings-only graph non-conforming (0.3.0 and 0.3.1 did not)",
           needs=["node"],
           sources=[src("engine commit 2eea15d", commit("shacl", "2eea15d58b6a9bf277c13a9dfbef93d47f1d5aa3"))]),
 
@@ -173,7 +173,10 @@ CLAIMS = [
           needs=["shacl-cli"],
           notes="The suite's side is C07.26: its --inference takes none or rdfs. Up to 0.36.0 the release built "
                 "shacl together with semops, and Cargo's feature unification gave it owl-rl although its help "
-                "said otherwise (C14.45); from 0.37.0 the release builds it on its own (SemopsSystem#149)."),
+                "said otherwise (C14.45); from 0.37.0 the release builds it on its own (SemopsSystem#149). "
+                "semops check gives 71 findings here from 0.39.3, the same on every run. Up to 0.39.2 it gave "
+                "69: the two REA-012 findings on acme:worksIn's domain and range merged into one, and so did "
+                "skos:inScheme's, each keeping one of its two messages at random (SemopsSystem#198)."),
 
     Claim("C11.11", "Triple rules are off by default and fire with -a", "11",
           (F, "Rules are **off by default** and enabled with `-a`:"), "run",
